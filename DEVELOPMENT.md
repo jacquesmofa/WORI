@@ -14,6 +14,7 @@ Toronto charity (Reg. 74887 3338 RR0001) supporting refugees, newcomers and immi
 - Push to the deploy branch only after the build passes and the change is verified (pushing deploys the live site). Never commit secrets.
 - Report to Jacques in plain language, no jargon, with the live link. Anything he must do himself (secrets, DNS, accounts): click-by-click steps.
 - Studio stack (zero recurring cost): client's own host via GitHub Actions FTP deploy; Cloudflare free in front; images in Cloudinary or the repo; video on YouTube or Mux (store the public Playback ID, never the Asset ID); forms via Web3Forms; editing via Pages CMS + Sveltia at `/admin`. No Vercel Hobby or Netlify for client sites.
+- Commits and pull requests: author is Jacques Mofa <245858745+jacquesmofa@users.noreply.github.com>. No co-author, session or tool attribution lines in commit messages or pull request descriptions (owner decision, 28 Nov 2026).
 
 ## Stack and build
 - Originally a Readdy export: Vite + React + TypeScript + Tailwind + React Router, i18next installed.
