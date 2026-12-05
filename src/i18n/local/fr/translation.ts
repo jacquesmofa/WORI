@@ -294,7 +294,7 @@ export default {
     upcomingDesc: 'Marquez votre calendrier — rejoignez-nous lors de notre prochain rassemblement communautaire',
     pastTitle: 'Événements Passés',
     pastDesc: 'Revivez les moments et les jalons de nos récents rassemblements',
-    noUpcoming: 'Aucun événement à venir pour le moment. Revenez bientôt!',
+    noUpcoming: 'Aucun événement à venir pour le moment.',
     noPast: 'Aucun événement passé à afficher pour le moment.',
     viewAll: 'Voir Tous les Événements',
     communityMoments: 'Moments Communautaires',
