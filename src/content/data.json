@@ -1,0 +1,938 @@
+{
+ "site": {
+  "name": "Wadi-Kaja Organization for Refugees and Immigrants",
+  "short": "WORI",
+  "url": "https://wadikajaorganization.org",
+  "charity": "74887 3338 RR0001",
+  "street": "10 Milner Business Court, Suite 306",
+  "city": "Scarborough",
+  "region": "ON",
+  "postal": "M1B 3C6",
+  "phones": [
+   {
+    "label": "main",
+    "display": "647-777-8322",
+    "tel": "+16477778322"
+   },
+   {
+    "label": "office",
+    "display": "647-777-8300",
+    "tel": "+16477778300"
+   }
+  ],
+  "email": "info@wadikajaorganization.org",
+  "booking": "https://bookings.cloud.microsoft/book/WadiKajaOrganizationforRefugeesandImmigrantscopy@wadikajaorganization.org/?ismsaljsauthenabled=true",
+  "donate": {
+   "zeffy": "https://www.zeffy.com/en-CA/donation-form/support-our-mission-197",
+   "canadahelps": "https://www.canadahelps.org/en/dn/122702"
+  },
+  "web3formsKey": "383b7ca6-d26f-4508-87d5-99a05e4d1282",
+  "officePhoto": "/media/photos/p-10-milner-business-court-building-web-jl4kkw.webp",
+  "heroPhotos": [
+   "/media/photos/p-wori-awards-10-2048x1365-zzvzlm.webp",
+   "/media/photos/p-arrived-refugee-photos-page-004-orwibh.webp",
+   "/media/photos/p-yoga-session-img20-l4w0jx.webp",
+   "/media/photos/p-wori-awards-15-2048x1365-yuxxwk.webp"
+  ],
+  "socials": [
+   {
+    "name": "Facebook",
+    "url": "https://www.facebook.com/Wadi-Kaja-Organization-for-Refugee-and-Immigrant-108592454153210/"
+   },
+   {
+    "name": "X",
+    "url": "https://twitter.com/KajaWadi"
+   },
+   {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/channel/UCy4W_QKNpQM-tgSQVjLbxDg/featured"
+   },
+   {
+    "name": "TikTok",
+    "url": "https://vt.tiktok.com/ZSmte2UVb/"
+   }
+  ]
+ },
+ "services": [
+  {
+   "id": "settlement",
+   "group": "settlement",
+   "nameKey": "settlementMenu.immigrantSettlement",
+   "images": [
+    "/media/photos/p-img-20201006-wa0160-qnnfyq.webp",
+    "/media/photos/p-nicole-geri-gmj3tfolvna-unsplash-tt0jlz.webp",
+    "/media/photos/p-oxana-melis-xxs03-k8yc0-unsplash-ikhhhv.webp",
+    "/media/photos/p-img-20201006-wa0157-uswbal.webp"
+   ]
+  },
+  {
+   "id": "ircc",
+   "group": "settlement",
+   "nameKey": "settlementMenu.ircc",
+   "images": [
+    "/media/photos/p-jason-hafso-c2keinmohie-unsplash-a9ntcy.webp",
+    "/media/photos/p-tom-carnegie-7k294yfevbi-unsplash-iykt9w.webp",
+    "/media/photos/p-img-20201006-wa0164-zlk7c8.webp",
+    "/media/photos/p-small-group-network-bxiojnbjrm0-unsplash-fq1izu.webp"
+   ]
+  },
+  {
+   "id": "language-mentorship",
+   "group": "settlement",
+   "nameKey": "settlementMenu.languageMentorship",
+   "images": [
+    "/media/photos/p-vitaly-gariev-6jmcztfhgqm-unsplash-fh9olz.webp",
+    "/media/photos/p-vitaly-gariev--am5e9vcsu8-unsplash-k5b2mz.webp",
+    "/media/photos/p-vitaly-gariev-nre0lk-qn7e-unsplash-lyo4uc.webp",
+    "/media/photos/p-ling-app-tftibulump0-unsplash-xq7dn3.webp"
+   ]
+  },
+  {
+   "id": "private-sponsorship",
+   "group": "settlement",
+   "nameKey": "settlementMenu.privateSponsorship",
+   "images": [
+    "/media/photos/p-arrived-refugee-photos-page-004-orwibh.webp",
+    "/media/photos/p-arrived-refugee-photos-page-003-pw0kaj.webp",
+    "/media/photos/p-arrived-refugee-photos-page-006-jqrq1l.webp",
+    "/media/photos/p-day23-img28-jqixge.webp"
+   ]
+  },
+  {
+   "id": "language-services",
+   "group": "settlement",
+   "nameKey": "settlementMenu.languageServices",
+   "images": [
+    "/media/photos/p-ling-app-tftibulump0-unsplash-xq7dn3.webp",
+    "/media/photos/p-shina-memud-twbpgdy7asw-unsplash-rz1wpa.webp",
+    "/media/photos/p-ling-app-kgs-h4gnlbi-unsplash-vhotdj.webp",
+    "/media/photos/p-akeyodia-business-coaching-firm-9vg-hvngu7s-unsplash-tnorpo.webp"
+   ]
+  },
+  {
+   "id": "mental-health",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.mentalHealth",
+   "images": [
+    "/media/photos/p-yoga-session-img4-lta5mx.webp",
+    "/media/photos/p-marcel-strauss-fzqxofjytie-unsplash-xgiusw.webp",
+    "/media/photos/p-vitaly-gariev-qgk7iztlg5g-unsplash-dgkfxm.webp",
+    "/media/photos/p-vitaly-gariev-k-sccky6ed4-unsplash-aqaqi7.webp"
+   ]
+  },
+  {
+   "id": "employment",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.employment",
+   "images": [
+    "/media/photos/p-sarah-b-ifo-r0sxgx4-unsplash-e4c2g0.webp",
+    "/media/photos/p-charanjeet-dhiman-mhusybu4bxm-unsplash-t4tuwz.webp",
+    "/media/photos/p-chidera-faustina-okeke-amnfii9mwue-unsplash-zl8or4.webp",
+    "/media/photos/p-chidera-faustina-okeke-6jpmeebap5a-unsplash-ldzbto.webp"
+   ]
+  },
+  {
+   "id": "housing",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.housing",
+   "images": [
+    "/media/photos/p-erik-mclean-uzmx9c4duhe-unsplash-tqreb0.webp",
+    "/media/photos/p-towfiqu-barbhuiya-05xccftozn4-unsplash-1-sly42m.webp",
+    "/media/photos/p-jakub-zerdzicki-snk488innqs-unsplash-zxxiqj.webp",
+    "/media/photos/p-marcel-strauss-fzqxofjytie-unsplash-xgiusw.webp"
+   ]
+  },
+  {
+   "id": "women-empowerment",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.womenEmpowerment",
+   "images": [
+    "/media/photos/p-tan-duong-cajhidijomy-unsplash-j0ioal.webp",
+    "/media/photos/p-markus-winkler-usg7z9tazdc-unsplash-bfh0zt.webp",
+    "/media/photos/p-budka-damdinsuren-uz4x1o4ixz4-unsplash-jm71uu.webp"
+   ]
+  },
+  {
+   "id": "seniors",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.seniors",
+   "images": [
+    "/media/photos/p-img-20201006-wa0129-zvwbq1.webp",
+    "/media/photos/p-age-cymru-d394dkgojec-unsplash-nut9ay.webp",
+    "/media/photos/p-vlad-sargu-itphh2lgzui-unsplash-k4rgxm.webp",
+    "/media/photos/p-tan-duong-cajhidijomy-unsplash-j0ioal.webp"
+   ]
+  },
+  {
+   "id": "food-security",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.foodSecurity",
+   "images": [
+    "/media/photos/p-maria-lin-kim-8raued8zd-u-unsplash-oulkth.webp",
+    "/media/photos/p-marquise-kamanke-i-efns7amnw-unsplash-uarll8.webp",
+    "/media/photos/p-nick-hillier-5nkhbhrdbqc-unsplash-pkhlm3.webp"
+   ]
+  },
+  {
+   "id": "youth",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.youth",
+   "images": [
+    "/media/photos/p-joel-mott-dqbkizzym-4-unsplash-zn029t.webp",
+    "/media/photos/p-meadow-marie-ogm9eknoafm-unsplash-fyyq7a.webp",
+    "/media/photos/p-md-duran-w2dqufoly2g-unsplash-rfmhtf.webp",
+    "/media/photos/p-aleksandar-andreev-recib1wak4g-unsplash-hezcou.webp"
+   ]
+  },
+  {
+   "id": "community-engagement",
+   "group": "wellbeing",
+   "nameKey": "wellbeingMenu.communityEngagement",
+   "images": [
+    "/media/photos/p-wk-70-crjx7w.webp",
+    "/media/photos/p-markus-spiske-cmr8wc64vqu-unsplash-ajijhl.webp",
+    "/media/photos/p-amir-mortezaie-8c11i8fqedy-unsplash-jpxjz4.webp",
+    "/media/photos/p-wk-71-a2gtfi.webp"
+   ]
+  }
+ ],
+ "albums": [
+  {
+   "id": "awards",
+   "labelKey": "gal.awards",
+   "photos": [
+    "/media/photos/g-award-ceremony--wori-awards-1.webp",
+    "/media/photos/g-award-ceremony--wori-awards-10.webp",
+    "/media/photos/g-award-ceremony--wori-awards-11.webp",
+    "/media/photos/g-award-ceremony--wori-awards-12.webp",
+    "/media/photos/g-award-ceremony--wori-awards-13.webp",
+    "/media/photos/g-award-ceremony--wori-awards-14.webp",
+    "/media/photos/g-award-ceremony--wori-awards-15.webp",
+    "/media/photos/g-award-ceremony--wori-awards-16.webp",
+    "/media/photos/g-award-ceremony--wori-awards-17.webp",
+    "/media/photos/g-award-ceremony--wori-awards-18.webp",
+    "/media/photos/g-award-ceremony--wori-awards-19.webp",
+    "/media/photos/g-award-ceremony--wori-awards-2.webp",
+    "/media/photos/g-award-ceremony--wori-awards-20.webp",
+    "/media/photos/g-award-ceremony--wori-awards-21.webp",
+    "/media/photos/g-award-ceremony--wori-awards-22.webp",
+    "/media/photos/g-award-ceremony--wori-awards-23.webp",
+    "/media/photos/g-award-ceremony--wori-awards-24.webp",
+    "/media/photos/g-award-ceremony--wori-awards-25.webp",
+    "/media/photos/g-award-ceremony--wori-awards-26.webp",
+    "/media/photos/g-award-ceremony--wori-awards-3.webp",
+    "/media/photos/g-award-ceremony--wori-awards-4.webp",
+    "/media/photos/g-award-ceremony--wori-awards-5.webp",
+    "/media/photos/g-award-ceremony--wori-awards-6.webp",
+    "/media/photos/g-award-ceremony--wori-awards-7.webp",
+    "/media/photos/g-award-ceremony--wori-awards-8.webp",
+    "/media/photos/g-award-ceremony--wori-awards-9.webp"
+   ]
+  },
+  {
+   "id": "welcome",
+   "labelKey": "gal.welcome",
+   "photos": [
+    "/media/photos/g-welcoming-refugees--1.webp",
+    "/media/photos/g-welcoming-refugees--2.webp",
+    "/media/photos/g-welcoming-refugees--3.webp",
+    "/media/photos/g-welcoming-refugees--4.webp",
+    "/media/photos/g-welcoming-refugees--5.webp",
+    "/media/photos/g-welcoming-refugees--6.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-15.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-16.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-17.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-18.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-19.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-20.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-21.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-22.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-001.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-002.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-003.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-004.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-005.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-006.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-007.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-008.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-009.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-010.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-011.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-012.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-013.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-014.webp",
+    "/media/photos/g-welcoming-refugees--arrived-refugee-photos-page-14.webp",
+    "/media/photos/g-welcoming-refugees--day23-img1.webp",
+    "/media/photos/g-welcoming-refugees--day23-img10.webp",
+    "/media/photos/g-welcoming-refugees--day23-img11.webp",
+    "/media/photos/g-welcoming-refugees--day23-img12.webp",
+    "/media/photos/g-welcoming-refugees--day23-img13.webp",
+    "/media/photos/g-welcoming-refugees--day23-img14.webp",
+    "/media/photos/g-welcoming-refugees--day23-img15.webp",
+    "/media/photos/g-welcoming-refugees--day23-img16.webp",
+    "/media/photos/g-welcoming-refugees--day23-img17.webp",
+    "/media/photos/g-welcoming-refugees--day23-img18.webp",
+    "/media/photos/g-welcoming-refugees--day23-img19.webp",
+    "/media/photos/g-welcoming-refugees--day23-img2.webp",
+    "/media/photos/g-welcoming-refugees--day23-img20.webp",
+    "/media/photos/g-welcoming-refugees--day23-img21.webp",
+    "/media/photos/g-welcoming-refugees--day23-img22.webp",
+    "/media/photos/g-welcoming-refugees--day23-img24.webp",
+    "/media/photos/g-welcoming-refugees--day23-img25.webp",
+    "/media/photos/g-welcoming-refugees--day23-img26.webp",
+    "/media/photos/g-welcoming-refugees--day23-img27.webp",
+    "/media/photos/g-welcoming-refugees--day23-img28.webp",
+    "/media/photos/g-welcoming-refugees--day23-img29.webp",
+    "/media/photos/g-welcoming-refugees--day23-img3.webp",
+    "/media/photos/g-welcoming-refugees--day23-img30.webp",
+    "/media/photos/g-welcoming-refugees--day23-img31.webp",
+    "/media/photos/g-welcoming-refugees--day23-img32.webp",
+    "/media/photos/g-welcoming-refugees--day23-img33.webp",
+    "/media/photos/g-welcoming-refugees--day23-img34.webp",
+    "/media/photos/g-welcoming-refugees--day23-img35.webp",
+    "/media/photos/g-welcoming-refugees--day23-img36.webp",
+    "/media/photos/g-welcoming-refugees--day23-img37.webp",
+    "/media/photos/g-welcoming-refugees--day23-img38.webp",
+    "/media/photos/g-welcoming-refugees--day23-img39.webp",
+    "/media/photos/g-welcoming-refugees--day23-img4.webp",
+    "/media/photos/g-welcoming-refugees--day23-img40.webp",
+    "/media/photos/g-welcoming-refugees--day23-img41.webp",
+    "/media/photos/g-welcoming-refugees--day23-img42.webp",
+    "/media/photos/g-welcoming-refugees--day23-img43.webp",
+    "/media/photos/g-welcoming-refugees--day23-img44.webp",
+    "/media/photos/g-welcoming-refugees--day23-img5.webp",
+    "/media/photos/g-welcoming-refugees--day23-img6.webp",
+    "/media/photos/g-welcoming-refugees--day23-img7.webp",
+    "/media/photos/g-welcoming-refugees--day23-img8.webp",
+    "/media/photos/g-welcoming-refugees--day23-img9.webp",
+    "/media/photos/g-welcoming-refugees--gallery-img1.webp"
+   ]
+  },
+  {
+   "id": "outreach",
+   "labelKey": "gal.outreach",
+   "photos": [
+    "/media/photos/g-outreach-activities--img-20200920-wa0018.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0019.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0020.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0021.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0022.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0024.webp",
+    "/media/photos/g-outreach-activities--img-20200920-wa0029.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0014.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0017.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0018.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0021.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0023.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0025.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0027.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0033.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0035.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0041.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0043.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0044.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0051.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0054.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0055.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0062.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0063.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0069.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0070.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0071.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0074.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0076.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0077.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0078.webp",
+    "/media/photos/g-outreach-activities--img-20200922-wa0079.webp",
+    "/media/photos/g-outreach-activities--img-20200923-wa0007.webp",
+    "/media/photos/g-outreach-activities--img-20200923-wa0008.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0022.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0033.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0037.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0041.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0042.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0044.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0050.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0058.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0066.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0070.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0074.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0077.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0079.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0080.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0084.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0085.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0088.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0091.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0096.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0097.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0098.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0104.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0105.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0107.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0110.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0112.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0115.webp",
+    "/media/photos/g-outreach-activities--img-20200929-wa0117.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0005.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0006.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0007.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0009.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0012.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0013.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0014.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0015.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0017.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0018.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0021.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0022.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0024.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0026.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0027.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0028.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0029.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0031.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0032.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0034.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0035.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0036.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0037.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0038.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0039.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0040.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0041.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0042.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0043.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0044.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0045.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0046.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0047.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0048.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0049.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0050.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0051.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0052.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0054.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0055.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0056.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0057.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0058.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0059.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0060.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0061.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0063.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0064.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0065.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0066.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0067.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0068.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0070.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0074.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0075.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0076.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0077.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0078.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0079.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0080.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0081.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0082.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0083.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0084.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0085.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0086.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0087.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0089.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0090.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0091.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0092.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0093.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0094.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0095.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0096.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0097.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0098.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0099.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0100.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0101.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0102.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0103.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0104.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0106.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0107.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0108.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0109.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0110.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0115.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0116.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0117.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0118.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0151.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0152.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0154.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0155.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0156.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0157.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0158.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0160.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0161.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0162.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0163.webp",
+    "/media/photos/g-outreach-activities--img-20201006-wa0164.webp",
+    "/media/photos/g-outreach-activity--1.webp",
+    "/media/photos/g-outreach-activity--10.webp",
+    "/media/photos/g-outreach-activity--11.webp",
+    "/media/photos/g-outreach-activity--12.webp",
+    "/media/photos/g-outreach-activity--13.webp",
+    "/media/photos/g-outreach-activity--14.webp",
+    "/media/photos/g-outreach-activity--15.webp",
+    "/media/photos/g-outreach-activity--16.webp",
+    "/media/photos/g-outreach-activity--17.webp",
+    "/media/photos/g-outreach-activity--18.webp",
+    "/media/photos/g-outreach-activity--19.webp",
+    "/media/photos/g-outreach-activity--2.webp",
+    "/media/photos/g-outreach-activity--20.webp",
+    "/media/photos/g-outreach-activity--22.webp",
+    "/media/photos/g-outreach-activity--23.webp",
+    "/media/photos/g-outreach-activity--24.webp",
+    "/media/photos/g-outreach-activity--25.webp",
+    "/media/photos/g-outreach-activity--26.webp",
+    "/media/photos/g-outreach-activity--27.webp",
+    "/media/photos/g-outreach-activity--28.webp",
+    "/media/photos/g-outreach-activity--29.webp",
+    "/media/photos/g-outreach-activity--3.webp",
+    "/media/photos/g-outreach-activity--30.webp",
+    "/media/photos/g-outreach-activity--31.webp",
+    "/media/photos/g-outreach-activity--4.webp",
+    "/media/photos/g-outreach-activity--5.webp",
+    "/media/photos/g-outreach-activity--6.webp",
+    "/media/photos/g-outreach-activity--7.webp",
+    "/media/photos/g-outreach-activity--8.webp",
+    "/media/photos/g-outreach-activity--9.webp",
+    "/media/photos/g-outreach-activity--canada-day-2022.webp",
+    "/media/photos/g-outreach-activity--wk-14.webp",
+    "/media/photos/g-outreach-activity--wk-16.webp",
+    "/media/photos/g-outreach-activity--wk-20.webp",
+    "/media/photos/g-outreach-activity--wk-22.webp",
+    "/media/photos/g-outreach-activity--wk-32.webp",
+    "/media/photos/g-outreach-activity--wk-34.webp",
+    "/media/photos/g-outreach-activity--wk-54.webp",
+    "/media/photos/g-outreach-activity--wk-55.webp",
+    "/media/photos/g-outreach-activity--wk-56.webp",
+    "/media/photos/g-outreach-activity--wk-59.webp",
+    "/media/photos/g-outreach-activity--wk-60.webp",
+    "/media/photos/g-outreach-activity--wk-61.webp",
+    "/media/photos/g-outreach-activity--wk-62.webp",
+    "/media/photos/g-outreach-activity--wk-63.webp",
+    "/media/photos/g-outreach-activity--wk-66.webp",
+    "/media/photos/g-outreach-activity--wk-68.webp",
+    "/media/photos/g-outreach-activity--wk-69.webp",
+    "/media/photos/g-outreach-activity--wk-70.webp",
+    "/media/photos/g-outreach-activity--wk-71.webp",
+    "/media/photos/g-outreach-activity--wk-72.webp"
+   ]
+  },
+  {
+   "id": "sharing",
+   "labelKey": "gal.sharing",
+   "photos": [
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115017-841.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115017-846.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115017-848.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-543.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-546.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-549.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-552.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-558.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115100-560.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115343-971.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115424-975.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115424-976.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115424-983.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115606-803.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115606-808.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115644-046.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115811-397.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115811-404.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115831-337.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115911-103.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-115947-924.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120154-520.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120154-533.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120154-534.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-442.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-444.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-446.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-449.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-451.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-457.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-458.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-461.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120304-462.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-071.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-074.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-075.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-084.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-090.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120850-091.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120933-075.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120933-081.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120933-082.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120933-093.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-120933-097.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121004-338.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121004-343.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121004-354.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-670.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-671.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-676.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-678.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-681.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121053-683.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121348-595.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121348-598.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121348-603.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121348-606.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121348-616.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121422-449.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121422-451.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121422-452.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121422-459.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121422-467.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121532-262.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121532-264.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121532-265.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121532-268.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-661.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-665.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-669.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-670.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-674.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-679.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121605-682.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121748-031.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121748-036.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121748-042.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121819-587.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-562.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-564.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-570.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-572.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-579.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-121918-580.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-420.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-422.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-426.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-430-1.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-433.webp",
+    "/media/photos/g-sharing-orphans-needy--img-20200424-161813-438.webp"
+   ]
+  },
+  {
+   "id": "yoga",
+   "labelKey": "gal.yoga",
+   "photos": [
+    "/media/photos/g-yoga-session--yoga-session-img.webp",
+    "/media/photos/g-yoga-session--yoga-session-img1.webp",
+    "/media/photos/g-yoga-session--yoga-session-img10.webp",
+    "/media/photos/g-yoga-session--yoga-session-img11.webp",
+    "/media/photos/g-yoga-session--yoga-session-img12.webp",
+    "/media/photos/g-yoga-session--yoga-session-img13.webp",
+    "/media/photos/g-yoga-session--yoga-session-img14.webp",
+    "/media/photos/g-yoga-session--yoga-session-img15.webp",
+    "/media/photos/g-yoga-session--yoga-session-img16.webp",
+    "/media/photos/g-yoga-session--yoga-session-img17.webp",
+    "/media/photos/g-yoga-session--yoga-session-img18.webp",
+    "/media/photos/g-yoga-session--yoga-session-img19.webp",
+    "/media/photos/g-yoga-session--yoga-session-img2.webp",
+    "/media/photos/g-yoga-session--yoga-session-img20.webp",
+    "/media/photos/g-yoga-session--yoga-session-img21.webp",
+    "/media/photos/g-yoga-session--yoga-session-img22.webp",
+    "/media/photos/g-yoga-session--yoga-session-img23.webp",
+    "/media/photos/g-yoga-session--yoga-session-img24.webp",
+    "/media/photos/g-yoga-session--yoga-session-img25.webp",
+    "/media/photos/g-yoga-session--yoga-session-img26.webp",
+    "/media/photos/g-yoga-session--yoga-session-img27.webp",
+    "/media/photos/g-yoga-session--yoga-session-img28.webp",
+    "/media/photos/g-yoga-session--yoga-session-img29.webp",
+    "/media/photos/g-yoga-session--yoga-session-img3.webp",
+    "/media/photos/g-yoga-session--yoga-session-img30.webp",
+    "/media/photos/g-yoga-session--yoga-session-img31.webp",
+    "/media/photos/g-yoga-session--yoga-session-img32.webp",
+    "/media/photos/g-yoga-session--yoga-session-img33.webp",
+    "/media/photos/g-yoga-session--yoga-session-img34.webp",
+    "/media/photos/g-yoga-session--yoga-session-img35.webp",
+    "/media/photos/g-yoga-session--yoga-session-img36.webp",
+    "/media/photos/g-yoga-session--yoga-session-img37.webp",
+    "/media/photos/g-yoga-session--yoga-session-img38.webp",
+    "/media/photos/g-yoga-session--yoga-session-img39.webp",
+    "/media/photos/g-yoga-session--yoga-session-img4.webp",
+    "/media/photos/g-yoga-session--yoga-session-img40.webp",
+    "/media/photos/g-yoga-session--yoga-session-img41.webp",
+    "/media/photos/g-yoga-session--yoga-session-img42.webp",
+    "/media/photos/g-yoga-session--yoga-session-img43.webp",
+    "/media/photos/g-yoga-session--yoga-session-img44.webp",
+    "/media/photos/g-yoga-session--yoga-session-img45.webp",
+    "/media/photos/g-yoga-session--yoga-session-img46.webp",
+    "/media/photos/g-yoga-session--yoga-session-img47.webp",
+    "/media/photos/g-yoga-session--yoga-session-img48.webp",
+    "/media/photos/g-yoga-session--yoga-session-img49.webp",
+    "/media/photos/g-yoga-session--yoga-session-img5.webp",
+    "/media/photos/g-yoga-session--yoga-session-img50.webp",
+    "/media/photos/g-yoga-session--yoga-session-img51.webp",
+    "/media/photos/g-yoga-session--yoga-session-img52.webp",
+    "/media/photos/g-yoga-session--yoga-session-img53.webp",
+    "/media/photos/g-yoga-session--yoga-session-img54.webp",
+    "/media/photos/g-yoga-session--yoga-session-img55.webp",
+    "/media/photos/g-yoga-session--yoga-session-img56.webp",
+    "/media/photos/g-yoga-session--yoga-session-img57.webp",
+    "/media/photos/g-yoga-session--yoga-session-img6.webp",
+    "/media/photos/g-yoga-session--yoga-session-img7.webp",
+    "/media/photos/g-yoga-session--yoga-session-img8.webp",
+    "/media/photos/g-yoga-session--yoga-session-img9.webp"
+   ]
+  },
+  {
+   "id": "seniors",
+   "labelKey": "gal.seniors",
+   "photos": [
+    "/media/photos/g-seniors-entertaining-program--img-20200923-wa0003.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20200923-wa0009.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0105.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0114.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0120.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0121.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0122.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0123.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0124.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0125.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0127.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0128.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0129.webp",
+    "/media/photos/g-seniors-entertaining-program--img-20201006-wa0130.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-1.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-10.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-2.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-3.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-5.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-6.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-7.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-8-1.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-8.webp",
+    "/media/photos/g-seniors-entertaining-p--photo-9.webp"
+   ]
+  },
+  {
+   "id": "moments",
+   "labelKey": "gal.moments",
+   "photos": [
+    "/media/photos/g-extra--img-20200423-wa0012.webp",
+    "/media/photos/g-extra--img-20200423-wa0013.webp",
+    "/media/photos/g-extra--img-20200423-wa0014.webp",
+    "/media/photos/g-extra--img-20200423-wa0016.webp",
+    "/media/photos/g-extra--img-20200423-wa0017.webp",
+    "/media/photos/g-extra--img-20200423-wa0018.webp",
+    "/media/photos/g-extra--img-20200920-wa0024.webp",
+    "/media/photos/g-extra--pc2.webp",
+    "/media/photos/g-extra--teo-9284-1.webp",
+    "/media/photos/g-extra--teo-9284.webp",
+    "/media/photos/g-extra--teo-9294.webp",
+    "/media/photos/g-extra--teo-9298.webp",
+    "/media/photos/g-extra--teo-9326.webp",
+    "/media/photos/g-extra--teo-9328.webp",
+    "/media/photos/g-past-events--canada-day-2022.webp",
+    "/media/photos/g-past-events--photo-1.webp",
+    "/media/photos/g-past-events--wadi-kaja-canada-day-2026.webp",
+    "/media/photos/g-past-events--wk-34.webp",
+    "/media/photos/g-past-events--wk-54.webp",
+    "/media/photos/g-past-events--wk-55.webp",
+    "/media/photos/g-past-events--wk-56.webp",
+    "/media/photos/g-past-events--wk-59.webp",
+    "/media/photos/g-past-events--wk-60.webp",
+    "/media/photos/g-past-events--wk-61.webp",
+    "/media/photos/g-past-events--wk-62.webp",
+    "/media/photos/g-past-events--wk-63.webp",
+    "/media/photos/g-past-events--wk-66.webp",
+    "/media/photos/g-past-events--wk-68.webp",
+    "/media/photos/g-past-events--wk-69.webp",
+    "/media/photos/g-past-events--wk-70.webp",
+    "/media/photos/g-past-events--wk-71.webp",
+    "/media/photos/g-past-events--wori-awards-10.webp"
+   ]
+  }
+ ],
+ "team": [
+  {
+   "name": "Nasseradin Bahar Abdullah",
+   "role": "role.ed",
+   "photo": "/media/photos/g-board-of-directors--nasseradin-bahar-abdullah.webp"
+  },
+  {
+   "name": "Suher Moussa",
+   "role": "role.gm",
+   "photo": "/media/photos/g-board-of-directors--suher-moussa.webp"
+  },
+  {
+   "name": "Besma Ali",
+   "role": "role.program",
+   "photo": "/media/photos/g-board-of-directors--besma-ali.webp"
+  },
+  {
+   "name": "Muna Abdelwasie Mahmoud",
+   "role": "role.settlement",
+   "photo": "/media/photos/g-board-of-directors--muna-abdelwasie-mahmoud.webp"
+  },
+  {
+   "name": "Mohammed Hanif Ayubzada",
+   "role": "role.volunteers",
+   "photo": "/media/photos/g-board-of-directors--mohammed-hanif-ayubzada.webp"
+  }
+ ],
+ "board": [
+  {
+   "name": "Anisa Rostaqi",
+   "role": "role.president",
+   "photo": "/media/photos/g-board-of-directors--anisa-rostaqi.webp"
+  },
+  {
+   "name": "Ephraim T. Ephraim",
+   "role": "role.member",
+   "photo": "/media/photos/g-board-of-directors--ephraim-t-ephraimboard.webp"
+  },
+  {
+   "name": "Abduesalam Ibrahim Saleh",
+   "role": "role.fundraising",
+   "photo": "/media/photos/g-board-of-directors--abduesalam-ibrahim-saleh.webp"
+  },
+  {
+   "name": "Adam Babiker Yakob Abdelgadir",
+   "role": "role.treasurer",
+   "photo": "/media/photos/g-board-of-directors--adam-babiker-yakob-abdelgadir.webp"
+  },
+  {
+   "name": "Ruyina Ahmad Fahim",
+   "role": "role.secretary",
+   "photo": "/media/photos/g-board-of-directors--ruyina-ahmad-fahim.webp"
+  }
+ ],
+ "volunteers": [
+  "Sara Abdullah",
+  "Abdulsalam Khojali",
+  "Samuel Tesfaye",
+  "Sadia Mohammed Ali",
+  "Morsat Malik",
+  "Marhawe Matthew",
+  "John Majok",
+  "Shadia Issa Saeed",
+  "Jihan Mohammed",
+  "Nasir Mohammed"
+ ],
+ "partners": {
+  "funders": [
+   {
+    "name": "Employment and Social Development Canada",
+    "logo": "/media/photos/p-canada-logo-hpp9nk.webp",
+    "url": "https://www.canada.ca/en/employment-social-development.html"
+   },
+   {
+    "name": "Ontario Trillium Foundation",
+    "logo": "/media/photos/p-otf-logo-fmnmld.webp",
+    "url": "https://www.otf.ca/"
+   }
+  ],
+  "partners": [
+   {
+    "name": "Canadian Connections: Welcoming Refugees Home",
+    "logo": "/media/photos/p-canadian-connections-logo-q1hoi1.webp"
+   },
+   {
+    "name": "African Canadian Social Development Council",
+    "logo": "/media/photos/p-african-canadian-logo-dxfsyq.webp"
+   },
+   {
+    "name": "Masjid Alrisalah, Sudanese Islamic Centre",
+    "logo": "/media/photos/p-masjid-logo-x1ejfk.webp"
+   },
+   {
+    "name": "Flemingdon Health Centre, Youth Service Network",
+    "logo": "/media/photos/p-flemingdon-health-centre-logo-xvphgg.webp"
+   },
+   {
+    "name": "YWCA",
+    "logo": "/media/photos/p-ywca-logo-xwgjpk.webp"
+   },
+   {
+    "name": "Sudanese Community Association of Ontario (SCAON)",
+    "logo": "/media/photos/p-scaon-logo-ngkjms.webp"
+   },
+   {
+    "name": "Catholic Crosscultural Services",
+    "logo": "/media/photos/p-cathcrosscultural-logo-cvczv0.webp",
+    "url": "https://www.ccsyr.org/"
+   },
+   {
+    "name": "JIAS Toronto",
+    "logo": "/media/photos/p-jias-logo-fdml3a.webp"
+   },
+   {
+    "name": "Dar Wadai Organization",
+    "logo": "/media/photos/p-dar-wadai-logo-vzldqb.webp"
+   },
+   {
+    "name": "YMCA",
+    "logo": "/media/photos/p-ymca-logo-dxelcq.webp",
+    "url": "https://ymcagta.org/"
+   },
+   {
+    "name": "Northern Lights Canada",
+    "logo": "/media/photos/p-northern-lights-canada-logo-nzq9yy.webp"
+   },
+   {
+    "name": "Afghan Women’s Organization Refugee and Immigrant Services",
+    "logo": "/media/photos/p-afghanwomen-logo-xqsi9x.webp"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "name": "Mohammad Bashir Sharifi",
+   "lang": "en",
+   "text": "I lived in Afghanistan; it was not safe for me and my family. […] I came to Canada, which means I didn’t feel any shortage in terms of housing, consumer goods, or household items; my children joined the work with the help of Nasrudin everywhere. And he was there for me for any problems and took all my work forward. I am very happy."
+  },
+  {
+   "name": "Mubarak Abdalla",
+   "lang": "en",
+   "text": "Thank you for the great and continuous services, taking care of the refugees and helping them, and standing side by side and helping us with all the requirements of life. Thank you also for assisting us in the month of Ramadan by assisting us with food and all Ramadan needs. The services you provided to us are countless."
+  },
+  {
+   "name": "Abass Sow",
+   "lang": "fr",
+   "text": "Je tiens à exprimer ma gratitude envers Wadi Kaja Organisation pour leur travail exceptionnel et leur dévouement envers les réfugiés et en particulier à ma personne pour l’aide qu’ils m’ont apporté depuis mon arrivée au Canada. Grâce à leurs efforts inlassables ils m’ont apporté le soutien nécessaire financier, moral et l’accompagnement dans les différentes étapes pour ma nouvelle vie à Toronto."
+  }
+ ],
+ "report": {
+  "inquiries": 4906,
+  "served": 3906,
+  "years": [
+   {
+    "year": 2020,
+    "revenue": 95779,
+    "expenses": 85455,
+    "refugee": 66245
+   },
+   {
+    "year": 2021,
+    "revenue": 272335,
+    "expenses": 128416,
+    "refugee": 79097
+   },
+   {
+    "year": 2022,
+    "revenue": 554135,
+    "expenses": 309427,
+    "refugee": 170795
+   }
+  ],
+  "pdf": "/media/reports/wori-report-2020-2022.pdf",
+  "cover": "/media/reports/report-cover.webp"
+ }
+}

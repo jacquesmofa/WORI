@@ -1,11 +1,28 @@
-import { StrictMode } from 'react'
-import './i18n'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+// Fonts served from this site. Noto covers Latin, Arabic script (Arabic, Persian, Urdu), Hebrew and Ethiopic (Amharic, Tigrinya);
+// the browser only downloads the scripts a page actually uses.
+import '@fontsource/young-serif/latin-400.css';
+import '@fontsource/noto-sans/latin-400.css';
+import '@fontsource/noto-sans/latin-600.css';
+import '@fontsource/noto-sans/latin-700.css';
+import '@fontsource/noto-sans/latin-ext-400.css';
+import '@fontsource/noto-sans/latin-ext-700.css';
+import '@fontsource/noto-sans-arabic/arabic-400.css';
+import '@fontsource/noto-sans-arabic/arabic-700.css';
+import '@fontsource/noto-sans-hebrew/hebrew-400.css';
+import '@fontsource/noto-sans-hebrew/hebrew-700.css';
+import '@fontsource/noto-sans-ethiopic/ethiopic-400.css';
+import '@fontsource/noto-sans-ethiopic/ethiopic-700.css';
+import './index.css';
+import App from './App';
+import { langOf, loadLang } from './lib/i18n';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById('root')!;
+const path = window.location.pathname.replace(/\/+$/, '') || '/';
+// Load this page's language first, then take over the prerendered HTML.
+loadLang(langOf(path)).then(() => {
+  const app = <StrictMode><App /></StrictMode>;
+  if (root.hasChildNodes() && root.dataset.path === path) hydrateRoot(root, app);
+  else { root.replaceChildren(); createRoot(root).render(app); }
+});

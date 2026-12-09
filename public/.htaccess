@@ -1,47 +1,71 @@
+# WORI: server settings (Apache). Every page is a prerendered file: /about -> about.html, /fr/about -> fr/about.html.
+
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+# Slashes are handled below, so a page and a folder can share a name (/giving and /giving/volunteer)
+DirectorySlash Off
+Options -Indexes -MultiViews
+AddType application/manifest+json .webmanifest
 
-RewriteEngine On
-RewriteBase /
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
 
-# ── Security: Block access to config files ──
-<FilesMatch "config\.local\.php$">
-  Require all denied
-</FilesMatch>
+  # Old addresses: news and events now live on one page
+  RewriteRule ^((?:fr|ar|fa|he|ur|am|ti|so|sw|om|ha)/)?news(/.*)?$ /$1events [R=301,L]
+  RewriteRule ^((?:fr|ar|fa|he|ur|am|ti|so|sw|om|ha)/)?(services/settlement-resources|services/wellbeing)$ /$1services [R=301,L]
 
-# ── API: Route admin save requests to PHP backend ──
-RewriteRule ^api/save-content$ /api/save-content.php [L]
+  # Always use https
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Force HTTPS (uncomment on production if SSL is active)
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+  # /about.html -> /about (one clean address per page)
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?]
+  RewriteCond %1 !(^|/)index$
+  RewriteRule ^ /%1 [R=301,L]
 
-# Don't rewrite files or directories that actually exist
-RewriteRule ^index\.html$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+  # /about/ -> /about (unless it is a real folder with its own index.html, e.g. /admin/)
+  RewriteCond %{REQUEST_FILENAME}/index.html !-f
+  RewriteRule ^(.+)/$ $1 [R=301,L]
 
-# Enable Gzip compression
+  # Pages with their own share preview (about.html, contact.html...: see scripts/social-pages.mjs)
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.*[^/])$ $1.html [L]
+
+  # Real folders with their own index.html get their slash: /admin -> /admin/
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ $1/ [R=301,L]
+
+  # Real files, and folders that have their own index.html (e.g. /admin/), are served as they are
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^ - [L]
+
+  # Every page is a real file (scripts/prerender.mjs); anything else is a 404
+</IfModule>
+
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/plain text/xml image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
-# Browser caching for static assets
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/gif "access plus 1 year"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
-  ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType font/woff "access plus 1 year"
+<IfModule mod_headers.c>
+  # Built files have a fingerprint in their name, so they can be cached for a year
+  <FilesMatch "\.(webp|png|jpe?g|ico|svg|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Pages are always re-checked, so a new deploy shows up immediately
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # The upload tool's bookkeeping file stays private
+  <Files ".ftp-deploy-sync-state.json">
+    Require all denied
+  </Files>
+  # Source maps are for debugging only
+  <FilesMatch "\.map$">
+    Require all denied
+  </FilesMatch>
 </IfModule>
-
-# Prevent directory listing
-Options -Indexes
-
-# Custom error pages (SPA fallback handles 404 naturally, but good to have)
-ErrorDocument 404 /index.html

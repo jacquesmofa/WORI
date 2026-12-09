@@ -1,18 +1,16 @@
-import { useLocation } from "react-router-dom";
+import { Link } from 'react-router-dom';
+import { useLang } from '../lib/i18n';
+import { services } from '../lib/content';
+import Icon from '../components/Icon';
 
 export default function NotFound() {
-  const location = useLocation();
-  
+  const { t, to } = useLang();
   return (
-    <div className="relative flex flex-col items-center justify-center h-screen text-center px-4">
-      <h1 className="absolute bottom-0 text-9xl md:text-[12rem] font-black text-gray-50 select-none pointer-events-none z-0">
-        404
-      </h1>
-      <div className="relative z-10">
-        <h1 className="text-xl md:text-2xl font-semibold mt-6">This page has not been generated</h1>
-        <p className="mt-2 text-base text-gray-400 font-mono">{location.pathname}</p>
-        <p className="mt-4 text-lg md:text-xl text-gray-500">Tell me more about this page, so I can generate it</p>
-      </div>
-    </div>
+    <section className="wrap py-24 lg:py-32">
+      <p className="text-8xl text-meadow" style={{ fontFamily: 'var(--font-display)' }}>404</p>
+      <h1 className="mt-4 text-4xl">{t('common.error')}</h1>
+      <Link to={to('/')} className="btn btn-pine mt-8">{t('common.returnHome')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
+      <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{services.map((s) => <li key={s.id}><Link to={to(`/services/${s.id}`)} className="block rounded-2xl bg-white p-5 font-bold ring-1 ring-line hover:ring-pine">{t(s.nameKey)}</Link></li>)}</ul>
+    </section>
   );
 }

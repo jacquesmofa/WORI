@@ -1,0 +1,908 @@
+{
+ "nav": {
+  "home": "Home",
+  "about": "Ku Saabsan & Maamul",
+  "settlement": "Degaanka & Kheyraadka",
+  "wellbeing": "Nafaqada & Xoojinta",
+  "news": "Wararka & Iskaashiga",
+  "donate": "Tabaruc",
+  "contact": "La Xiriir",
+  "volunteer": "Saxaabadda"
+ },
+ "aboutMenu": {
+  "aboutWori": "Ku Saabsan WORI",
+  "missionVision": "Ujeeddo, Aragti & Qiimaha",
+  "executiveDirector": "Deska Agaasimaha Fulinta",
+  "boardManagement": "Golaha & Maamulka",
+  "annualReports": "Warbixinnada Sanadlaha ah & Dhaqaalaha"
+ },
+ "settlementMenu": {
+  "ircc": "Xarunta Khayraadka IRCC",
+  "languageMentorship": "Kafalaqadda Luqadda ee Kuwa Cusub",
+  "privateSponsorship": "Deska Kafalaqada Gaarka ah",
+  "languageServices": "Adeegyada Luqadda",
+  "immigrantSettlement": "Adeegyada Degaanka ee Muhaajiriinta"
+ },
+ "wellbeingMenu": {
+  "mentalHealth": "Caafimaadka Maskaxda & Nafaqada",
+  "employment": "Deska Taageerada Shaqada",
+  "housing": "Adeegyada Taageerada Guryaha",
+  "womenEmpowerment": "Barnaamijyada Xoojinta Haweenka",
+  "seniors": "Barnaamijka Madadaalada Dadka waayeelka ah",
+  "foodSecurity": "Tallaabada Amniga Cuntada",
+  "youth": "Barnaamijka Dhalinyarada",
+  "communityEngagement": "Ka Qaybgalka Bulshada"
+ },
+ "newsMenu": {
+  "crisisCenter": "Xarunta Dhibaatada",
+  "newsUpdates": "Wararka & Cusbooneysiisyada Bulshada",
+  "eventsGallery": "Dhacdooyinka & Sawirrada",
+  "partners": "Iskaashiyayaasha & Taageerayaasha"
+ },
+ "donate": {
+  "title": "Tabaruc",
+  "description": "Tabaruc kasta oo toos ah oo caawiya qaxootiga, agoonada, dadka waayeelka ah, haweenka khatar qaba, iyo qoysaska dakhliga hoose.",
+  "supportMission": "Taageer Himiladeena",
+  "taxReceipt": "Dhammaan tabarucaadaha waxay u qalmaan in la helo warqad canshuur ah.",
+  "thankYou": "Had iyo jeer hadiyaddu way muhiim u tahay. Mahadsanid taageeradaada.",
+  "headOffice": "Xafiiska Ugu Sareeya",
+  "charityNumber": "Charity Number: 74887 3338 RR0001",
+  "zeffyNote": "Ma ogtahay? Waxaan uruurinnaa tabarucaadyada Zeffy si 100% oo tabarucaadaada ugu tagto himiladeena!",
+  "otherWays": "Habbo Kale oo Bixinta",
+  "canadahelps": "Tabaruc via CanadaHelps",
+  "canadahelpsDesc": "Hesho qoriin dhakhso leh oo canshuur ah. Dhammaan kaararka waaweyn la aqbalo.",
+  "paypal": "Tabaruc via PayPal",
+  "paypalDesc": "Bixinta PayPal oo degdeg ah oo ammaan ah.",
+  "stripe": "Tabaruc via Stripe",
+  "stripeDesc": "Kaar deynta, Apple Pay, Google Pay.",
+  "secure": "Lacag-bixin ammaan ah. Ragiidhada canshuurta degdeggan oo la soo saaro.",
+  "cta": "Tabaruco Maanta",
+  "makeImpact": "Samee Saameyn",
+  "everyGift": "Hadiyad Kasta",
+  "buildsFutures": "Waxay Dhisaysaa Mustaqbalka",
+  "impact50": "Waxay bixisaa hal toddobaad oo taageero guri ku meel gaar ah",
+  "impact150": "Waxay maalgelineysaa hal bil oo hagitaan luqadeed oo loogu talagalay hal qof cusub",
+  "impact500": "Waxay kafaalo qaadaysaa xirmo dhameystiran oo degaan ah oo ay ku jiraan guri, tababar shaqo, iyo hubin caafimaadka maskaxda",
+  "supportOurMission": "Taageer Hadafkeena",
+  "everyGiftBuilds": "Hadiyad Kasta Waxay Dhisaysaa Mustaqbal",
+  "donationStory1": "Ururka Wadi-Kaja ee Qaxootiga iyo Soogalootiga (WORI) waa hay'ad samafal oo Canadian ah oo diiwaangashan oo u heellan kor u qaadista qaxootiga, soogalootiga cusub, iyo qoysaska nugul.",
+  "donationStory2": "Deegaankaagu wuxuu siiyaa taageero lagama maarmaan ah agoonta, waayeelka, haweenka khatarta ku jira, iyo qoysaska dakhligoodu hooseeyo — isagoo bixinaya rajo, xasillooni, iyo helitaanka kheyraadka muhiimka ah.",
+  "donationStory3": "Waxaan ka go'an nahay dhismaha bulsho naxariis leh oo loo dhan yahay oo qof kastaa uu helo fursad uu ku horumaro.",
+  "donationStory4": "Dhammaan deeqaha waxay xaq u leeyihiin rasiidhka canshuuraha. Wax ku biirin kastaa wuxuu sameeyaa saameyn macno leh.",
+  "trustBadges": {
+   "craRegistered": "Hay'ad Samafal oo ka Diiwaangashan CRA",
+   "taxReceipts": "Rasiidhyo Canshuureed waa la bixiyaa",
+   "sslSecure": "Bixinta Ammaan ee SSL",
+   "percentToPrograms": "100% Barnaamijyada",
+   "sslEncrypted": "SSL Qarsoon",
+   "securePayment": "Bixinta Ammaan",
+   "taxReceiptBadge": "Rasiidh Canshuur"
+  },
+  "otherWaysToGive": "Siyaabaha Kale ee Wax loogu Deeqo",
+  "canadahelpsCTA": "Ku deeq adoo adeegsanaya barnaamijka samafalka Canada ee la aamini karo",
+  "paypalCTA": "Deeqo hal mar ama soo noqnoqda oo degdeg ah adoo adeegsanaya PayPal",
+  "etransfer": "Interac e-Transfer",
+  "etransferCTA": "Si toos ah ugu dir info@wadikajaorganization.org",
+  "secureProcessing": "Habayn lacag bixineed oo ammaan ah oo ay maamusho Zeffy. Rasiidhyada canshuuraha waxaa lagu soo diraa iimayl 48 saacadood gudahood.",
+  "haveQuestions": "Su'aalo ka qabtaa Deeqaha?",
+  "haveQuestionsDesc": "Kooxdeena lacag ururinta waxay ku faraxsan tahay inay kala hadasho iskaashiyada shirkadaha, hadiyadaha waaweyn, dhaxalka, ama kafaalo qaadista munaasabadaha.",
+  "contactFundraising": "La Xiriir Kooxda Lacag Ururinta"
+ },
+ "common": {
+  "readMore": "Akhri Dheeraad ah",
+  "learnMore": "Baro Dheeraad ah",
+  "applyNow": "Codso Hadda",
+  "contactUs": "Nala Soo Xiriir",
+  "viewAll": "Eeg Dhammaan",
+  "close": "Xir",
+  "loading": "Soo laadinaya...",
+  "error": "Khalad ayaa dhacay. Fadlan isku day mar kale.",
+  "success": "Guul!",
+  "all": "Dhammaan",
+  "readFullStory": "Akhri Sheekada oo Dhan",
+  "viewAllPrograms": "Eeg Dhammaan Barnaamijyada",
+  "viewOurVision": "Eeg Aragtideena iyo Himiladeena",
+  "craRegistered": "CRA Diiwaangashan",
+  "exploreOurValues": "Sahan Qiimayaasheena",
+  "viewAllSixValues": "Eeg dhammaan lixda qiime",
+  "bookNow": "BALLAN QABSO",
+  "scheduleNow": "Ballan Samee",
+  "sendEmail": "Iimayl Dir",
+  "callUsDirectly": "Si Toos Ah Noo Wac",
+  "contactUsCapital": "Nala Soo Xiriir",
+  "returnHome": "Ku Noqo Bogga Hore",
+  "fromDirector": "Ka Soo Jeeda Agaasimaha",
+  "becomeVolunteer": "Noqo Mutadawici",
+  "makeDonation": "Bixi Tabaruc",
+  "contactPartnerships": "La Xiriir Kooxda Iskaashiga",
+  "loadMorePhotos": "Soo Deji Sawirro Dheeraad ah",
+  "showingOf": "Tusidda",
+  "of": "ka mid ah",
+  "photos": "sawirro",
+  "remaining": "haray",
+  "allCategories": "Dhammaan Qaybaha",
+  "noProgramsFound": "Barnaamijyo laguma helin qaybtan.",
+  "learnMoreShort": "Baro Dheeraad ah",
+  "exploreDirectory": "Sahan buugga",
+  "howItWorks": "Sida Ay U Shaqeyso",
+  "fromArrival": "Laga Soo Bilaabo Imaanshaha Ilaa Ku Biirista",
+  "readyToStep": "Diyaar u Tahay Tallaabada Xigta?",
+  "connectWithUs": "Nala Soo Xiriir"
+ },
+ "form": {
+  "fullName": "Magaca oo dhan",
+  "email": "Iimaylka",
+  "phone": "Telefoonka",
+  "subject": "Mowduuca",
+  "message": "Fariinta",
+  "notes": "Xusuusin Dheeraad ah",
+  "preferredLanguage": "Luqadda La doortay",
+  "selectLanguage": "Dooro luqad",
+  "serviceNeeded": "Adeegga Loo baahan yahay",
+  "selectService": "Dooro adeeg",
+  "preferredDate": "Taariikhda La doortay",
+  "availability": "Diyaar-garoowga",
+  "selectAvailability": "Dooro diyaar-garoowga",
+  "experience": "Waayo-aragti La xiriirta",
+  "experiencePlaceholder": "Noo sheeg waayo-aragti, aqoon, ama shahaadooyin kula xiriirta...",
+  "enterAmount": "Geli qadarka (CAD)",
+  "customAmount": "Lacag Gaar ah",
+  "enterEmail": "Geli iimaylkaaga",
+  "subscribe": "Is Diiwaangeli",
+  "submit": "Gudbi",
+  "submitRequest": "Gudbi Codsiga La-tashada",
+  "submitApplication": "Gudbi Codsiga",
+  "nextStep": "Tallaabada Xiga",
+  "back": "Dib u noqo",
+  "step": "Tallaabada",
+  "personalInfo": "Macluumaadka Shakhsiga",
+  "programInterest": "Xiisaha Barnaamijka",
+  "programInterestDesc": "Dooro dhamaan barnaamijyada aad rabto inaad ku shaqayso.",
+  "availabilityExperience": "Diyaar-garoowga & Waayo-aragnimada",
+  "send": "Dir",
+  "save": "Keyd",
+  "cancel": "Ka noqo"
+ },
+ "booking": {
+  "bookConsultation": "Qabso La-tasho",
+  "title": "Ballan Qabso",
+  "subtitle": "La-tashi bilaash ah oo qarsoodi ah kula qabso kooxdeena dejinta ee luqadaha badan.",
+  "dearClients": "Macmiilayaasha Qaaliga ah,",
+  "dearClientsDesc": "Fadlan haddii aad u baahan tahay kaalmo ku saabsan barnaamijyada dejinta iyo adeegyada kale sida qorista CV-ga, helista shaqo, dalbashada SIN, OHIP, iwm. fadlan xor u noqo inaad ballan qabsato adoo isticmaalaya linkiga soo socda.",
+  "bookNow": "BALLAN QABSO",
+  "redirectNotice": "Waxaa laguu gudbin doonaa boggaga ammaanka ee Microsoft Bookings halkaas oo aad ku buuxin karto dhammaan macluumaadkaaga.",
+  "vision": {
+   "text": "Qaxootiga iyo soogalootiga, gaar ahaan kuwa soo maray dagaallada iyo cadaadiska, oo ku nool nolol isku filnaansho iyo sharaf leh oo bulsho dhan wada jirta ah.",
+   "mission": "Hagaajinta tayada nolosha Qaxootiga iyo Soogalootiga, iyada oo loo marayo barnaamijyo iyo adeegyo kor loogu qaadayo ka mid noqoshadooda bulshada iyo dhaqaalaha."
+  }
+ },
+ "lang": {
+  "en": "English",
+  "fr": "Français",
+  "ar": "العربية",
+  "fa": "فارسی",
+  "he": "עברית",
+  "ur": "اردو",
+  "am": "አማርኛ",
+  "ti": "ትግርኛ",
+  "so": "Soomaali",
+  "sw": "Kiswahili",
+  "om": "Afaan Oromoo",
+  "ha": "Harshen Hausa",
+  "label": "Luqadda"
+ },
+ "hero": {
+  "badge": "Dalladda Khayrka ee Kanada — CRN: 748873338RR0001",
+  "title": "Xoojinta Kuwa Cusub, Dhismaha Mustaqbalka",
+  "ctaPrimary": "Sahaminta Barnaamijyadeena",
+  "ctaSecondary": "Tabaruc Maanta"
+ },
+ "programs": {
+  "catSettlement": "Degaanka & Kheyraadka",
+  "catWellbeing": "Nafaqada & Xoojinta",
+  "sectionTitle": "Barnaamijyadeena",
+  "orgName": "Ururka Wadi-Kaja ee Qaxootiga iyo Soogalootiga"
+ },
+ "footer": {
+  "charityInfo": "Diiwaangelinta Khayrka: 748873338RR0001",
+  "quickLinks": "Isbitaallada Dhaqso ah",
+  "services": "Adeegyada",
+  "contact": "La Xiriir",
+  "address": "Toronto, Ontario, Kanada",
+  "phone": "Telefoonka",
+  "email": "Iimaylka",
+  "followUs": "Na Raac",
+  "rights": "Xuquuqda oo dhan way ilaashatay.",
+  "privacy": "Qaanuunka Asturnaanta",
+  "terms": "Shuruudaha Adeegga",
+  "accessibility": "Bayaanka Helitaanka",
+  "yourPrivacy": "Asturnaantaada",
+  "termsOfService": "Shuruudaha Adeegga",
+  "accessibilityStatement": "Bayaanka Helitaanka"
+ },
+ "pages": {
+  "services": {
+   "common": {
+    "readyToStep": "Diyaar u tahay inaad tallaabad xiga qaaddo?",
+    "readyToStepDesc": "Haddii aad raadineyso adeegyo, saxaabnimo, ama iskaashiga WORI, waxaan kuu soo dhaweynaynaa.",
+    "viewAllServices": "Eeg Dhammaan Adeegyada",
+    "connect": "Nala soo xiriir",
+    "ctaExplore": "Sahaminta Barnaamijyadeena",
+    "ctaDonate": "Tabaruco Maanta",
+    "howToAccess": "Sida Loo Helo Adeegan",
+    "settlement": {
+     "heroTitle": "Adeegyada Dejinta Muhaajiriinta ee Toronto",
+     "heroSubtitle": "Hadafka Barnaamijkeena Dejinta Muhaajiriinta waa in la fududeeyo isdhexgalka bulsho iyo dhaqaale ee kuwa cusub ee Kanada."
+    },
+    "ircc": {
+     "heroTitle": "Xarunta Kheyraadka IRCC",
+     "heroSubtitle": "Hagahaaga rasmiga ah ee habraacyada, foomamka iyo shuruudaha u hoggaansanaanta Socdaalka, Qaxootiga iyo Jinsiyadda Kanada."
+    },
+    "language-mentorship": {
+     "heroTitle": "Hagidda Luuqadda Kuwa Cusub",
+     "heroSubtitle": "Ka caawinta kuwa cusub inay dhisaan kalsooni, xirfadaha isgaarsiinta iyo xiriir bulsho oo macno leh."
+    },
+    "private-sponsorship": {
+     "heroTitle": "Barnaamijka Kafaala-qaadka Gaarka ah ee Qaxootiga",
+     "heroSubtitle": "WORI waa mid ka mid ah ururada Kanada oo dhan ee maamula Barnaamijka Kafaala-qaadka Gaarka ah ee Qaxootiga iyadoo hoos timaada IRCC."
+    },
+    "language-services": {
+     "heroTitle": "Adeegyada Luuqadda",
+     "heroSubtitle": "Tababarka Luuqadda ee La Xoojiyay, goobo wada sheekeysiga Ingiriisiga iyo fasallada jinsiyadda ee kuwa cusub."
+    },
+    "mental-health": {
+     "heroTitle": "Wacyigelinta Caafimaadka Maskaxda iyo Fayoobida",
+     "heroSubtitle": "In ka badan 80% macaamiisheena waa qaxooti la kulmay caqabado badan. Waxaan la shaqaynaa CAMH iyo CMHA."
+    },
+    "employment": {
+     "heroTitle": "Adeegyada Taageerada Shaqada",
+     "heroSubtitle": "Helista shaqo waddan cusub way adkaan kartaa, laakiin adeegyada dejinta waxay bixiyaan taageero kala duwan."
+    },
+    "housing": {
+     "heroTitle": "Adeegyada Taageerada Guriyeynta",
+     "heroSubtitle": "In la caawiyo shakhsiyaadka iyo qoysaska dakhligoodu hooseeyo ee caqabado kala kulma helista guri ku habboon oo la awoodi karo."
+    },
+    "women-empowerment": {
+     "heroTitle": "Barnaamijyada Awood-siinta Haweenka",
+     "heroSubtitle": "Saddex qaybood: rabshadaha ka dhanka ah haweenka, shaqada haweenka iyo xirfadaha nolosha, iyo shaqada gaarka ah ee haweenka."
+    },
+    "seniors": {
+     "heroTitle": "Barnaamijka Madadaalada Waayeelka",
+     "heroSubtitle": "Bixinta barnaamijyo iyo adeegyo kor u qaada awood-siinta, ka qaybgalka bulshada iyo fayoobida waayeelka."
+    },
+    "food-security": {
+     "heroTitle": "Barnaamijka Gargaarka Cuntada",
+     "heroSubtitle": "Markii hore gargaar agoomaha iyo waayeelka, barnaamijkeena ayaa si weyn u kobcay masiibada COVID-19 awgeed."
+    },
+    "youth": {
+     "heroTitle": "Barnaamijka Dhalinyarada",
+     "heroSubtitle": "Awood-siinta dhalinyarada cusub iyada oo loo marayo hagitaan, horumarinta hoggaaminta, taageerada waxbarasho iyo ka qaybgalka bulshada."
+    },
+    "community-engagement": {
+     "heroTitle": "Ka Qaybgalka Bulshada",
+     "heroSubtitle": "Dhisidda buundooyinka u dhexeeya kuwa cusub iyo bulshada weyn ee Kanada."
+    },
+    "eligibilityItems": {
+     "0": "Qaxootiga dawladdu taageerto (GARs)",
+     "1": "Qaxootiga si gaar ah loo taageero",
+     "2": "Codsadayaasha magangelyo & dadka la ilaaliyo",
+     "3": "Deganeyaasha joogtada ah & qaxootiga heshiiska",
+     "4": "Deganeyaasha ku meel gaarka ah ee haysta ogolaanshaha shaqada/waxbarashada",
+     "5": "Muwaadiniinta Kanada ee la dhalay (3da sano ee ugu horreysa)"
+    },
+    "eligibility": "Yaa Xaq U Leh",
+    "eligibilityDesc": "Adeegyadu waxay u furan yihiin dhammaan kuwa cusub iyadoo aan loo eegin xaaladda socdaalka, waddanka ay ka yimaadeen, ama muddada ay Kanada joogeen.",
+    "intakeProcess": "Habka Gelitaanka",
+    "step1Title": "Xiriirka Koowaad",
+    "step1Desc": "Soo wac, iimayl, ama booqo xafiiskeena. Kooxdeena ku hadasha luuqado badan waxay kugu soo jawaabi doontaa 24 saacadood gudahood.",
+    "step2Title": "Qiimaynta Baahiyaha",
+    "step2Desc": "Shaqaale dejineed ayaa samayn doona qiimayn qarsoodi ah si loo aqoonsado waxa aad mudnaanta siiso.",
+    "step3Title": "Isku-habaynta Adeegga",
+    "step3Desc": "Waxaa laguu habayn doonaa barnaamijka ku habboon iyo kiis shaqaale gooni ah.",
+    "step4Title": "Taageero Joogto ah",
+    "step4Desc": "Hel taageero joogto ah oo leh hubin joogto ah iyo marin u helidda adeegyo dheeri ah markii loo baahdo."
+   },
+   "private-sponsorship": {
+    "heroTitle": "Barnaamijka Kafaala-qaadka Gaarka ah ee Qaxootiga (PSR)",
+    "heroSubtitle": "WORI waa mid ka mid ah ururada Kanada ee maamula Barnaamijka Kafaala-qaadka Gaarka ah ee Qaxootiga iyadoo IRCC hoos timaada.",
+    "ctaLabel": "Bilow Koox Kafaala-qaad",
+    "sections": {
+     "0": {
+      "title": "Ku Saabsan Barnaamijkeena PSR",
+      "description": "Ujeeddadeena waa inaan kafaalo-qaadno qaxooti adduunka oo dhan ah oo aan dib u dejino Kanada. Waxaan bixinaa taageero dejin hal sano ah."
+     },
+     "1": {
+      "title": "Kafaala-qaadka Qoyska & Qaybaha Kale",
+      "description": "Waxaan ka caawinaa buuxinta foomamka socdaalka. Waxaan sidoo kale bixinaa macluumaad iyo gudbin."
+     },
+     "2": {
+      "title": "Ogeysiis Muhiim ah",
+      "description": "Waxaan la shaqaynaa La-kafaalo-qaadayaasha oo keliya. Haddii aad qaxooti tahay, waa inaad heshaa la-kafaalo-qaade Kanada jooga."
+     },
+     "3": {
+      "title": "Shuruudaha",
+      "description": "18 jir ama ka weyn; dhalasho Kanadi ah ama degenaansho rasmi ah; laba aqoonsi; cadeyn bilays; warqad shaqo; foomamka IMM; khidmad $250."
+     },
+     "4": {
+      "title": "Tilmaamaha Qiimaha",
+      "description": "Waa in la muujiyo awood dhaqaale oo ku filan. Taageeradu waa inay ka sarreyso shuruudaha ugu yar."
+     },
+     "5": {
+      "title": "Isticmaalka Lacagaha Aaminaadda",
+      "description": "Lacagaha waxaa loo qoondeeyaa dib-dejinta waxaana la bixiyaa bil kasta. Haddii la diido, waa la celiyaa."
+     },
+     "6": {
+      "title": "Taageerada Dhaqaale iyo Mid Kale",
+      "description": "Gunnada bilowga ah iyo taageerada dakhliga bishii ilaa hal sano. Taageerada kale waxaa ka mid ah soo dhaweyn iyo jihayn."
+     },
+     "7": {
+      "title": "Khayraadka Dowladda",
+      "description": "Faahfaahin dheeri ah, tixraac mareegaha dowladda. Nala soo xiriir iimayl, telefoon, ama ballan online ah."
+     }
+    }
+   },
+   "settlement": {
+    "heroTitle": "Adeegyada Dejinta Muhaajiriinta ee Toronto",
+    "heroSubtitle": "Hadafka Barnaamijkeena Dejinta Muhaajiriinta waa in la fududeeyo isdhexgalka bulsho iyo dhaqaale ee kuwa cusub.",
+    "ctaLabel": "Codso Taageero Dejin",
+    "sections": {
+     "0": {
+      "title": "Guudmarka Adeegyada Dejinta",
+      "description": "Waxaan ka caawinaa kuwa cusub inay si buuxda uga qayb qaataan nolosha Kanadiyaanka."
+     },
+     "1": {
+      "title": "Cidda Aan U Adeegno",
+      "description": "Adeegyadu waxay u furan yihiin dhammaan dadka deganaanshaha rasmiga ah ilaa heerka dhalashada."
+     },
+     "2": {
+      "title": "Waxa La-taliyayaasheena Bixiyaan",
+      "description": "Caawinaad guri, tarjumaad, shaqo, foomamka socdaalka, iyo jihayn."
+     },
+     "3": {
+      "title": "Nala Soo Xiriir",
+      "description": "Qof cusub oo Kanada yimid? Nala soo xiriir iimayl, telefoon, ama ballan."
+     }
+    }
+   },
+   "ircc": {
+    "heroTitle": "Xarunta Kheyraadka IRCC",
+    "heroSubtitle": "Hagahaaga rasmiga ah ee habraacyada, foomamka iyo shuruudaha Socdaalka, Qaxootiga iyo Jinsiyadda Kanada.",
+    "ctaLabel": "Geli Kheyraadka IRCC",
+    "sections": {
+     "0": {
+      "title": "Foomamka IRCC iyo Kheyraadka Kale",
+      "description": "Buugga buuxa ee foomamka IRCC oo loo habeeyey qaybaha socdaalka oo leh hagitaan lix luuqadood ah."
+     },
+     "1": {
+      "title": "Diyaarinta Dhalashada",
+      "description": "Barnaamij daboolaya taariikhda Kanada, qaab-dhismeedka dowladda, xuquuqda iyo waajibaadka."
+     },
+     "2": {
+      "title": "Hagayaasha Nolosha Kanada",
+      "description": "Hagayaal ku saabsan nolosha Kanada: daryeel caafimaad, xuquuqda kiraystayaasha, canshuuraha, barnaamijyada gobolka."
+     }
+    }
+   },
+   "language-mentorship": {
+    "heroTitle": "Hagidda Luuqadda Kuwa Cusub",
+    "heroSubtitle": "Ka caawinta kuwa cusub inay dhisaan kalsooni, xirfadaha isgaarsiinta iyo xiriir bulsho.",
+    "ctaLabel": "Noqo Macalin Luuqadeed",
+    "sections": {
+     "0": {
+      "title": "Ku Soo Dhawaada Barnaamijka",
+      "description": "Barnaamijkeena wuxuu taageeraa kuwa cusub horumarinta Ingiriisiga iyo xiriirka bulshadooda cusub."
+     },
+     "1": {
+      "title": "Himiladeena",
+      "description": "Ka caawinta horumarinta ku hadalka Ingiriisiga, xirfadaha shaqada, kalsoonida, iyo taageerada dhaqanka."
+     },
+     "2": {
+      "title": "Waxa Barnaamijku Bixiyo",
+      "description": "Fasalo shakhsi ahaaneed, kulan online ah, iyo taageero luuqado badan leh."
+     },
+     "3": {
+      "title": "Bulsho Macalimiin Taageero Leh",
+      "description": "Macalimiin mutadawiciin ah oo bixiya hagitaan shaqsiyeed iyo ku celcelis wada sheekeysi."
+     },
+     "4": {
+      "title": "Sababta Aad Ugu Biiri Lahayd?",
+      "description": "Isgaarsiin wanaagsan, kalsooni weyn, diyaarin shaqo, iyo xiriir bulsho oo xooggan."
+     }
+    }
+   },
+   "language-services": {
+    "heroTitle": "Adeegyada Luuqadda",
+    "heroSubtitle": "Tababarka Luuqadda ee La Xoojiyay, goobo wada sheekeysi Ingiriisi iyo fasallo jinsiyad.",
+    "ctaLabel": "Codso Adeegyada Luuqadda",
+    "sections": {
+     "0": {
+      "title": "Tababarka Luuqadda ee La Xoojiyay (ELT)",
+      "description": "Ku habboon xirfadlayaasha caalamiga ah ee aan helin shaqo goobtooda khibradda."
+     },
+     "1": {
+      "title": "Goobta Wada Sheekeysiga Ingiriisiga",
+      "description": "Deegaan ammaan ah oo lagu celceliyo Ingiriisiga hal mar toddobaadkii 20-25 qof."
+     },
+     "2": {
+      "title": "Fasallada Jinsiyadda",
+      "description": "Diyaarinta imtixaanka jinsiyadda: taariikhda, juquraafiga, nidaamka siyaasadeed, xuquuqda iyo waajibaadka."
+     }
+    }
+   },
+   "mental-health": {
+    "heroTitle": "Wacyigelinta Caafimaadka Maskaxda iyo Fayoobida",
+    "heroSubtitle": "In ka badan 80% macaamiisheena waa qaxooti la kulmay caqabado. Waxaan la shaqaynaa CAMH iyo CMHA.",
+    "ctaLabel": "Codso Taageerada Caafimaadka Maskaxda",
+    "sections": {
+     "0": {
+      "title": "Iskaashiga Fayoobida Guud",
+      "description": "Wada shaqayn lala yeelanayo CAMH iyo CMHA adeegyo caafimaad iyo fayoobi oo isku dhafan."
+     },
+     "1": {
+      "title": "Adeegyada Taageerada",
+      "description": "Horumarinta xirfadaha la qabsiga, helista kheyraadka bulshada, iyo ilaalinta xasilloonida."
+     },
+     "2": {
+      "title": "Nala Soo Xiriir",
+      "description": "Caafimaad maskaxeed oo wanaagsan waa muhiim. Nala soo xiriir barnaamijkeena wacyigelinta."
+     }
+    }
+   },
+   "employment": {
+    "heroTitle": "Adeegyada Taageerada Shaqada",
+    "heroSubtitle": "Helista shaqo waddan cusub way adkaan kartaa, laakiin adeegyadeena waxay bixiyaan taageero kala duwan.",
+    "ctaLabel": "Geli Taageerada Shaqada",
+    "sections": {
+     "0": {
+      "title": "Raadinta Shaqada & Taageerada Xirfadda",
+      "description": "Aqoon isweydaarsiyo raadinta shaqada, qorista CV-ga, diyaarinta wareysiga, iyo fursadaha isku xirka."
+     },
+     "1": {
+      "title": "Cidda Heli Karta Adeegyada",
+      "description": "Adeegyadu waxay u furan yihiin dhammaan kuwa cusub, mudnaanta qaxootiga iyo codsadayaasha magangelyada."
+     },
+     "2": {
+      "title": "Nala Soo Xiriir",
+      "description": "Xiiseynaysaa Barnaamijkeena Shaqada? Nala soo xiriir iimayl, telefoon, ama ballan."
+     }
+    }
+   },
+   "housing": {
+    "heroTitle": "Adeegyada Taageerada Guriyeynta",
+    "heroSubtitle": "Caawinta shakhsiyaadka iyo qoysaska dakhligoodu hooseeyo helista guri ku habboon oo la awoodi karo.",
+    "ctaLabel": "Codso Taageerada Guriyeynta",
+    "sections": {
+     "0": {
+      "title": "Macluumaadka Guriyeynta & Taageerada",
+      "description": "Caawinaad helista guri, ka hortagga ka saarista, xuquuqda kiraystayaasha, iyo gudbinta xarumaha sharciga."
+     },
+     "1": {
+      "title": "Cidda Heli Karta Adeegyada",
+      "description": "Adeegyadu waxay u furan yihiin dhammaan kuwa cusub iyadoo aan loo eegin xaaladda socdaalka."
+     },
+     "2": {
+      "title": "Nala Soo Xiriir",
+      "description": "Adeegyadu waxay u furan yihiin dhammaan dadka deganaanshaha rasmiga ah oo ay ku jiraan qaxootiga dib loo dejiyey."
+     }
+    }
+   },
+   "women-empowerment": {
+    "heroTitle": "Barnaamijyada Awood-siinta Haweenka",
+    "heroSubtitle": "Saddex qaybood: rabshadaha ka dhanka ah haweenka, shaqada haweenka iyo xirfadaha nolosha, iyo shaqada gaarka ah.",
+    "ctaLabel": "Ku Biir Awood-siinta Haweenka",
+    "sections": {
+     "0": {
+      "title": "Awood-siinta Iyada oo loo Marayo Xirfadaha",
+      "description": "Waxqabadyo tababar iyo taageero dhibbanayaasha si ay uga gudbaan caqabadaha oo ay qaataan door hoggaamineed."
+     },
+     "1": {
+      "title": "Madax-bannaanida Dhaqaale",
+      "description": "Maalgashiga horumarinta xirfadaha, madax-bannaanida dhaqaale, iyo kala duwanaanshaha dhaqanka."
+     },
+     "2": {
+      "title": "Xalalka Ay Bulshadu Waddo",
+      "description": "Taageeridda haweenka nugul iyada oo loo marayo xalal bulsho oo xoojiya isku-tiirsanaanta."
+     }
+    }
+   },
+   "seniors": {
+    "heroTitle": "Barnaamijka Madadaalada Waayeelka",
+    "heroSubtitle": "Barnaamijyo iyo adeegyo waayeelka kor u qaadaya awood-siinta, ka qaybgalka bulshada, iyo fayoobida.",
+    "ctaLabel": "Qor Waayeel",
+    "sections": {
+     "0": {
+      "title": "Caafimaadka, Fayoobida & Cuntooyinka Kulul",
+      "description": "Ilaalinta fayoobida jireed, maskaxeed iyo bulsho oo leh cuntooyin kulul toddobaadle ah."
+     },
+     "1": {
+      "title": "Waxqabadyada & Xiriirka Bulshada",
+      "description": "Waxqabadyo bulsho, madadaalo, iyo fayoobi si waayeelka loo hawlgeliyo oo loo xiro."
+     },
+     "2": {
+      "title": "Ka Qayb Gal",
+      "description": "Waayeel ma tahay mise ma rabtaa inaad taageerto waayeelka? Nala soo xiriir."
+     }
+    }
+   },
+   "food-security": {
+    "heroTitle": "Barnaamijka Gargaarka Cuntada",
+    "heroSubtitle": "Barnaamijkeena wuxuu ka soo jeedaa gargaarka agoomaha iyo waayeelka una kobcay caqabadaha COVID-19.",
+    "ctaLabel": "Taageer Amniga Cuntada",
+    "sections": {
+     "0": {
+      "title": "Qaybinta Cuntada Degdegga ah",
+      "description": "Helitaan joogto ah oo cunto ammaan ah oo nafaqo leh xubnaha bulshada ee nugul."
+     },
+     "1": {
+      "title": "Bakhaarka Cuntada",
+      "description": "In ka badan 600 qoys ayaa hela bakhaarka cuntadeena bil kasta."
+     },
+     "2": {
+      "title": "Nala Soo Xiriir",
+      "description": "La kulantaa cunto yari? Nala soo xiriir. Adeegyadu waxay u furan yihiin dhammaan kuwa cusub."
+     }
+    }
+   },
+   "youth": {
+    "heroTitle": "Barnaamijka Dhalinyarada",
+    "heroSubtitle": "Awood-siinta dhalinyarada cusub iyada oo loo marayo hagitaan, horumarinta hoggaaminta, iyo ka qaybgalka bulshada.",
+    "ctaLabel": "Ku Biir Barnaamijka Dhalinyarada",
+    "sections": {
+     "0": {
+      "title": "Hagitaanka Dhalinyarada",
+      "description": "Taageeridda dhalinyarada 14-24 jir macalimiin tababaran oo hagaya hanuuninta tacliinta iyo isdhexgalka bulshada."
+     },
+     "1": {
+      "title": "Waxqabadyada Waxbarashada",
+      "description": "Naadiyada shaqada guriga, aqoon isweydaarsiyo STEM, fadhiyo farshaxan, horyaallada ciyaaraha, iyo safarro."
+     },
+     "2": {
+      "title": "Waddooyinka Xirfadda",
+      "description": "Hanuunin ku saabsan xulashada koorsooyinka, codsiyada jaamacadda, deeqaha waxbarasho, CV-ga, iyo tababarka."
+     },
+     "3": {
+      "title": "Ka Qayb Gal",
+      "description": "Dhalinyaro cusub mise xiiseynaysaa hagitaan dhalinyaro? Nala soo xiriir."
+     }
+    }
+   },
+   "community-engagement": {
+    "heroTitle": "Ka Qaybgalka Bulshada",
+    "heroSubtitle": "Dhisidda buundooyinka u dhexeeya kuwa cusub iyo bulshada weyn ee Kanada.",
+    "ctaLabel": "La Qayb Gal Bulshada",
+    "sections": {
+     "0": {
+      "title": "Gaarsiinta Bulshada",
+      "description": "Shirar bulsho, isweydaarsi dhaqameed, iyo wada hadallo diimeed si kor loogu qaado isfaham."
+     },
+     "1": {
+      "title": "Abaabulka Mutadawiciinta",
+      "description": "Dhiirigelinta ka qaybgalka muwaadinimada."
+     },
+     "2": {
+      "title": "Dabaaldegyada Dhaqanka",
+      "description": "Dabaaldegyo sanadka oo dhan ah oo muujinaya hiddaha dhaqanka."
+     },
+     "3": {
+      "title": "Iskaashiyada",
+      "description": "Iskaashiyo lala yeesho ururada xaafadaha iyo bulshada."
+     },
+     "4": {
+      "title": "Nala Soo Xiriir",
+      "description": "Xiiseynaysaa iskaashi mise tabaruc? Nala soo xiriir."
+     }
+    }
+   }
+  },
+  "mission": {
+   "title": "Ujeeddo, Aragti & Qiimaha",
+   "subtitle": "Mabaadi'da aasaasiga ah ee hagta adeeg kasta, iskaashi kasta, iyo go'aan kasta oo WORI.",
+   "breadcrumb1": "Ku Saabsan & Maamul",
+   "breadcrumb2": "Ujeeddo, Aragti & Qiimaha",
+   "ourMission": "Ujeeddadeena",
+   "ourVision": "Aragtideena",
+   "whatWeStandFor": "Waxaan taageernaa",
+   "ourSixCoreValues": "Lixda Qiimaha Aasaasiga ah",
+   "values": [
+    {
+     "title": "Naxariista Marka Hore",
+     "description": "Waxaan la kulannaa macmiil kasta si naxariis leh, annagoo aqoonsanayna dhaawaca, adkeysiga, iyo bini'aadantinimada sheeko kasta oo aan la kulanno."
+    },
+    {
+     "title": "Daacadnimada Dhaqanka",
+     "description": "Adeegyadayadu waxay sharfaan aqoonsiyada dhaqanka, luqadaha, iyo caadooyinka, marna ma waydiisanayno macmiisha inay ka tagaan qayb kasta oo nafsadooda ah."
+    },
+    {
+     "title": "Sinnaanta iyo Helitaanka",
+     "description": "Waxaan si firfircoon u burburinnaa caqabadaha guriyeynta, shaqada, daryeelka caafimaadka, iyo waxbarashada dhammaan soogalootiga cusub, iyadoo mudnaanta la siinayo kuwa ugu nugul."
+    },
+    {
+     "title": "Lahaanshaha Bulshada",
+     "description": "Waxaan aaminsanahay in qaxootiga iyo soogalootiga aysan ahayn kuwa qaata sadaqada ee ay yihiin la-hawlgalayaasha dhismaha bulshooyin ka xoog badan oo kala duwanaansho leh."
+    },
+    {
+     "title": "Hal-abuur Ujeedo Leh",
+     "description": "Waxaan qaadannaa tiknoolajiyadda iyo hababka caddaynta ku salaysan si aan u bixino adeegyo waxtar leh, innagoo ilaalinayna xidhiidhka aadanaha ee udub dhexaadka u ah shaqadeena."
+    },
+    {
+     "title": "La Xisaabtanka",
+     "description": "Waxaan si hufan oo daahfurnaan buuxda leh u maaraynnaa deeq kasta, saacad iskaa wax u qabso, iyo iskaashi, annagoo daabacnaa warbixinnada sannadlaha ah ee buuxa iyo daahfurka maaliyadeed."
+    }
+   ],
+   "valuesInAction": "Qiimaha Nolosha",
+   "valuesInActionDesc": "Barnaamij kasta, iskaashi, iyo siyaasad ee WORI waxay ku xiran tahay lixdaan qiimood. Soo arag sida ay u shaqeeyaan.",
+   "fromDirector": "Ka soo jeeda Agaasimaha",
+   "meetBoard": "La kulmo Golaha"
+  },
+  "volunteer": {
+   "application": "Codsiga Saxaabadda",
+   "applicationDesc": "Buuxi foomka hoose. Inta badan codsiga waxaa loo baahdaa 5 maalmood oo shaqo.",
+   "step1": "Tallaabada 1: Macluumaadka Shakhsiga",
+   "step2": "Tallaabada 2: Xiisaha Barnaamijka",
+   "step2Desc": "Dooro dhamaan barnaamijyada aad rabto inaad ku shaqayso.",
+   "step3": "Tallaabada 3: Diyaar-garoowga & Waayo-aragnimada",
+   "availability": "Diyaar-garoowga",
+   "selectAvailability": "Dooro diyaar-garoowga",
+   "weekdaysDay": "Maalmo shaqo — Maalintii",
+   "weekdaysEvening": "Maalmo shaqo — Habeenkii",
+   "weekends": "Toddobaadka dhammaadka",
+   "flexible": "Dabbaaldeggan",
+   "eventsOnly": "Dhacdooyin keliya",
+   "relevantExperience": "Waayo-aragti La xiriirta",
+   "experiencePlaceholder": "Noo sheeg waayo-aragti, aqoon, ama shahaadooyin kula xiriirta...",
+   "nextStep": "Tallaabada Xiga",
+   "back": "Dib u noqo",
+   "submitApplication": "Gudbi Codsiga",
+   "applicationSubmitted": "Codsiga la gudbiyay",
+   "thankYou": "Mahadsanid xiisahaada ku saabsan saxaabadda WORI. Kooxdeena ayaa kula soo xiriiri doonta 5 maalmood.",
+   "returnHome": "Ku noqo Bogga Hore",
+   "fromDirector": "Ka soo jeeda Agaasimaha",
+   "personalInfo": "Macluumaadka Shakhsiga",
+   "programInterest": "Xiisaha Barnaamijka",
+   "availabilityExperience": "Diyaar-garoowga & Waayo-aragnimada"
+  },
+  "accessibility": {
+   "title": "Bayaanka Helitaanka",
+   "subtitle": "Waxaan ka goan nahay inaan websaydhkayaga ka dhigno mid ay heli karaan qof walba, oo ay ku jiraan dadka naafada ah.",
+   "commitment": "Ballanqaadkayaga",
+   "commitmentText": "WORI waxay ka goan tahay bixinta websaydh ay heli karaan dhagaystayaasha ugu ballaaran ee suurtogalka ah, iyadoon loo eegin tiknoolajiyadda ama awoodda.",
+   "standards": "Heerarka Aan Raacno",
+   "standardsText": "Websaydhkani wuxuu higsanayaa inuu waafaqo heerarka WCAG 2.1 Heerka AA.",
+   "whatWeDo": "Waxa Aan Qabaneyno",
+   "whatWeDoItem1": "Isticmaalka xarfaha cad ee la akhriyi karo iyo kala duwanaansho midab oo ku filan",
+   "whatWeDoItem2": "Bixinta beddelka qoraalka sawirada markii suurtogal ah",
+   "whatWeDoItem3": "Hubinta in websaydhka lagu dhex socon karo kiiboodhka oo keliya",
+   "whatWeDoItem4": "Isticmaalka HTML-ga macnaha leh si loo caawiyo akhristayaasha shaashadda",
+   "whatWeDoItem5": "Bixinta hagitaan joogto ah dhammaan bogagga",
+   "whatWeDoItem6": "Taageeridda shaqeynta weyneynta biraawsarka illaa 200% iyada oo aan lumin waxa ku jira",
+   "whatWeDoItem7": "Ka dhigista foomamka kuwo la heli karo oo leh calaamado ku habboon",
+   "languageSupport": "Taageerada Luuqadaha",
+   "languageSupportText": "Websaydhkayagu wuxuu taageeraa luuqado badan. Luuqadaha la heli karo waxaa ka mid ah Ingiriis, Faransiis, Carabi, Amxaari, Soomaali, Tigrinya, Sawaaxili, Oromo, iyo Hawusa.",
+   "limitations": "Xaddidaadaha",
+   "limitationsText": "Qaar ka mid ah dukumiintiyada hore ayaa laga yaabaa inaysan si buuxda loo heli karin. Haddii aad u baahan tahay dukumiinti qaab kale ah, fadlan nala soo xiriir.",
+   "feedback": "Ra yi-celinta & Caawimaadda",
+   "feedbackText1": "Waxaan soo dhaweynaynaa ra yi-celintaada ku saabsan helitaanka websaydhkan:",
+   "feedbackText2": "Waxaan higsanaynaa inaan ka jawaabno ra yi-celinta helitaanka 5 maalmood oo shaqo gudahood."
+  },
+  "privacy": {
+   "title": "Asturnaantaada",
+   "subtitle": "Waxaan ixtiraamaynaa astaantaada gaarka ah waxaana ka goan nahay ilaalinta macluumaadkaaga shakhsiga ah.",
+   "lastUpdated": "Markii ugu dambeysay ee la cusboonaysiiyay: Luulyo 2026",
+   "s1Title": "1. Macluumaadka Aan Ururino",
+   "s1Text": "Markaad booqato websaydhkayaga, nala soo xiriirto, buuxiso foom, ama tabaruc sameyso, waxaan ururin karnaa macluumaadkan soo socda:",
+   "s1Item1": "Magacaaga iyo faahfaahinta xiriirka (cinwaanka iimaylka, lambarka taleefanka)",
+   "s1Item2": "Macluumaadka aad ku bixiso foomamka xiriirka, codsiyada mutadawicnimada, ama foomamka tabaruca",
+   "s1Item3": "Xogta isticmaalka websaydhka sida bogagga la booqday iyo waqtiga lagu qaatay goobta (anoon la aqoonsan karin)",
+   "s2Title": "2. Sida Aan U Isticmaalno Macluumaadkaaga",
+   "s2Text": "Waxaan u isticmaalnaa macluumaadkaaga kaliya ujeedooyinka aad ogolaatay:",
+   "s2Item1": "Si aan uga jawaabno codsiyadaada oo aan u bixino adeegyada aad codsatay",
+   "s2Item2": "Si aan u maamulno tabarucaadka oo aan u bixino rasiidhada canshuuraha",
+   "s2Item3": "Si aan u dirno wargeysyada ama cusboonaysiinta mar mar (kaliya haddii aad iska diiwaangelisay)",
+   "s2Item4": "Si aan u hagaajino websaydhkayaga iyo adeegyadayada",
+   "s3Title": "3. Wadaagista Macluumaadka",
+   "s3Text": "Ma iibinno, ma ganacsanno, mana kirayno macluumaadkaaga shakhsiyeed dhinacyada saddexaad. Waxaan la wadaagi karnaa macluumaadka kaliya:",
+   "s3Item1": "Bixiyayaasha adeegga ee la aamini karo ee naga caawiya maaraynta websaydhkayaga iyo maamulida tabarucaadka",
+   "s3Item2": "Marka sharcigu u baahdo ama si aan u ilaalino xuquuqdayada",
+   "s3Item3": "Ogolaanshahaaga cad",
+   "s4Title": "4. Amniga Xogta",
+   "s4Text": "Waxaan qaadnaa taxaddarro macquul ah si aan u ilaalino macluumaadkaaga shakhsiga ah. Websaydhkayagu wuxuu isticmaalaa isku xirnaan ammaan ah (HTTPS).",
+   "s5Title": "5. Kukiyada",
+   "s5Text": "Websaydhkayagu wuxuu isticmaali karaa kukiyo si loo hagaajiyo khibraddaada baarista. Waad damin kartaa kukiyada goobaha biraawsarkaaga wakhti kasta.",
+   "s6Title": "6. Xuquuqdaada",
+   "s6Text": "Waxaad xaq u leedahay:",
+   "s6Item1": "Inaad codsato helitaanka macluumaadka shakhsiyeed ee aan ku hayno adiga",
+   "s6Item2": "Inaad na weydiisato inaan saxno ama tirtirno macluumaadkaaga",
+   "s6Item3": "Inaad ka joojiso xiriirkayaga wakhti kasta",
+   "s6Item4": "Inaad ka laabato ogolaanshaha habaynta xogta",
+   "s7Title": "7. Nala Soo Xiriir",
+   "s7Text": "Haddii aad wax su aalo ah ka qabto siyaasaddan asturnaanta ama sida aan u maamulno xogtaada, fadlan nala soo xiriir:"
+  },
+  "terms": {
+   "title": "Shuruudaha Adeegga",
+   "subtitle": "Adoo isticmaalaya websaydhkayaga, waxaad oggolaatay shuruudahan. Fadlan si taxaddar leh u akhri.",
+   "lastUpdated": "Markii ugu dambeysay ee la cusboonaysiiyay: Luulyo 2026",
+   "s1Title": "1. Aqbalaadda Shuruudaha",
+   "s1Text": "Adoo gala oo isticmaala websaydhka WORI, waxaad oggolaatay inaad ku xirnaato Shuruudahan Adeegga.",
+   "s2Title": "2. Waxa Ku Jira Websaydhka",
+   "s2Text": "Dhammaan waxa ku jira websaydhkan waa hantida WORI. Ma soo saari kartid mana u isticmaali kartid ujeeddooyin ganacsi ogolaansho la aan.",
+   "s3Title": "3. Tabarucaadka",
+   "s3Text": "Dhammaan tabarucaadka waxaa lagu maamulaa aaladaha ammaanka ee dhinacyada saddexaad. WORI waa hay ad samafal oo Canadian ah oo diiwaangashan.",
+   "s4Title": "4. Xiriiriyeyaasha Dibadda",
+   "s4Text": "Websaydhkayagu wuxuu ka koobnaan karaa xiriiriyeyaal websaydhayaal dibadda ah. WORI mas uul kama saarna waxa ku jira websaydhayaasha dhinacyada saddexaad.",
+   "s5Title": "5. Helitaanka Adeegga",
+   "s5Text": "Waxaan ku dadaaleynaa inaan websaydhkayaga heli karno, laakiin ma dammaanad qaadno helitaan aan kala go lahayn.",
+   "s6Title": "6. Xaddidaadda Masuuliyadda",
+   "s6Text": "WORI masuul kama noqon doonto waxyeelooyin ka dhasha isticmaalka websaydhkan. Macluumaadka halkan ku yaal waa ujeeddooyin macluumaad guud oo keliya.",
+   "s7Title": "7. Isbeddellada Shuruudaha",
+   "s7Text": "Waxaan xaq u leenahay inaan cusboonaysiino Shuruudahan wakhti kasta. Isticmaalka joogtada ah ee websaydhka ka dib isbeddellada waxay ka dhigan tahay aqbalaadda shuruudaha cusub.",
+   "s8Title": "8. Xiriir",
+   "s8Text": "Wixii su aalo ah oo ku saabsan shuruudahan, nala soo xiriir:"
+  },
+  "contact": {
+   "getInTouch": "Nala soo xiriir",
+   "headOffice": "Xafiiska Ugu Weyn",
+   "phone": "Telefoonka",
+   "email": "Iimaylka",
+   "scheduleConsultation": "Qabso La-tasho",
+   "scheduleDesc": "Buuxi foomka hoose oo kooxdeena ayaa kula soo xiriiri doonta 24 saacadood si aad u qabato la-tasho.",
+   "requestSubmitted": "Codsiga la gudbiyay",
+   "requestSubmittedDesc": "Kooxdeena ayaa kula soo xiriiri doonta 24 saacadood. Mahadsanid.",
+   "fullName": "Magaca oo dhan",
+   "phoneLabel": "Telefoonka",
+   "serviceNeeded": "Adeegga Loo baahan yahay",
+   "preferredDate": "Taariikhda La doortay",
+   "preferredLanguage": "Luqadda La doortay",
+   "additionalNotes": "Xusuusin Dheeraad ah",
+   "selectService": "Dooro adeeg",
+   "selectLanguage": "Dooro luqad",
+   "submitRequest": "Gudbi Codsiga La-tashada"
+  },
+  "booking": {
+   "title": "Ballan Qabso",
+   "subtitle": "La-tashi bilaash ah oo qarsoodi ah kula qabso kooxdeena dejinta ee luqadaha badan.",
+   "yourInfo": "Macluumaadkaaga",
+   "yourInfoDesc": "Waxaan u isticmaali doonaa tan si aan kuula soo xiriirno oo aan u xaqiijino ballantaada.",
+   "appointmentDetails": "Faahfaahinta Ballanta",
+   "appointmentDetailsDesc": "Noo sheeg waxa aad u baahan tahay iyo goorta kugu habboon.",
+   "reviewSubmit": "Dib u eeg oo Gudbi",
+   "reviewSubmitDesc": "Fadlan xaqiiji faahfaahinta hoose ka hor inta aadan gudbin.",
+   "timezone": "Soonaha Waqtiga",
+   "urgency": "Degdegga",
+   "urgencyStandard": "Caadi (5 maalmood gudahood)",
+   "urgencyUrgent": "Degdeg ah (48 saacadood gudahood)",
+   "preferredTime": "Waqtiga La Doorbidayo",
+   "selectTime": "Dooro waqti",
+   "confirmAppointment": "Xaqiiji Ballanta",
+   "appointmentRequested": "Ballan La Cod saday",
+   "appointmentRequestedDesc": "Mahadsanid. Kooxdeena soo dhaweynta ayaa kula soo xiriiri doonta 24 saacadood gudahood.",
+   "returnHome": "Ku Noqo Bogga Hore",
+   "appointmentInfo": "Macluumaadka Ballanta",
+   "appointmentInfoItem1": "La-tashiyada hore waxay socdaan 45-60 daqiiqo.",
+   "appointmentInfoItem2": "Dhammaan la-tashiyadu waa bilaash.",
+   "appointmentInfoItem3": "La-tashiyo ayaa lagu heli karaa 6 luuqadood.",
+   "appointmentInfoItem4": "Caawimaad degdeg ah u baahan tahay? Wac khadkeena dhibaatada.",
+   "ourLocation": "Goobteena",
+   "faq": "Su'aalaha Badanaa La Isweydiiyo",
+   "faq1Q": "Yaa xaq u leh la-tashi?",
+   "faq1A": "La-tashiyadu waxay u furan yihiin dhammaan qaxootiga, soogalootiga iyo kuwa cusub. Adeegyadu waa bilaash oo qarsoodi ah.",
+   "faq2Q": "La-tashiyada lagu heli karo luuqado kee baa?",
+   "faq2A": "Waxaan bixinaa la-tashiyo Ingiriis, Faransiis, Carabi, Axmaari, Soomaali iyo Tigrinya.",
+   "faq3Q": "La-tashi caadi ah intee buu qaataa?",
+   "faq3A": "La-tashiyada hore waxay caadiyan socdaan 45-60 daqiiqo.",
+   "faq4Q": "Ma keeni karaa qof qoyska ka mid ah ama saaxiib?",
+   "faq4A": "Haa, waxaad keeni kartaa hal qof oo kaa taageera.",
+   "faq5Q": "Maxaan u baahanahay inaan la-tashigayga keeno?",
+   "faq5A": "Haddii ay jiraan, keen dukumeentiyada ku habboon sida waraaqaha socdaalka.",
+   "faq6Q": "Intee goor ah ayaan ballan heli karaa?",
+   "faq6A": "Kooxdeena soo dhaweynta waxay ka jawaabtaa 24 saacadood gudahood."
+  }
+ },
+ "w": {
+  "ui": {
+   "language": "Luuqadda",
+   "chooseLanguage": "Dooro luuqaddaada",
+   "languagesNote": "Boggan wuxuu ku qoran yahay 12 luuqadood.",
+   "skip": "U gudub nuxurka",
+   "menu": "Liiska",
+   "close": "Xir",
+   "seeAll": "Dhammaan eeg",
+   "swipe": "Dhinac u jiid si aad wax badan u aragto",
+   "photos": "sawirro",
+   "photo": "Sawir",
+   "of": "ka mid ah",
+   "prev": "Hore",
+   "next": "Xiga",
+   "getHelp": "Hel caawimaad hadda",
+   "book": "Ballan qabso",
+   "call": "Wac",
+   "email": "Iimayl",
+   "office": "Xafiiskayaga",
+   "inYourLanguage": "Caawimaad luuqaddaada ah",
+   "charity": "Hay’ad samafal oo diiwaangashan",
+   "newsEvents": "Wararka iyo dhacdooyinka",
+   "programs": "Barnaamijyada",
+   "report": "Warbixinta 2020–2022"
+  },
+  "home": {
+   "lead": "Hay’ad samafal oo Toronto ku taal oo ka caawisa qaxootiga iyo soogalootiga cusub inay degaan, helaan guri iyo shaqo, bartaan luuqadda oo ay ka mid noqdaan bulshada.",
+   "factsTitle": "Shaqadayada tirooyin ahaan, 2020–2022",
+   "fInquiries": "qof ayaa naga codsaday caawimaad",
+   "fServed": "ayaa helay adeegyadeena",
+   "fLanguages": "luuqadood boggan",
+   "fPrograms": "barnaamij iyo adeeg",
+   "storiesTitle": "Ereyadooda",
+   "storiesNote": "Fariimo macmiil oo lagu daabacay warbixintayada 2020–2022, luuqaddii lagu qoray.",
+   "galleryTitle": "Nolosha WORI",
+   "galleryLead": "Abaalmarino, soo dhoweyn, qaybinta cuntada, yoga iyo dabaaldegyo bulshadeena."
+  },
+  "about": {
+   "profileTitle": "Annaga waa ayo",
+   "p1": "Ururka Wadi-Kaja ee Qaxootiga iyo Soogalootiga (WORI) waa hay’ad samafal oo diiwaangashan oo ay aasaaseen koox muwaadiniin ah si ay uga jawaabaan baahiyaha qaxootiga iyo soogalootiga cusub ee dega aagga Scarborough.",
+   "p2": "Waxaan gargaar iyo ka-nasasho saboolnimo siinaa kuwa ugu nugul: qaxootiga, agoonta, haweenka khatarta ku jira, dadka waayeelka ah iyo soogalootiga cusub ee Toronto Weyn. Waxaan sidoo kale bixinaa adeegyo dejin, tarjumaad qoraal iyo af.",
+   "p3": "Adeegyadeenu waxay ilaa markaas gaareen gobolka Kitchener iyo Waterloo. Waxaan ku tiirsannahay bulshada si aan u qiimeyno baahiyaha reer Kanada cusub una dhisno barnaamijyo daboola.",
+   "mission": "WORI waxay u heellan tahay hagaajinta tayada nolosha qaxootiga iyo soogalootiga. Waxaan bixinaa barnaamijyo iyo adeegyo kor u qaada ka-qaybgalkooda bulsho iyo dhaqaale, si ay wax ugu biiriyaan bulshada Kanada oo ay sharaf ugu noolaadaan.",
+   "vision": "Qaxooti iyo soogalooti ku nool nolol isku filan oo sharaf leh, bulsho wada-dhan ah dhexdeeda.",
+   "edTitle": "Fariinta Agaasimaha Fulinta",
+   "ed1": "Waxaan u mahadcelinayaa dhammaan deeq-bixiyeyaashayada tabarucaadkooda lacageed iyo alaab ee noo suurtagelinaya inaan adeegyo muhiim ah siino macaamiisheena, iyo Guddiga Agaasimayaasha taageeradiisa gaarka ah.",
+   "ed2": "Si wadajir ah ayaan si adag u shaqeynay si aan uga gudubno caqabadaha qaybtayada. Iskaashigayaga ururrada kale ee u adeega soogalootiga wuxuu ka caawiyay soogalooti badan inay si guul leh u degaan, adeegyadeenna, laga bilaabo caawinta dukumentiyada iyo gudbinta ilaa tarjumaadda iyo qaybinta cuntada, waxay gaareen 3,906 qaxooti iyo soogalooti.",
+   "ed3": "Waxaan u mahadcelinayaa shaqaalaheena shaqadooda heerka sare ah iyo mutadawiciinteena saacadaha aan la tirin karin ee taageerada. Waxaan hubaa inaan ururkan gaarsiin doono heer cusub.",
+   "teamTitle": "Kooxdayada",
+   "boardTitle": "Guddiga Agaasimayaasha",
+   "volunteersTitle": "Mutadawiciin",
+   "reportSource": "Kooxda iyo guddiga sida ku qoran warbixinta 2020–2022."
+  },
+  "role": {
+   "ed": "Agaasimaha Fulinta",
+   "gm": "Maareeyaha Guud",
+   "settlement": "Shaqaalaha Dejinta",
+   "program": "Maareeyaha Barnaamijka",
+   "volunteers": "Isku-duwaha Mutadawiciinta",
+   "president": "Guddoomiyaha",
+   "member": "Xubin Guddi",
+   "fundraising": "Maareeyaha Lacag-ururinta",
+   "treasurer": "Hayaha Maaliyadda",
+   "secretary": "Xoghayaha"
+  },
+  "report": {
+   "title": "Warbixinta 2020–2022",
+   "lead": "Cidda aan caawinnay, meesha lacagtu ka timid iyo meesha ay aaday, iyo waxa aan hagaajin doonno.",
+   "revenue": "Dakhli",
+   "expenses": "Kharash",
+   "refugee": "Taageero toos ah oo qaxootiga",
+   "statementNote": "Tirooyin laga soo qaatay bayaannadayada hawlgalka (2020, 2021 iyo 2022), doollarka Kanada.",
+   "download": "Soo dejiso warbixinta oo dhan (PDF)",
+   "improveTitle": "Waxa aan hagaajin doonno",
+   "i1": "Shaqaale iyo la-hawlgalayaal badan si loo daboolo baahida sii kordheysa ee gargaarka sharci iyo guriyeynta.",
+   "i2": "Maaliyad xoog leh: maalgelin xor ah iyo kayd hawlgal oo badan.",
+   "i3": "Warbixino saameyn oo cad oo loogu talagalay deeq-bixiyeyaasha iyo tababar mideysan oo mutadawiciinta.",
+   "i4": "Adeegyo dijitaal ah iyo kuwo fog si loo gaabiyo waqtiga sugitaanka.",
+   "i5": "Guddi si fiican u matala bulshooyinka aan u adeegno, oo leh xubno ka mid ah."
+  },
+  "partners": {
+   "funders": "Maalgeliyeyaasha",
+   "partners": "La-hawlgalayaasha bulshada",
+   "lead": "Waxaan la shaqeynaa maalgeliyeyaashan iyo ururradan si aan u wadaagno khibrad, wadajir u tababarno una adeegno macaamiisheena si fiican."
+  },
+  "help": {
+   "title": "Hel caawimaad hadda",
+   "lead": "Haddii adiga ama qof aad taqaanno khatar ama dhibaato ku jiro, adeegyadan bilaashka ah waxay jawaabaan 24 saacadood maalin kasta.",
+   "emergency": "Degdeg: booliis, dab-demis, gargaar caafimaad",
+   "suicide": "Khadka caawinta xasaradda is-dilka: wac ama qoraal dir",
+   "211": "Cunto, guri iyo adeegyo bulsho oo kuu dhow",
+   "kids": "Taleefanka Caawinta Carruurta, dhallinyarada",
+   "women": "Khadka caawinta haweenka la xadgudbay (Ontario)",
+   "worI": "Xafiiska WORI (saacadaha shaqada)",
+   "notEmergency": "WORI ma aha adeeg degdeg ah. Xaalad degdeg ah, mar walba wac 911."
+  },
+  "gal": {
+   "awards": "Xafladda abaalmarinta",
+   "welcome": "Soo dhoweynta qaxootiga",
+   "outreach": "Gaarsiinta bulshada",
+   "sharing": "U qaybinta agoonta iyo dadka u baahan",
+   "yoga": "Kulamada yoga",
+   "seniors": "Barnaamijka madadaalada waayeelka",
+   "team": "Dadkeena",
+   "moments": "Daqiiqado kale"
+  }
+ }
+}

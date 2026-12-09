@@ -1,45 +1,34 @@
 {
-  "name": "react",
+  "name": "wori",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "type-check": "tsc --noEmit --project tsconfig.app.json"
+    "type-check": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
-    "i18next": "^25.3.2",
+    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "@fontsource/noto-sans-ethiopic": "^5.3.1",
+    "@fontsource/noto-sans-hebrew": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "react": "^19.1.2",
     "react-dom": "^19.1.2",
-    "react-i18next": "^15.6.0",
-    "react-router-dom": "^7.6.3",
-    "i18next-browser-languagedetector": "^8.2.0",
-    "firebase": "12.0.0",
-    "@supabase/supabase-js": "2.57.4",
-    "@stripe/react-stripe-js": "4.0.2",
-    "recharts": "3.2.0",
-    "lucide-react": "^0.469.0"
+    "react-router-dom": "^7.6.3"
   },
   "devDependencies": {
-    "@eslint/js": "^9.30.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.0.1",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9.30.1",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
-    "globals": "^16.3.0",
+    "jiti": "^2.6.1",
     "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.17",
-    "typescript": "~5.8.3",
-    "typescript-eslint": "^8.35.1",
-    "vite": "^8.0.1",
-    "unplugin-auto-import": "^19.3.0",
     "source-map": "^0.7.6",
-    "jiti": "^2.6.1"
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.8.3",
+    "vite": "^8.0.1"
   }
 }

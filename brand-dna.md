@@ -1,30 +1,26 @@
-# Brand DNA: WORI: Wadi-Kaja Organization for Refugee & Immigrant Services
+# Brand DNA: WORI (Wadi-Kaja Organization for Refugees and Immigrants)
 
-**Status: DRAFT, extracted from the current site on 10 Nov 2026. Not yet approved by the client.**
-Everything marked ❓ must come from the client or Jacques. Method: the studio's brand-dna.md (PRO Website Builder project).
+**Status: design system in use since the redesign of 9 Dec 2026 (chosen by the studio; client has not reviewed it yet).**
 
 ## 1. DNA brief
-1. **Who they are:** Toronto charity (Reg. 74887 3338 RR0001) supporting refugees, newcomers and immigrants: settlement, housing, language mentorship, IRCC guidance, emergency relief.
-   **Who they serve:** ❓ confirm (current site suggests the audience above).
-   **What visitors must do:** get help (crisis centre, booking), donate, volunteer, partner.
-2. **Personality:** ❓ 3 adjectives they ARE: ___, ___, ___ / 2 they are NOT: ___, ___.
-3. **Cultural and visual roots:** Multilingual community: the site loads Arabic (Noto Naskh Arabic, Cairo) and Hebrew (Heebo, Noto Sans Hebrew) fonts. ❓ Which languages are served and which cultures the organisation centres.
-4. **References:** ❓ 3 sites they love (and exactly what about each) + 1 they dislike.
-5. **Real assets:** ❓ logo files (vector), brand colours/fonts already in use (print, signage, social), real photos and video. Current site: 0 Readdy placeholder image URLs.
+1. **Who they are:** a Scarborough (Toronto) registered charity serving refugees and new immigrants, also in Kitchener-Waterloo. **Visitors must:** find help in their language, book an appointment, donate, volunteer.
+2. **Personality:** welcoming, dignified, hopeful / not pitiful, not corporate.
+3. **Roots:** the logo (green hills, blue river, trees), 12 languages of the communities served, real photos of their events.
+4. **References:** ❓ ask the client.
+5. **Real assets:** logo (`/media/brand/`), ~680 event photos, the 2020–2022 report.
 
-## 2. Design system (current, as built; to be approved or replaced)
-| Colour | Role today |
-|---|---|
-| `#0F4C3A` | deep emerald (dominant) |
-| `#C5A059` | muted gold accent |
-| `#FBFBF6` | cream |
-| `#232B28` | charcoal |
+## 2. Design system
+| Token | Hex | Meaning |
+|---|---|---|
+| pine | `#0f2a22` | depth and trust (hero, footer) |
+| meadow | `#7cbc43` | the logo's hills: growth, primary actions |
+| sky | `#2aa3dc` | the logo's river: the journey, links |
+| paper | `#f7f3ea` | welcome (background) |
+| clay | `#c4552a` | giving (Donate) and urgent help |
 
-- **Type:** Playfair Display (headings), Inter (body); Arabic: Noto Naskh Arabic / Cairo; Hebrew: Heebo / Noto Sans Hebrew
-- **Layout rhythm / shape language / imagery / motion:** ❓ not defined yet (Readdy defaults).
-- **Signature moment:** ❓ none yet. Must be one element only this brand has.
-- **Overlap with other clients:** Playfair + Inter pairing shared with many Readdy sites. Gold accent close to Sankofa, Kwetu, Elite Atelier, JRFAN and Jacques' portfolio (#D4AF37 family). Keep WORI's gold muted or replace it.
-
-## 3. Before launch
-- Could this site be mistaken for any other client's site? If yes, push the signature moment, type and imagery further.
-- All placeholders replaced or listed in `PLACEHOLDERS.md`.
+- **Type:** Young Serif for Latin headings; Noto Sans family for text and for Arabic-script, Hebrew and Ethiopic headings. No gold (keeps clear of Sankofa, Kwetu, Elite Atelier, JRFAN).
+- **Signature moments:**
+  1. **"Welcome" in 12 languages** cycling in the hero, each in its own script.
+  2. **Rolling hills** from the logo as the transition between sections.
+  3. The language sheet and the 12-language ribbon: the visitor's language is never more than one tap away; full right-to-left layout for Arabic, Persian, Urdu and Hebrew.
+- **Imagery:** real WORI photos first; stock only where a program has none.
