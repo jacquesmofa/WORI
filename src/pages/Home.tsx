@@ -225,7 +225,7 @@ export default function Home() {
           <SwipeRow label={t('home.galleryTitle')} itemWidth="min(70vw, 17rem)">
             {albumCards.map((a) => (
               <Link key={a.id} to={to(`/events/${a.id}`)} className="group relative block overflow-hidden rounded-[1.25rem]">
-                <Photo src={a.id === 'awards25' ? site.slides[0].image : a.photos[0]} alt="" sizes="272px" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Photo src={a.cover} alt="" sizes="272px" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine/90 via-pine/50 to-transparent p-4 pt-14 text-white">
                   <span className="block text-xs font-semibold text-meadow">{t(`events.albums.${a.id}.w`)}</span>
                   <span className="mt-1 block font-bold leading-snug">{t(`events.albums.${a.id}.t`)}</span>

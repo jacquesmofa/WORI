@@ -39,7 +39,7 @@ export function Events() {
             <li key={a.id} data-reveal style={{ ['--d' as string]: `${(i % 3) * 70}ms` }}>
               <Link to={to(`/events/${a.id}`)} className="lift group block h-full overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
                 <div className="relative overflow-hidden">
-                  <Photo src={a.id === 'awards25' ? site.slides[0].image : a.photos[0]} alt="" sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Photo src={a.cover} alt="" sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute end-3 top-3 rounded-full bg-pine/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">{a.photos.length} {t('ui.photos')}</span>
                 </div>
                 <div className="p-6">
@@ -78,7 +78,7 @@ export function AlbumPage() {
   const others = albums.filter((x) => x.id !== a.id).slice(0, 4);
   return (
     <>
-      <PageHero kicker={t(`events.albums.${a.id}.w`)} title={title} lead={t(`events.albums.${a.id}.d`)} image={a.id === 'awards25' ? site.slides[0].image : a.photos[0]}
+      <PageHero kicker={t(`events.albums.${a.id}.w`)} title={title} lead={t(`events.albums.${a.id}.d`)} image={a.cover}
         crumbs={[{ to: to('/events'), label: t('nav.events') }, { to: to(`/events/${a.id}`), label: title }]}>
         <p className="mt-4 text-sm font-semibold text-white/75">{a.photos.length} {t('ui.photos')}</p>
       </PageHero>
@@ -96,7 +96,7 @@ export function AlbumPage() {
         <h2 className="text-2xl">{t('events.albumsTitle')}</h2>
         <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {others.map((o) => (
-            <li key={o.id}><Link to={to(`/events/${o.id}`)} className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-line"><Photo src={o.id === 'awards25' ? site.slides[0].image : o.photos[0]} alt="" sizes="25vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /><span className="block p-3 text-sm font-bold leading-snug">{t(`events.albums.${o.id}.t`)}</span></Link></li>
+            <li key={o.id}><Link to={to(`/events/${o.id}`)} className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-line"><Photo src={o.cover} alt="" sizes="25vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /><span className="block p-3 text-sm font-bold leading-snug">{t(`events.albums.${o.id}.t`)}</span></Link></li>
           ))}
         </ul>
       </section>

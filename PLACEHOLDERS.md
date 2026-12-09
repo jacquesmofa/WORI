@@ -1,18 +1,16 @@
 # PLACEHOLDERS: WORI (wadikajaorganization.org)
 
-Nothing below is shown as a placeholder on the site. Unconfirmed items are left out. Ask the client; do not invent.
+Nothing is shown as a placeholder on the site. Anything not on the official site was left out. Ask the client; do not invent.
 
-## To confirm
-- **Founding year**: the old site said "Since 2008"; the 2020–2022 report says WORI was "founded in 2020" and also mentions a "4th anniversary". No year is shown until confirmed.
-- **Current board**: the site shows the board and team from the 2020–2022 report. The old site also listed Stephen Watt, Shams Erfan, Adam Ahmed and Hamdan Mohamat Youssouif (photos exist): add them if they are current members.
-- **Office hours**: removed (the old ones were not confirmed). Add real hours to `data.json` and the Contact page if wanted.
-- **Newer figures**: only 2020–2022 numbers are shown. Send the 2023–2025 report to add them.
-- **Social links**: Facebook, X, YouTube, TikTok kept from the old site; Instagram (`ordera1643`) and the Executive Director's personal LinkedIn were dropped.
-- **Events**: no dated upcoming events are shown (the old ones were invented). Send real dates to add an events list.
+## To confirm with WORI
+- **Office hours**: not on the official site, so none are shown.
+- **Booking page note**: the official booking page still mentions COVID in-person limits (from 2020); left out as outdated.
+- **2024 report figures**: the 2024 PDF is a scanned document (no text), so only the 2025 figures are shown in numbers; the 2024 PDF is linked.
+- **Board Chair**: the 2025 report names Babiker Yakob Abdelgadir as Board Chair, but the official Board page does not list him. The board page shows the official list only; the report quote keeps his name.
+- **Instagram**: the official site links to `instagram.com/ordera1643`; kept as is, please confirm it is WORI's account.
 
 ## Translations
-- Amharic, Tigrinya, Afaan Oromoo and Hausa were already incomplete: some program texts still show in English on those pages. A native speaker should complete `src/content/i18n/am|ti|om|ha.json` (key `pages.services`).
-- The new texts (section `w`) were written for all 12 languages by the studio; a native-speaker check is recommended, especially Tigrinya, Oromo and Hausa.
+- All 12 languages are complete and were translated from the English text by the studio. A quick read by a native speaker is still recommended, especially Tigrinya, Afaan Oromoo, Hausa and Somali.
 
 ## Publishing
-- FTP to Network Solutions fails (connection refused on 184.107.91.1:21). The new site is on GitHub (`main`) but not live until this is fixed.
+- FTP to Network Solutions fails (connection refused on 184.107.91.1:21). The site is on GitHub (`main`) and on the Netlify test link, but not on wadikajaorganization.org until this is fixed or the domain is pointed to Netlify.

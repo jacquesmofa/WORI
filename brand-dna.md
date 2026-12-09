@@ -20,7 +20,7 @@
 
 - **Type:** Young Serif for Latin headings; Noto Sans family for text and for Arabic-script, Hebrew and Ethiopic headings. No gold (keeps clear of Sankofa, Kwetu, Elite Atelier, JRFAN).
 - **Signature moments:**
-  1. **"Welcome" in 12 languages** cycling in the hero, each in its own script.
+  1. **Hero slideshow** of WORI's own photos (bright, light shading, slow zoom) with **"Welcome" in 12 languages** cycling over it, each in its own script.
   2. **Rolling hills** from the logo as the transition between sections.
   3. The language sheet and the 12-language ribbon: the visitor's language is never more than one tap away; full right-to-left layout for Arabic, Persian, Urdu and Hebrew.
-- **Imagery:** real WORI photos first; stock only where a program has none.
+- **Imagery:** only WORI's own photos, each in the album it belongs to. No stock photos. A program without a matching photo gets a colour tile with its icon, never an unrelated picture.

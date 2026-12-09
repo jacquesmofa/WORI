@@ -241,7 +241,8 @@
    "id": "canada26",
    "photos": [
     "/media/photos/o-2026-06-wadi-kaja-canada-day-2026.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2026-06-wadi-kaja-canada-day-2026.webp"
   },
   {
    "id": "iftar26",
@@ -249,7 +250,8 @@
     "/media/photos/o-2026-03-iftar-2.webp",
     "/media/photos/o-2026-03-iftar-3.webp",
     "/media/photos/o-2026-03-iftar-4.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2026-03-iftar-4.webp"
   },
   {
    "id": "awards25",
@@ -280,7 +282,8 @@
     "/media/photos/o-2026-02-wori-awards-24-scaled.webp",
     "/media/photos/o-2026-02-wori-awards-25-scaled.webp",
     "/media/photos/o-2026-02-wori-awards-26-scaled.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2026-02-wori-awards-9-scaled.webp"
   },
   {
    "id": "seniors25",
@@ -294,7 +297,8 @@
     "/media/photos/o-2025-10-photo-8.webp",
     "/media/photos/o-2025-10-photo-9.webp",
     "/media/photos/o-2025-10-photo-10.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2025-10-photo-6.webp"
   },
   {
    "id": "yoga",
@@ -356,7 +360,8 @@
     "/media/photos/o-2023-10-yoga-session-img55.webp",
     "/media/photos/o-2023-10-yoga-session-img56.webp",
     "/media/photos/o-2023-10-yoga-session-img57.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2023-10-yoga-session-img16.webp"
   },
   {
    "id": "refugees",
@@ -389,7 +394,8 @@
     "/media/photos/o-2023-08-arrived-refugee-photos-page-012.webp",
     "/media/photos/o-2023-08-arrived-refugee-photos-page-013.webp",
     "/media/photos/o-2023-08-arrived-refugee-photos-page-14.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2023-08-arrived-refugee-photos-15.webp"
   },
   {
    "id": "canada23",
@@ -438,7 +444,8 @@
     "/media/photos/o-2023-08-day23-img42.webp",
     "/media/photos/o-2023-08-day23-img43.webp",
     "/media/photos/o-2023-08-day23-img44.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2023-08-day23-img39.webp"
   },
   {
    "id": "women22",
@@ -480,7 +487,8 @@
     "/media/photos/o-2022-08-photo-1-34.webp",
     "/media/photos/o-2022-08-photo-1-35.webp",
     "/media/photos/o-2022-08-photo-1-36.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2022-08-photo-1-34.webp"
   },
   {
    "id": "canada22",
@@ -535,7 +543,8 @@
     "/media/photos/o-2022-07-wk-70.webp",
     "/media/photos/o-2022-07-wk-71.webp",
     "/media/photos/o-2022-07-wk-72.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2022-07-wk-70.webp"
   },
   {
    "id": "food",
@@ -567,7 +576,8 @@
     "/media/photos/o-2020-10-teo-9406.webp",
     "/media/photos/o-2020-10-teo-9408.webp",
     "/media/photos/o-2020-10-teo-9414.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2020-10-teo-9330.webp"
   },
   {
    "id": "flood",
@@ -865,7 +875,8 @@
     "/media/photos/o-2020-10-img-20201006-wa0163-1.webp",
     "/media/photos/o-2020-10-img-20201006-wa0164-1.webp",
     "/media/photos/o-2020-10-img-20201006-wa0165-1.webp"
-   ]
+   ],
+   "cover": "/media/photos/o-2020-10-img-20200922-wa0014.webp"
   }
  ],
  "people": {

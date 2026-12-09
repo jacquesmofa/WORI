@@ -28,7 +28,7 @@ export const PAGES: PageDef[] = [
   { path: '/services', title: 'programs.title', desc: 'programs.lead' },
   ...programs.map((p) => ({ path: `/services/${p.id}`, title: `programs.list.${p.id}.name`, desc: `programs.list.${p.id}.lead`, image: p.photos[0], kind: 'service' })),
   { path: '/events', title: 'events.title', desc: 'events.lead', image: site.slides[0].image },
-  ...albums.map((a) => ({ path: `/events/${a.id}`, title: `events.albums.${a.id}.t`, desc: `events.albums.${a.id}.d`, image: a.photos[0], kind: 'album' })),
+  ...albums.map((a) => ({ path: `/events/${a.id}`, title: `events.albums.${a.id}.t`, desc: `events.albums.${a.id}.d`, image: a.cover, kind: 'album' })),
   { path: '/news', title: 'news.title', desc: 'news.irccText' },
   { path: '/donate', title: 'donate.title', desc: 'donate.p2' },
   { path: '/volunteer', title: 'volunteer.title', desc: 'volunteer.lead' },
