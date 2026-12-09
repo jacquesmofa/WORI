@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import Root from './Root';
 import { preloadAll, LANGS, langInfo, localize } from './lib/i18n';
-import { PAGES, titleOf, descOf, site, services, report } from './lib/content';
+import { PAGES, titleOf, descOf, site } from './lib/content';
 
 const all = import.meta.glob<Record<string, unknown>>('./content/i18n/*.json', { eager: true, import: 'default' });
 preloadAll(Object.fromEntries(Object.entries(all).map(([k, v]) => [k.match(/(\w+)\.json$/)![1], v])));
@@ -18,4 +18,4 @@ export function tFor(lang: string) {
   const d = all[`./content/i18n/${lang}.json`]; const en = all['./content/i18n/en.json'];
   return (key: string) => { const v = get(d, key); const e = get(en, key); return typeof v === 'string' && v ? v : typeof e === 'string' ? e : ''; };
 }
-export { PAGES, titleOf, descOf, site, services, report, LANGS, langInfo, localize };
+export { PAGES, titleOf, descOf, site, LANGS, langInfo, localize };

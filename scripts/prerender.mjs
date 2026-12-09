@@ -24,9 +24,9 @@ const assets = readdirSync(resolve(out, 'assets'));
 const fonts = assets.filter((f) => /^(young-serif-latin-400|noto-sans-latin-400)-normal.*\.woff2$/.test(f)).map((f) => `/assets/${f}`);
 const org = {
   '@context': 'https://schema.org', '@type': 'NGO', '@id': `${SITE}/#org`,
-  name: site.name, alternateName: 'WORI', url: `${SITE}/`, logo: `${SITE}/media/brand/wori-logo.png`, image: abs(site.heroPhotos[0]),
-  email: site.email, telephone: '+1-647-777-8322', nonprofitStatus: 'Nonprofit501c3',
-  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.postal, addressCountry: 'CA' },
+  name: site.name, alternateName: 'WORI', url: `${SITE}/`, logo: `${SITE}/media/brand/wori-logo.png`, image: abs(site.slides[0].image),
+  email: site.email, telephone: '+1-437-913-9422', nonprofitStatus: 'Nonprofit501c3',
+  address: site.offices.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city, addressRegion: o.region, postalCode: o.postal, addressCountry: 'CA' })),
   areaServed: ['Toronto', 'Scarborough', 'Kitchener', 'Waterloo', 'Ontario'], knowsLanguage: LANGS.map((l) => l.code),
   sameAs: site.socials.map((s) => s.url),
 };
@@ -38,10 +38,11 @@ for (const L of LANGS) {
     const path = localize(page.path, L.code);
     const title = titleOf(t, page), description = descOf(t, page);
     const ld = [];
-    if (page.path === '/') ld.push({ ...org, description: t('w.about.p1') });
+    if (page.path === '/') ld.push({ ...org, description: t('about.p1') });
     else {
       const crumbs = [{ name: t('nav.home'), item: url(localize('/', L.code)) }];
-      if (page.kind === 'service') crumbs.push({ name: t('w.ui.programs'), item: url(localize('/services', L.code)) });
+      if (page.kind === 'album') crumbs.push({ name: t('nav.events'), item: url(localize('/events', L.code)) });
+      if (page.kind === 'service') crumbs.push({ name: t('nav.programs'), item: url(localize('/services', L.code)) });
       crumbs.push({ name: title.split(' | ')[0], item: url(path) });
       ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
     }
@@ -57,7 +58,7 @@ for (const L of LANGS) {
       `<meta property="og:title" content="${esc(title)}" />`,
       `<meta property="og:description" content="${esc(description)}" />`,
       `<meta property="og:url" content="${url(path)}" />`,
-      `<meta property="og:image" content="${esc(abs(page.image || site.heroPhotos[0]))}" />`,
+      `<meta property="og:image" content="${esc(abs(page.image || site.slides[0].image))}" />`,
       `<meta property="og:locale" content="${L.locale.replace('-', '_')}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       ...fonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`),
@@ -76,4 +77,4 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 writeFileSync(resolve(out, 'sitemap.xml'), sitemap);
 writeFileSync(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 rmSync(resolve(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Prerendered ${pages.length} pages in ${LANGS.length} languages + 404 for ${SITE} (${t('hero.title')})`);
+console.log(`Prerendered ${pages.length} pages in ${LANGS.length} languages + 404 for ${SITE} (${t('home.title')})`);

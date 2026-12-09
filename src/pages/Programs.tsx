@@ -1,120 +1,123 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, NavLink, useParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
-import { services, site } from '../lib/content';
+import { programs, GROUPS, news } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
-import { ActBand, PageHero, SwipeRow } from '../components/Bits';
+import { PageHero, ProgramCard, ContactStrip, ActBand, GROUP_TONE } from '../components/Bits';
 import NotFound from './NotFound';
 
 export function Programs() {
-  const { t, to } = useLang();
-  const [grp, setGrp] = useState('all');
-  const list = services.filter((s) => grp === 'all' || s.group === grp);
-  const tabs = [['all', t('pages.services.common.catAll') || t('common.all')], ['settlement', t('programs.catSettlement')], ['wellbeing', t('programs.catWellbeing')]];
+  const { t, tv, to } = useLang();
   return (
     <>
-      <PageHero kicker={t('w.ui.programs')} title={t('programs.sectionTitle')} lead={t('w.home.lead')} image={site.heroPhotos[1]} crumbs={[{ to: to('/services'), label: t('w.ui.programs') }]}>
-        <div role="tablist" className="mt-8 flex flex-wrap gap-2">
-          {tabs.map(([id, label]) => <button key={id} role="tab" type="button" aria-selected={grp === id} onClick={() => setGrp(id)} className={`rounded-full px-5 py-2.5 text-sm font-bold ${grp === id ? 'bg-meadow text-pine' : 'bg-white/10 text-white hover:bg-white/20'}`}>{label}</button>)}
-        </div>
-      </PageHero>
-      <section className="wrap py-14 lg:py-20">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((s, i) => (
-            <li key={s.id} data-reveal style={{ ['--d' as string]: `${(i % 3) * 80}ms` }}>
-              <Link to={to(`/services/${s.id}`)} className="group lift flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
-                <div className="relative overflow-hidden">
-                  <Photo src={s.images[0]} alt="" sizes="(min-width:1024px) 30vw, 50vw" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className={`absolute start-4 top-4 rounded-full px-3 py-1 text-xs font-bold ${s.group === 'settlement' ? 'bg-sky-soft' : 'bg-meadow-soft'}`}>{t(s.group === 'settlement' ? 'programs.catSettlement' : 'programs.catWellbeing')}</span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-2xl">{t(s.nameKey)}</h2>
-                  <p className="mt-3 line-clamp-4 flex-1 text-muted">{t(`pages.services.common.${s.id}.heroSubtitle`)}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-bold text-pine">{t('common.learnMore')}<Icon name="arrow" className="flip h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <PageHero kicker={t('nav.programs')} title={t('programs.title')} lead={t('programs.lead')} image={programs[0].photos[0]} crumbs={[{ to: to('/services'), label: t('nav.programs') }]} />
+      <div className="wrap py-14 lg:py-20">
+        {GROUPS.map((g) => (
+          <section key={g} className="mb-16" aria-labelledby={`g-${g}`}>
+            <h2 id={`g-${g}`} className="text-3xl sm:text-4xl">{t(`groups.${g}`)}</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {programs.filter((p) => p.group === g).map((p) => <li key={p.id}><ProgramCard p={p} /></li>)}
+            </ul>
+          </section>
+        ))}
+        <section className="rounded-[2rem] bg-white p-7 ring-1 ring-line sm:p-10">
+          <h2 className="text-3xl">{t('programs.orientTitle')}</h2>
+          <p className="mt-3 max-w-2xl text-muted">{t('programs.orientLead')}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">{tv<string[]>('programs.orient').map((o) => <li key={o} className="rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-line">{o}</li>)}</ul>
+        </section>
+      </div>
       <ActBand />
     </>
   );
 }
 
-type Section = { title: string; description: string };
+type Block = { h?: string; p?: string[]; list?: string[]; chips?: string[]; cards?: { t: string; d: string }[]; links?: { label: string; url: string }[]; calendar?: { m: string; e: string }[] };
+
+export function Blocks({ blocks }: { blocks: Block[] }) {
+  return (
+    <div className="space-y-10">
+      {blocks.map((b, i) => (
+        <section key={i} data-reveal>
+          {b.h && <h2 className="text-2xl sm:text-3xl">{b.h}</h2>}
+          {b.p && !b.list && <div className="prose-w mt-4 text-[1.07rem] text-pine/85">{b.p.map((x) => <p key={x}>{x}</p>)}</div>}
+          {b.p && b.list && <div className="prose-w mt-4 text-[1.07rem] text-pine/85"><p>{b.p[0]}</p></div>}
+          {b.list && (
+            <ul className={`mt-5 grid gap-2.5 ${b.list.length > 8 ? 'sm:grid-cols-2' : ''}`}>
+              {b.list.map((x) => <li key={x} className="flex gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-line"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-meadow" /><span>{x}</span></li>)}
+            </ul>
+          )}
+          {b.p && b.list && b.p.length > 1 && <div className="prose-w mt-5 text-[1.07rem] text-pine/85">{b.p.slice(1).map((x) => <p key={x}>{x}</p>)}</div>}
+          {b.chips && <ul className="mt-5 flex flex-wrap gap-2">{b.chips.map((c) => <li key={c} className="rounded-full bg-sky-soft px-4 py-2 font-semibold">{c}</li>)}</ul>}
+          {b.cards && (
+            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              {b.cards.map((c) => <li key={c.t} className="rounded-2xl bg-meadow-soft p-5"><p className="font-bold">{c.t}</p><p className="mt-2 text-sm">{c.d}</p></li>)}
+            </ul>
+          )}
+          {b.links && (
+            <ul className="mt-5 grid gap-3">
+              {b.links.map((l) => (
+                <li key={l.url + l.label}><a href={l.url} target="_blank" rel="noopener" className="lift flex items-center justify-between gap-4 rounded-2xl bg-white p-5 font-semibold ring-1 ring-line"><span className="flex items-center gap-3"><Icon name="doc" className="h-6 w-6 shrink-0 text-sky" />{l.label}</span><Icon name="arrowUp" className="flip h-5 w-5 shrink-0" /></a></li>
+              ))}
+            </ul>
+          )}
+          {b.calendar && (
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+              {b.calendar.map((c) => <li key={c.e} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line"><span className="grid h-14 min-w-14 place-items-center rounded-xl bg-pine px-2 text-center text-xs font-bold text-meadow">{c.m}</span><span className="font-semibold">{c.e}</span></li>)}
+            </ol>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export function Program() {
   const { id } = useParams();
   const { t, tv, to } = useLang();
   const [view, setView] = useState<number | null>(null);
-  const s = services.find((x) => x.id === id);
-  if (!s) return <NotFound />;
-  const sec = tv<Record<string, Section>>(`pages.services.${s.id}.sections`) || {};
-  const sections = Object.values(sec);
-  const steps = [1, 2, 3, 4].map((n) => ({ title: t(`pages.services.common.step${n}Title`), text: t(`pages.services.common.step${n}Desc`) })).filter((x) => x.title);
-  const elig = Object.values(tv<Record<string, string>>('pages.services.common.eligibilityItems') || {});
-  const shots = s.images.map((src) => ({ src, alt: t(s.nameKey) }));
-  const others = services.filter((x) => x.id !== s.id && x.group === s.group);
+  const p = programs.find((x) => x.id === id);
+  if (!p) return <NotFound />;
+  const k = `programs.list.${p.id}`;
+  const blocks = tv<Block[]>(`${k}.blocks`);
+  const shots = p.photos.map((src) => ({ src, alt: t(`${k}.name`) }));
   return (
     <>
-      <PageHero kicker={t(s.group === 'settlement' ? 'programs.catSettlement' : 'programs.catWellbeing')} title={t(`pages.services.common.${s.id}.heroTitle`) || t(s.nameKey)} lead={t(`pages.services.common.${s.id}.heroSubtitle`)} image={s.images[0]}
-        crumbs={[{ to: to('/services'), label: t('w.ui.programs') }, { to: to(`/services/${s.id}`), label: t(s.nameKey) }]}>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to={to('/booking')} className="btn btn-meadow"><Icon name="calendar" className="h-4 w-4" />{t('w.ui.book')}</Link>
-          <a href={`tel:${site.phones[0].tel}`} className="btn btn-line text-white"><Icon name="phone" className="h-4 w-4" /><span dir="ltr">{site.phones[0].display}</span></a>
-        </div>
+      <PageHero kicker={t(`groups.${p.group}`)} title={t(`${k}.name`)} lead={t(`${k}.lead`)} image={p.photos[0]}
+        crumbs={[{ to: to('/services'), label: t('nav.programs') }, { to: to(`/services/${p.id}`), label: t(`${k}.name`) }]}>
+        {!p.photos[0] && <span aria-hidden className={`mt-8 grid h-16 w-16 place-items-center rounded-2xl ${GROUP_TONE[p.group]}`}><Icon name={p.icon} className="h-8 w-8" /></span>}
       </PageHero>
-      <section className="wrap grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
-        <div className="space-y-5 lg:col-span-8">
-          {sections.map((x, i) => (
-            <article key={i} className="rounded-[1.75rem] bg-white p-7 ring-1 ring-line sm:p-9" data-reveal>
-              <span className="text-sm font-bold text-sky">{String(i + 1).padStart(2, '0')}</span>
-              <h2 className="mt-2 text-2xl sm:text-3xl">{x.title}</h2>
-              <p className="mt-3 whitespace-pre-line text-lg text-muted">{x.description}</p>
-            </article>
-          ))}
-          {s.images.length > 1 && (
-            <div className="grid grid-cols-3 gap-3">
-              {s.images.slice(1, 4).map((src, i) => <button key={src} type="button" onClick={() => setView(i + 1)} className="overflow-hidden rounded-2xl"><Photo src={src} alt={t(s.nameKey)} sizes="25vw" className="aspect-square w-full object-cover transition-transform duration-700 hover:scale-105" /></button>)}
+      <div className="wrap grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+        <article className="lg:col-span-8">
+          {p.id === 'sponsorship' && (
+            <div className="mb-10 flex gap-4 rounded-2xl bg-[#fbe9e1] p-5 ring-1 ring-clay/30" role="note">
+              <Icon name="news" className="mt-0.5 h-6 w-6 shrink-0 text-clay" />
+              <div><p className="font-semibold">{t(`${k}.notice`)}</p><a href={news.ircc} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 font-bold text-clay underline underline-offset-4">{t(`${k}.noticeLink`)}<Icon name="arrowUp" className="flip h-4 w-4" /></a></div>
             </div>
           )}
-        </div>
+          {p.photos.length > 1 && (
+            <ul className="mb-12 grid grid-cols-3 gap-2 sm:gap-3">
+              {p.photos.slice(0, 3).map((src, i) => (
+                <li key={src}><button type="button" onClick={() => setView(i)} className="group block w-full overflow-hidden rounded-2xl"><Photo src={src} alt={shots[i].alt} sizes="(min-width:1024px) 20vw, 33vw" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105" /></button></li>
+              ))}
+            </ul>
+          )}
+          <Blocks blocks={blocks} />
+          {p.id !== 'ircc' && <ContactStrip />}
+        </article>
         <aside className="lg:col-span-4">
-          <div className="space-y-4 lg:sticky lg:top-32">
-            <div className="rounded-[1.75rem] bg-pine p-7 text-white on-dark">
-              <h2 className="text-2xl">{t('pages.services.common.howToAccess')}</h2>
-              <ol className="mt-5 space-y-4">{steps.map((st, i) => <li key={i} className="flex gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-meadow text-sm font-bold text-pine">{i + 1}</span><span><span className="block font-bold">{st.title}</span><span className="text-sm text-white/75">{st.text}</span></span></li>)}</ol>
-              <Link to={to('/booking')} className="btn btn-meadow mt-6 w-full">{t(`pages.services.${s.id}.ctaLabel`) || t('w.ui.book')}</Link>
-            </div>
-            {elig.length > 0 && (
-              <div className="rounded-[1.75rem] bg-meadow-soft p-7">
-                <h2 className="text-xl">{t('pages.services.common.eligibility')}</h2>
-                <ul className="mt-3 space-y-2 text-sm">{elig.map((e) => <li key={e} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />{e}</li>)}</ul>
-              </div>
-            )}
-          </div>
+          <nav aria-label={t('nav.programs')} className="sticky top-28 rounded-[1.75rem] bg-white p-3 ring-1 ring-line">
+            <p className="px-3 pb-2 pt-3 text-sm font-bold uppercase tracking-wider text-muted">{t('nav.programs')}</p>
+            <ul>
+              {programs.map((x) => (
+                <li key={x.id}><NavLink to={to(`/services/${x.id}`)} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[.95rem] ${isActive ? 'bg-pine font-semibold text-white' : 'hover:bg-paper'}`}><Icon name={x.icon} className="h-5 w-5 shrink-0 opacity-70" />{t(`programs.list.${x.id}.name`)}</NavLink></li>
+              ))}
+            </ul>
+            <Link to={to('/services')} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-paper px-3 py-3 text-sm font-bold">{t('ui.allPrograms')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
+          </nav>
         </aside>
-      </section>
-      {others.length > 0 && (
-        <section className="bg-white py-14">
-          <div className="wrap">
-            <h2 className="text-3xl">{t('pages.services.common.relatedPrograms')}</h2>
-            <div className="mt-8">
-              <SwipeRow label={t('pages.services.common.relatedPrograms')} itemWidth="min(72vw, 17rem)">
-                {others.map((x) => (
-                  <Link key={x.id} to={to(`/services/${x.id}`)} className="lift block overflow-hidden rounded-[1.5rem] bg-paper ring-1 ring-line">
-                    <Photo src={x.images[0]} alt="" sizes="272px" className="aspect-[4/3] w-full object-cover" />
-                    <p className="p-4 font-bold">{t(x.nameKey)}</p>
-                  </Link>
-                ))}
-              </SwipeRow>
-            </div>
-          </div>
-        </section>
-      )}
+      </div>
       {view !== null && <Lightbox shots={shots} index={view} onIndex={setView} onClose={() => setView(null)} />}
       <ActBand />
     </>

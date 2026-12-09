@@ -1,7 +1,12 @@
-import data from '../content/data.json';
+import data from '../content/site.json';
 
-export const { site, services, albums, team, board, volunteers, partners, stories, report } = data;
-export type Service = (typeof services)[number];
+export const { site, programs, albums, people, awards, funders, partners, reports, news } = data;
+export const egyptImage = data.egypt;
+export const sudanImage = data.sudan;
+export type Program = (typeof programs)[number];
+export type Album = (typeof albums)[number];
+export const albumOf = (id: string) => albums.find((a) => a.id === id)!;
+export const GROUPS = ['settle', 'learn', 'work', 'care'] as const;
 
 /**
  * Every page: English address + how to build its title and description from the language files
@@ -10,24 +15,29 @@ export type Service = (typeof services)[number];
 export type PageDef = { path: string; title: string; desc: string; image?: string; kind?: string };
 const ORG = 'WORI';
 export const PAGES: PageDef[] = [
-  { path: '/', title: 'hero.title', desc: 'w.home.lead', image: site.heroPhotos[0] },
-  { path: '/about', title: 'nav.about', desc: 'w.about.p1' },
-  { path: '/about/mission', title: 'pages.mission.title', desc: 'booking.vision.mission' },
-  { path: '/about/executive-director', title: 'w.about.edTitle', desc: 'w.about.ed2', image: team[0].photo },
-  { path: '/about/board', title: 'aboutMenu.boardManagement', desc: 'w.about.reportSource' },
-  { path: '/about/annual-reports', title: 'w.report.title', desc: 'w.report.lead', image: report.cover },
-  { path: '/services', title: 'programs.sectionTitle', desc: 'w.home.lead' },
-  ...services.map((s) => ({ path: `/services/${s.id}`, title: s.nameKey, desc: `pages.services.common.${s.id}.heroSubtitle`, image: s.images[0], kind: 'service' })),
-  { path: '/events', title: 'w.ui.newsEvents', desc: 'w.home.galleryLead', image: albums[0].photos[0] },
-  { path: '/partners', title: 'newsMenu.partners', desc: 'w.partners.lead' },
-  { path: '/donate', title: 'donate.title', desc: 'donate.description' },
-  { path: '/volunteer', title: 'nav.volunteer', desc: 'pages.volunteer.applicationDesc' },
-  { path: '/booking', title: 'booking.title', desc: 'booking.dearClientsDesc' },
-  { path: '/contact', title: 'nav.contact', desc: 'pages.contact.subtitle', image: site.officePhoto },
-  { path: '/crisis-center', title: 'w.help.title', desc: 'w.help.lead' },
-  { path: '/accessibility', title: 'pages.accessibility.title', desc: 'pages.accessibility.subtitle' },
-  { path: '/privacy', title: 'pages.privacy.title', desc: 'pages.privacy.subtitle' },
-  { path: '/terms', title: 'pages.terms.title', desc: 'pages.terms.subtitle' },
+  { path: '/', title: 'home.title', desc: 'home.lead', image: site.slides[0].image },
+  { path: '/about', title: 'about.title', desc: 'about.p1' },
+  { path: '/about/mission', title: 'nav.mission', desc: 'about.mission' },
+  { path: '/about/executive-director', title: 'ed.title', desc: 'ed.p1', image: people.ed.photo },
+  { path: '/about/board', title: 'board.title', desc: 'board.lead' },
+  { path: '/about/team', title: 'team.title', desc: 'team.lead' },
+  { path: '/about/annual-reports', title: 'reports.title', desc: 'reports.lead', image: reports.y2025.cover },
+  { path: '/about/awards', title: 'awards.title', desc: 'awards.lead', image: awards[2].image },
+  { path: '/about/funders', title: 'funders.title', desc: 'funders.lead' },
+  { path: '/about/partners', title: 'partners.title', desc: 'partners.lead' },
+  { path: '/services', title: 'programs.title', desc: 'programs.lead' },
+  ...programs.map((p) => ({ path: `/services/${p.id}`, title: `programs.list.${p.id}.name`, desc: `programs.list.${p.id}.lead`, image: p.photos[0], kind: 'service' })),
+  { path: '/events', title: 'events.title', desc: 'events.lead', image: site.slides[0].image },
+  ...albums.map((a) => ({ path: `/events/${a.id}`, title: `events.albums.${a.id}.t`, desc: `events.albums.${a.id}.d`, image: a.photos[0], kind: 'album' })),
+  { path: '/news', title: 'news.title', desc: 'news.irccText' },
+  { path: '/donate', title: 'donate.title', desc: 'donate.p2' },
+  { path: '/volunteer', title: 'volunteer.title', desc: 'volunteer.lead' },
+  { path: '/booking', title: 'booking.title', desc: 'booking.lead' },
+  { path: '/contact', title: 'contact.title', desc: 'contact.lead', image: site.officePhoto },
+  { path: '/help', title: 'help.title', desc: 'help.lead' },
+  { path: '/accessibility', title: 'legal.accessibilityTitle', desc: 'legal.accessibility.0' },
+  { path: '/privacy', title: 'legal.privacyTitle', desc: 'legal.privacy.0' },
+  { path: '/terms', title: 'legal.termsTitle', desc: 'legal.terms.0' },
 ];
 export const pageFor = (base: string) => PAGES.find((p) => p.path === base);
 export const titleOf = (t: (k: string) => string, p?: PageDef) => (p ? (p.path === '/' ? `${ORG} | ${t(p.title)}` : `${t(p.title)} | ${ORG}`) : `404 | ${ORG}`);

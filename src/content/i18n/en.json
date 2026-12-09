@@ -1,919 +1,1144 @@
 {
+ "ui": {
+  "language": "Language",
+  "chooseLanguage": "Choose your language",
+  "languagesNote": "This website is available in 12 languages. We serve clients in more than 10 languages.",
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "close": "Close",
+  "seeAll": "See all",
+  "swipe": "Swipe to see more",
+  "photos": "photos",
+  "prev": "Previous",
+  "next": "Next",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow",
+  "call": "Call",
+  "email": "Email",
+  "book": "Book a consultation",
+  "donate": "Donate",
+  "readMore": "Read more",
+  "learnMore": "Learn more",
+  "viewGallery": "View the gallery",
+  "openPdf": "Open the PDF",
+  "download": "Download",
+  "office": "Head office",
+  "charity": "Registered charity no.",
+  "followUs": "Follow us",
+  "allPrograms": "All programs and services",
+  "contactProgram": "Interested in this program? Contact us:",
+  "phone": "Telephone",
+  "bookOnline": "Book online",
+  "map": "Open in Maps",
+  "external": "opens in a new tab",
+  "getHelp": "Get help now",
+  "inYourLanguage": "Help in your language",
+  "years": "years",
+  "home": "Home",
+  "onThisPage": "On this page",
+  "date": "Date",
+  "photo": "Photo",
+  "of": "of"
+ },
  "nav": {
   "home": "Home",
-  "about": "About & Governance",
-  "settlement": "Settlement & Resources",
-  "wellbeing": "Wellbeing & Empowerment",
-  "news": "News & Partnerships",
+  "about": "About us",
+  "programs": "Programs & services",
+  "events": "Events & gallery",
+  "news": "News",
+  "contact": "Contact",
   "donate": "Donate",
-  "contact": "Contact",
-  "volunteer": "Volunteer"
- },
- "aboutMenu": {
+  "volunteer": "Volunteer",
   "aboutWori": "About WORI",
-  "missionVision": "Mission, Vision & Values",
-  "executiveDirector": "Executive Director Desk",
-  "boardManagement": "Board & Management",
-  "annualReports": "Annual Reports & Financials"
- },
- "settlementMenu": {
-  "ircc": "IRCC Resource Center",
-  "languageMentorship": "Newcomer Language Mentorship",
-  "privateSponsorship": "Private Sponsorship Desk",
-  "languageServices": "Language Services",
-  "immigrantSettlement": "Immigrant Settlement Services"
- },
- "wellbeingMenu": {
-  "mentalHealth": "Mental Health & Wellbeing",
-  "employment": "Employment Support Desk",
-  "housing": "Housing Support Services",
-  "womenEmpowerment": "Women's Empowerment Programs",
-  "seniors": "Seniors' Recreational Program",
-  "foodSecurity": "Food Security Initiative",
-  "youth": "Youth Program",
-  "communityEngagement": "Community Engagement",
-  "eventCelebrations": "Event Celebrations"
- },
- "newsMenu": {
-  "crisisCenter": "Crisis Center",
-  "newsUpdates": "News & Community Updates",
-  "eventsGallery": "Events & Gallery",
-  "partners": "Partner & Funders Spotlight"
- },
- "donate": {
-  "title": "Make a Donation",
-  "description": "Every donation helps provide essential assistance to refugees, orphans, seniors, at-risk women, and low-income families.",
-  "supportMission": "Support Our Mission",
-  "supportOurMission": "Support Our Mission",
-  "taxReceipt": "All donations are eligible for a tax receipt.",
-  "thankYou": "Every gift makes a difference. Thank you for your support.",
-  "headOffice": "Head Office",
-  "charityNumber": "Charity Number: 74887 3338 RR0001",
-  "zeffyNote": "Did you know? We fundraise with Zeffy to ensure 100% of your donation goes to our mission!",
-  "otherWays": "Other Ways to Give",
-  "otherWaysToGive": "Other Ways to Give",
-  "canadahelps": "Donate via CanadaHelps",
-  "canadahelpsDesc": "Receive an instant CRA tax receipt. All major cards accepted.",
-  "paypal": "Donate via PayPal",
-  "paypalDesc": "Quick and secure PayPal checkout.",
-  "stripe": "Donate via Stripe",
-  "stripeDesc": "Credit card, Apple Pay, Google Pay.",
-  "secure": "Secure payment.",
-  "cta": "Donate Now",
-  "makeImpact": "Make an Impact",
-  "everyGift": "Every Gift",
-  "buildsFutures": "Builds Futures",
-  "impact50": "Provides one week of temporary housing support",
-  "impact150": "Funds a month of language mentorship for one newcomer",
-  "impact500": "Sponsors a full settlement package including housing, employment coaching, and mental health check-ins",
-  "trustBadges": {
-   "craRegistered": "CRA Registered Charity",
-   "taxReceipts": "Tax Receipts Issued",
-   "sslSecure": "SSL Secure Checkout",
-   "percentToPrograms": "100% to Programs",
-   "sslEncrypted": "SSL Encrypted",
-   "securePayment": "Secure Payment",
-   "taxReceiptBadge": "Tax Receipt"
-  },
-  "everyGiftBuilds": "Every Gift Builds Futures",
-  "donationStory1": "Wadi-Kaja Organization for Refugee and Immigrant (WORI) is a registered Canadian charity dedicated to uplifting refugees, newcomers, and vulnerable families.",
-  "donationStory2": "Your generosity provides essential support to orphans, seniors, at-risk women, and low-income households — offering hope, stability, and access to vital resources.",
-  "donationStory3": "We are committed to building a compassionate and inclusive community where everyone has the opportunity to thrive.",
-  "donationStory4": "All donations are eligible for a tax receipt. Every contribution makes a meaningful impact.",
-  "haveQuestions": "Have Questions About Donating?",
-  "haveQuestionsDesc": "Our fundraising team is happy to discuss corporate partnerships, major gifts, legacy giving, or event sponsorships.",
-  "contactFundraising": "Contact Fundraising Team",
-  "canadahelpsCTA": "Donate through Canada's trusted charity platform",
-  "paypalCTA": "Quick one-time or recurring donations via PayPal",
-  "etransfer": "Interac e-Transfer",
-  "etransferCTA": "Send directly to info@wadikajaorganization.org",
-  "secureProcessing": "Secure payment processing powered by Zeffy. Tax receipts issued via email within 48 hours."
- },
- "common": {
-  "readMore": "Read More",
-  "learnMore": "Learn More",
-  "applyNow": "Apply Now",
-  "contactUs": "Contact Us",
-  "viewAll": "View All",
-  "close": "Close",
-  "loading": "Loading...",
-  "error": "Something went wrong. Please try again.",
-  "success": "Success!",
-  "all": "All",
-  "readFullStory": "Read Full Story",
-  "viewAllPrograms": "View All Programs",
-  "viewOurVision": "View Our Vision and Mission",
-  "craRegistered": "CRA Registered",
-  "exploreOurValues": "Explore Our Values",
-  "viewAllSixValues": "View all six values",
-  "bookNow": "BOOK NOW",
-  "scheduleNow": "Schedule Now",
-  "sendEmail": "Send an Email",
-  "callUsDirectly": "Call Us Directly",
-  "contactUsCapital": "Contact Us",
-  "returnHome": "Return Home",
-  "fromDirector": "From the Director",
-  "becomeVolunteer": "Become a Volunteer",
-  "makeDonation": "Make a Donation",
-  "contactPartnerships": "Contact Partnerships Team",
-  "loadMorePhotos": "Load More Photos",
-  "showingOf": "Showing",
-  "of": "of",
-  "photos": "photos",
-  "remaining": "remaining",
-  "allCategories": "All Categories",
-  "noProgramsFound": "No programs found in this category.",
-  "learnMoreShort": "Learn More",
-  "exploreDirectory": "Explore directory",
-  "howItWorks": "How It Works",
-  "fromArrival": "From Arrival to Belonging",
-  "readyToStep": "Ready to Take the Next Step?",
-  "connectWithUs": "Connect with Us"
- },
- "form": {
-  "fullName": "Full Name",
-  "email": "Email",
-  "phone": "Phone",
-  "subject": "Subject",
-  "message": "Message",
-  "notes": "Additional Notes",
-  "preferredLanguage": "Preferred Language",
-  "selectLanguage": "Select a language",
-  "serviceNeeded": "Service Needed",
-  "selectService": "Select a service",
-  "preferredDate": "Preferred Date",
-  "availability": "Availability",
-  "selectAvailability": "Select availability",
-  "experience": "Relevant Experience",
-  "experiencePlaceholder": "Tell us about any relevant experience, skills, or certifications...",
-  "enterAmount": "Enter amount (CAD)",
-  "customAmount": "Custom Amount",
-  "enterEmail": "Enter your email",
-  "subscribe": "Subscribe",
-  "submit": "Submit",
-  "submitRequest": "Submit Consultation Request",
-  "submitApplication": "Submit Application",
-  "nextStep": "Next Step",
-  "back": "Back",
-  "step": "Step",
-  "personalInfo": "Personal Information",
-  "programInterest": "Program Interest",
-  "programInterestDesc": "Select all programs you are interested in volunteering with.",
-  "availabilityExperience": "Availability & Experience",
-  "send": "Send",
-  "save": "Save",
-  "cancel": "Cancel",
-  "yourFullName": "Your full name",
-  "yourEmail": "your@email.com",
-  "yourPhone": "+1 (416) 555-0000"
- },
- "booking": {
-  "bookConsultation": "Book a Consultation",
-  "title": "Book an Appointment",
-  "subtitle": "Schedule a free, confidential consultation with our multilingual settlement team.",
-  "dearClients": "Dear Clients,",
-  "dearClientsDesc": "Please if you need any assistance with settlement programs and other services; such as, writing resumes, getting a job, applying for SIN, OHIP, etc. please feel free to book an appointment using the following link.",
-  "bookNow": "BOOK NOW",
-  "redirectNotice": "You will be redirected to our secure Microsoft Bookings portal where you can fill in all your information.",
-  "vision": {
-   "text": "Refugees and immigrants, especially those who have experienced wars and persecution, leading self-sufficient and dignified lives in a socially inclusive society.",
-   "mission": "To improve the quality of life of Refugees and Immigrants, through programs and services to promote their social and economic inclusion to enable them to become contributing members of Canadian society and to live in dignity."
-  }
- },
- "lang": {
-  "en": "English",
-  "fr": "Français",
-  "ar": "العربية",
-  "fa": "فارسی",
-  "he": "עברית",
-  "ur": "اردو",
-  "am": "አማርኛ",
-  "ti": "ትግርኛ",
-  "so": "Soomaali",
-  "sw": "Kiswahili",
-  "om": "Afaan Oromoo",
-  "ha": "Harshen Hausa",
-  "label": "Language"
- },
- "hero": {
-  "badge": "Canadian Registered Charity — CRN: 748873338RR0001",
-  "title": "Empowering Newcomers, Building Futures",
-  "ctaPrimary": "Explore Our Programs",
-  "ctaSecondary": "Donate Today"
- },
- "programs": {
-  "catSettlement": "Settlement & Resources",
-  "catWellbeing": "Wellbeing & Empowerment",
-  "sectionTitle": "Our Programs",
-  "orgName": "Wadi-Kaja Organization for Refugee and Immigrant"
- },
- "footer": {
-  "charityInfo": "Charity Registration: 748873338RR0001",
-  "quickLinks": "Quick Links",
-  "services": "Services",
-  "contact": "Contact",
-  "address": "10 Milner Business Court Suite 306, Scarborough, ON M1B 3C6",
-  "phone": "+1-647-777-8322",
-  "email": "info@wadikajaorganization.org",
-  "followUs": "Follow Us",
-  "rights": "All rights reserved.",
-  "privacy": "Your Privacy",
-  "terms": "Terms",
+  "mission": "Mission, vision & values",
+  "ed": "Executive Director",
+  "board": "Board of Directors",
+  "team": "Management & team",
+  "reports": "Annual reports",
+  "awards": "Awards & recognition",
+  "funders": "Funders",
+  "partners": "Partners",
+  "help": "Get help now",
+  "privacy": "Privacy",
   "accessibility": "Accessibility",
-  "yourPrivacy": "Your Privacy",
-  "termsOfService": "Terms of Service",
-  "accessibilityStatement": "Accessibility Statement"
+  "terms": "Terms of use"
  },
- "pages": {
-  "services": {
-   "common": {
-    "readyToStep": "Ready to Take the Next Step?",
-    "readyToStepDesc": "Whether you are seeking services, volunteering, or partnering with WORI, we are here to connect.",
-    "viewAllServices": "View All Services",
-    "connect": "Connect with Us",
-    "ctaExplore": "Explore Our Programs",
-    "ctaDonate": "Donate Today",
-    "settlement": {
-     "heroTitle": "Immigration Settlement Services In Toronto",
-     "heroSubtitle": "The goal of our Immigrant Settlement Program (ISP) is to facilitate smooth social and economic integration of newcomers to Canada."
-    },
-    "ircc": {
-     "heroTitle": "IRCC Resource Center",
-     "heroSubtitle": "Your authoritative guide to Immigration, Refugees and Citizenship Canada processes, forms, and compliance requirements."
-    },
-    "language-mentorship": {
-     "heroTitle": "Newcomer Language Mentorship",
-     "heroSubtitle": "Helping newcomers build confidence, communication skills, and meaningful community connections."
-    },
-    "private-sponsorship": {
-     "heroTitle": "Private Sponsorship Of Refugees (PSR) Program",
-     "heroSubtitle": "Wadi-Kaja Organization for Refugees and Immigrants (WORI) is one of the organizations across Canada to run a Private Sponsorship Program (PSRP) for refugees under the auspice of Immigration, Refugees and Citizenship Canada (IRCC)."
-    },
-    "language-services": {
-     "heroTitle": "Language Services",
-     "heroSubtitle": "Enhanced Language Training, English Conversation Circles, and Citizenship Classes for newcomers building communication skills and confidence in Canada."
-    },
-    "mental-health": {
-     "heroTitle": "Mental Health And Wellbeing Awareness",
-     "heroSubtitle": "As more than 80% of our core clients are refugees who have experienced a lot of challenges including mental and well-being, we partner with the Centre for Addiction and Mental Health (CAMH) and the Canadian Mental Health Association (CMHA)."
-    },
-    "employment": {
-     "heroTitle": "Employment Support Services",
-     "heroSubtitle": "Finding employment in a new country can be challenging, but settlement services offer a range of support to help newcomers find work in their respective fields."
-    },
-    "housing": {
-     "heroTitle": "Housing Support Services",
-     "heroSubtitle": "The objective of our housing support is to assist low-income individuals and families who face obstacles in accessing and maintaining appropriate and affordable housing."
-    },
-    "women-empowerment": {
-     "heroTitle": "Women's Empowerment Programs",
-     "heroSubtitle": "The women's empowerment program is made up of three main areas: Violence Against Women, Women's Employment and Life Skills, and Women-specific Employment."
-    },
-    "seniors": {
-     "heroTitle": "Seniors' Recreational Program",
-     "heroSubtitle": "The seniors' recreational program is dedicated to providing programs and services to seniors that promote empowerment, community involvement, public education, socialization, physical activity, and wellness."
-    },
-    "food-security": {
-     "heroTitle": "Food Relief Program",
-     "heroSubtitle": "Initially developed as relief for orphans and elderly people, our food program has evolved exponentially as the COVID-19 pandemic and restrictions on movement have only amplified the struggle that many families face in getting enough to eat each day."
-    },
-    "youth": {
-     "heroTitle": "Youth Program",
-     "heroSubtitle": "Empowering newcomer youth through mentorship, leadership development, educational support, and community engagement — building the next generation of confident, connected leaders."
-    },
-    "community-engagement": {
-     "heroTitle": "Community Engagement",
-     "heroSubtitle": "Building bridges between newcomers and the wider Canadian community through outreach, cultural exchange, volunteerism, and collaborative partnerships that strengthen the social fabric for everyone."
-    },
-    "howToAccess": "How to Access This Service",
-    "howToAccessDesc": "WORI services are available to all refugees, immigrants, and newcomers in the Greater Toronto Area. Our intake process is designed to be simple, dignified, and culturally sensitive.",
-    "eligibility": "Who Is Eligible",
-    "eligibilityDesc": "Services are open to all newcomers regardless of immigration status, country of origin, or length of time in Canada. Priority is given to government-assisted refugees, privately sponsored refugees, and asylum claimants.",
-    "intakeProcess": "Intake Process",
-    "step1Title": "Initial Contact",
-    "step1Desc": "Call, email, or visit our office. Our multilingual intake team will respond within 24 hours.",
-    "step2Title": "Needs Assessment",
-    "step2Desc": "A settlement worker will conduct a confidential needs assessment to identify your priorities.",
-    "step3Title": "Service Matching",
-    "step3Desc": "You will be matched with the appropriate program and a dedicated case worker.",
-    "step4Title": "Ongoing Support",
-    "step4Desc": "Receive continuous support with regular check-ins and access to additional services as needed.",
-    "relatedPrograms": "Related Programs",
-    "relatedProgramsDesc": "WORI offers a comprehensive range of interconnected services. Explore related programs that may also support your needs.",
-    "programsTitle": "Programs & Services",
-    "programsSubtitle": "Eleven interconnected programs across two strategic directories, each designed to meet newcomers where they are and walk alongside them toward belonging and self-determination.",
-    "allPrograms": "All Programs",
-    "findSupport": "Find the Right Support",
-    "settlementResources": "Settlement & Resources",
-    "settlementResourcesShort": "Settlement",
-    "wellbeingEmpowerment": "Wellbeing & Empowerment",
-    "wellbeingEmpowermentShort": "Wellbeing",
-    "settlementDesc": "Five essential programs providing IRCC guidance, language mentorship, private sponsorship, translation services, and comprehensive settlement support.",
-    "wellbeingDesc": "Six interconnected programs covering mental health, employment, housing, women's empowerment, seniors' engagement, and food security.",
-    "allDesc": "Comprehensive services spanning settlement, legal guidance, language support, mental health, employment, housing, and community empowerment.",
-    "catAll": "All Programs",
-    "catSettlement": "Settlement & Resources",
-    "catWellbeing": "Wellbeing & Empowerment",
-    "becomeVolunteer": "Become a Volunteer",
-    "ctaDesc": "Whether you are seeking services, volunteering, or partnering with WORI, we are here to connect. All services are free and confidential.",
-    "eligibilityItems": {
-     "0": "Government-assisted refugees (GARs)",
-     "1": "Privately sponsored refugees",
-     "2": "Asylum claimants & protected persons",
-     "3": "Permanent residents & convention refugees",
-     "4": "Temporary residents with work/study permits",
-     "5": "Naturalized Canadian citizens (first 3 years)"
-    }
+ "home": {
+  "kicker": "Toronto · Scarborough · Kitchener-Waterloo · Peel",
+  "title": "Helping refugees and immigrants build a new life in Canada",
+  "lead": "Since 2020, the Wadi-Kaja Organization for Refugees and Immigrants (WORI) has helped newcomers settle, find a home and work, learn the language and belong, in their own language.",
+  "ctaPrograms": "Find help",
+  "slides": {
+   "awards": "WORI Awards 2025: celebrating resilience, leadership and community impact",
+   "arrival": "Welcoming a sponsored refugee at Toronto Pearson Airport",
+   "honour": "Community leaders honoured at the WORI Awards 2025",
+   "seniors": "International Day of Older Persons with our seniors, October 2025",
+   "youth": "Young people of our community at the WORI Awards 2025",
+   "canada": "Canada Day 2023 with our Seniors Entertaining Program",
+   "iftar": "Ramadan 2026: weekly iftar gatherings for newcomers and families",
+   "stage": "Partners and volunteers at the WORI Awards 2025"
+  },
+  "statsTitle": "Our impact",
+  "s1": "refugee and newcomer families and individuals helped since 2020",
+  "s2": "unique clients served in 2025",
+  "s3": "families and individuals use our food pantry each month",
+  "s4": "languages spoken by our team and volunteers",
+  "statsSource": "Source: WORI 2025 Annual Report",
+  "whoKicker": "Who we are",
+  "whoTitle": "A registered charity, founded by the community, for the community",
+  "programsKicker": "Programs & services",
+  "programsTitle": "Support for every step of the journey",
+  "programsLead": "From sponsorship and settlement to language, work, housing and well-being: one place to start, with people who speak your language.",
+  "awardsKicker": "Leadership",
+  "awardsTitle": "Recognized for decades of service to refugees",
+  "awardsLead": "Our Executive Director, Nasseradin Bahar Abdullah, has been honoured by the Government of Canada, UNHCR and community organizations for his work with refugees since 2004.",
+  "awardsCta": "View all awards",
+  "galleryKicker": "Events & gallery",
+  "galleryTitle": "Life at WORI",
+  "galleryLead": "Award nights, airport welcomes, iftars, Canada Day and seniors' gatherings with our community.",
+  "consultTitle": "Need help? Book a consultation",
+  "consultText": "Settlement questions, résumés, finding a job, applying for a SIN or OHIP: book an appointment with our team.",
+  "volunteerTitle": "Become a volunteer",
+  "volunteerText": "Help newcomers, support our events and campaigns, or mentor in your language.",
+  "donateTitle": "Support our mission",
+  "donateText": "Your gift helps refugees, orphans, seniors, women at risk and low-income families. Every donation receives a tax receipt.",
+  "newsKicker": "News",
+  "funderKicker": "Funders & partners"
+ },
+ "about": {
+  "title": "About WORI",
+  "lead": "The Wadi-Kaja Organization for Refugees and Immigrants (WORI) is a non-profit organization and registered charity in Toronto, Canada.",
+  "p1": "WORI provides poverty relief and assistance to the most vulnerable refugees, orphans, women at risk, elderly people and new immigrants in the Greater Toronto Area. We also provide settlement services, translation and interpretation for new immigrants to Canada.",
+  "p2": "WORI was founded in 2020 by a group of concerned citizens to respond to the needs of refugees and new immigrants settling in the Scarborough area. We mainly support refugees and immigrants from Black Africa, particularly from East Africa and the Horn of Africa (Eritrea, Somalia and Ethiopia).",
+  "p3": "To better serve the refugees we welcome to Canada, we have expanded our services to the Peel and Kitchener-Waterloo regions. We rely on the community to assess the needs of new Canadians and to develop programs that answer those needs.",
+  "taglineLabel": "Our tagline",
+  "tagline": "Helping Refugees and Immigrants!",
+  "missionTitle": "Our mission",
+  "mission": "To improve the quality of life of refugees and immigrants through programs and services that promote their social and economic inclusion, so that they can become contributing members of Canadian society and live in dignity.",
+  "visionTitle": "Our vision",
+  "vision": "Refugees and immigrants, especially those who have experienced wars and persecution, leading self-sufficient and dignified lives in a socially inclusive society.",
+  "valuesTitle": "Our values",
+  "values": [
+   {
+    "n": "Equity",
+    "t": "Equitable treatment and the elimination of discrimination in all its forms, at every level of the organization and in all our programs."
    },
-   "settlement": {
-    "sections": {
-     "0": {
-      "title": "Settlement Services Overview",
-      "description": "The goal of our Immigrant Settlement Program (ISP) is to facilitate smooth social and economic integration of newcomers to Canada. The ultimate outcome of the program is to help newcomers become fully engaged in all aspects of Canadian life — social, political, and economic. To do this, we provide cross-cutting settlement services that include: intake and needs assessment; development of settlement and resettlement plans; referrals and follow-up to services out of our scope; information and orientation; community connections; and support services such as respite childcare and non-clinical counselling."
-     },
-     "1": {
-      "title": "Who We Serve",
-      "description": "Settlement services are accessible to all permanent residents — including resettled refugees — up to the point of citizenship. Services are delivered by over 550 service provider organizations abroad and domestically, including immigrant-serving organizations, school boards and educational institutions, and other community-based organizations. As more than 80% of our core clients are refugees who have experienced a lot of challenges, we use the case management approach which allows for developing a tailored individual plan of action for our target populations, including women, youth, racialized individuals, seniors, people with a disability, and 2SLGBTQI+ individuals, who often face additional integration barriers."
-     },
-     "2": {
-      "title": "What Our Counsellors Provide",
-      "description": "Our settlement counsellors assist clients with housing, translation of documents, employment assistance, filling out various immigration forms, escorting to social services and other appointments, interpretation, referrals to other mainstream service providers, and more. They also deliver needs-driven workshops to address financial literacy, health issues, education matters, employment, sponsorship, and other relevant areas of interest to our new immigrant community."
-     },
-     "3": {
-      "title": "Contact Us",
-      "description": "Are you a newcomer to Canada and interested in our Immigrant Settlement Program? Please feel free to contact us using one of the following means: Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Request Settlement Support"
+   {
+    "n": "Diversity",
+    "t": "Diversity among our staff, volunteers and audiences, including full participation in programs, policy-making and decisions."
    },
-   "ircc": {
-    "sections": {
-     "0": {
-      "title": "IRCC Application Forms & Other Useful Resources",
-      "description": "Access the complete catalog of IRCC forms organized by immigration stream: refugee protection, family sponsorship, permanent residence, work permits, and study permits. Each form includes plain-language guidance in six languages."
-     },
-     "1": {
-      "title": "Citizenship Preparation",
-      "description": "Our citizenship test preparation program covers Canadian history, government structure, rights and responsibilities, and study strategies. Includes mock tests, study groups, and one-on-one coaching sessions."
-     },
-     "2": {
-      "title": "Canadian Life Guides",
-      "description": "Comprehensive guides to navigating Canadian life: understanding the healthcare system, tenant rights, employment standards, taxation for newcomers, and provincial benefit programs."
-     }
-    },
-    "ctaLabel": "Access IRCC Resources"
+   {
+    "n": "Rights",
+    "t": "Recognition of every person's right to mutual respect, and acceptance of others without bias based on differences of any kind."
    },
-   "language-mentorship": {
-    "sections": {
-     "0": {
-      "title": "Welcome to the Newcomer Language Mentorship Program",
-      "description": "Starting a new life in Canada is both exciting and challenging — and language is one of the most important parts of feeling at home. Our program is designed to support newcomers as they improve their English skills, build confidence in everyday communication, and connect with their new community."
-     },
-     "1": {
-      "title": "Our Mission",
-      "description": "The Newcomer Language Mentorship Program is dedicated to helping newcomers improve everyday English fluency, strengthen workplace and professional communication skills, build confidence in speaking, listening, reading, and writing, develop social connections and feel more at home in their community, and access culturally sensitive support in a welcoming and inclusive environment. We believe that language is more than just words — it is connection, empowerment, and belonging."
-     },
-     "2": {
-      "title": "What the Program Offers",
-      "description": "We understand that everyone has different learning styles, schedules, and comfort levels. Our program provides flexible learning opportunities including in-person classes held in community-friendly spaces where newcomers can practice English and build friendships, online sessions for those who prefer learning from home, and multilingual support — our volunteer mentors speak Arabic, Farsi, Tigrinya, Urdu, and Hebrew to ensure all participants feel understood and supported."
-     },
-     "3": {
-      "title": "A Supportive Community of Mentors",
-      "description": "Our volunteer mentors are passionate about helping newcomers succeed. They provide one-on-one or small group guidance, conversation practice, help with pronunciation and vocabulary, support with job-related communication, and offer encouragement, patience, and care. Each mentor is trained to offer culturally sensitive support, respecting the diverse backgrounds and experiences of all learners."
-     },
-     "4": {
-      "title": "Why Join the Program?",
-      "description": "Participants gain improved English communication, greater confidence in daily life, better preparation for employment or education, stronger social connections, and a supportive community that celebrates your progress. This program is not just about language — it is about belonging, empowerment, and creating a strong foundation for your future in Canada."
-     }
-    },
-    "ctaLabel": "Become a Language Mentor"
+   {
+    "n": "Respect",
+    "t": "Building respect, dignity, fairness, caring, equality and self-esteem, in an environment that respects diverse traditions, heritages and experiences."
    },
-   "private-sponsorship": {
-    "sections": {
-     "0": {
-      "title": "About Our PSR Program",
-      "description": "Our Private Sponsorship Program for Refugees objective is to sponsor refugees from many parts of the world and resettle them in Canada. The beneficiaries of this program are refugees and individuals in refugee-like situations (Convention Refugees) from all over the globe. Upon their arrival in Canada, our organization provides them with the necessary settlement support for at least one year."
-     },
-     "1": {
-      "title": "Family Sponsorship & Other Immigration Classes",
-      "description": "WORI's settlement counsellors assist in completing applicable immigration forms for eligible individuals who would like to sponsor their family members — spouses, children, and other family members who do not fall under the refugee sponsorship program."
-     },
-     "2": {
-      "title": "Important Note for Refugees & Co-Sponsors",
-      "description": "The Wadi-Kaja Organization does not work with refugees directly; rather we work with the Co-Sponsors only. If you are a refugee seeking resettlement in Canada, you must have or find a co-sponsor in Canada to contact our organization on your behalf."
-     },
-     "3": {
-      "title": "Requirements For Co-Sponsors",
-      "description": "To be eligible as a co-sponsor, individuals must: be 18 years of age or older; hold Canadian citizenship, be a Registered Indian, or possess permanent residency status in Canada; reside in the intended community of resettlement; provide two government-issued photo identifications; share contact information, including phone number and email address; present a police clearance letter issued within the last six months; submit an employment letter along with the 2023 Notice of Assessment; complete the Sponsor Assessment form IMM 5492; complete the Financial Profile form IMM 5373B if contributing from personal income; and pay a non-refundable office administration fee of $250 to Wadi Kaja Organization via cheque or money order only."
-     },
-     "4": {
-      "title": "Sponsorship Cost Guidelines",
-      "description": "To sponsor refugees, the Co-sponsors are required to demonstrate sufficient financial means to meet the obligations set forth by IRCC. Relatives of refugees who intend to sponsor through the Wadi Kaja Organization need to provide substantial evidence of funds availability and source of funds."
-     },
-     "5": {
-      "title": "Utilization Of Trust Account Funds",
-      "description": "Funds deposited or held in the trust account will be allocated to the sponsored refugee family's or individual's resettlement. Upon their arrival in Canada, these funds are disbursed monthly, calculated at (total cost/12) per month."
-     },
-     "6": {
-      "title": "Financial & Non-Financial Support",
-      "description": "More specifically, the structure of our financial support to the refugees we welcome is as follows: a one-time start-up allowance whose amount depends on the family size, and monthly income support provided for up to one year."
-     },
-     "7": {
-      "title": "Government Resources & Contact",
-      "description": "For additional details, please refer to the government website provided below: canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-sponsor-refugee-community.html and rstp.ca/en/infosheet/sponsorship-cost-table-2/."
-     }
-    },
-    "ctaLabel": "Start a Sponsorship Group"
+   {
+    "n": "Inclusion",
+    "t": "Respecting and valuing diverse life challenges, and creating an environment that includes everyone."
    },
-   "language-services": {
-    "sections": {
-     "0": {
-      "title": "Enhanced Language Training (ELT)",
-      "description": "The Enhanced Language Training (ELT) program is ideal for internationally trained professionals. Services are available to individuals who have acquired professional qualifications and experience outside of Canada and who have been unable to access employment in their field of expertise."
-     },
-     "1": {
-      "title": "English Conversation Circle",
-      "description": "The English Conversation Circle program offers a safe environment where immigrants and refugees come together and practice their English speaking, writing, and comprehension. The Circle takes place once a week with a maximum of 20 to 25 participants."
-     },
-     "2": {
-      "title": "Citizenship Classes",
-      "description": "Citizenship classes are provided to immigrants, refugees, and newcomers who are taking the Canadian citizenship test. The classes cover the knowledge requirements for citizenship including Canada's history, geography, political system, national symbols, identity and values and the rights and responsibilities of citizenship."
-     }
-    },
-    "ctaLabel": "Request Language Services"
+   {
+    "n": "Dependability",
+    "t": "Helping our clients become self-sufficient."
    },
-   "mental-health": {
-    "sections": {
-     "0": {
-      "title": "Partnership for Holistic Wellness",
-      "description": "We partner with the Centre for Addiction and Mental Health (CAMH) and the Canadian Mental Health Association (CMHA), two mainstream mental health and wellness service providers, who by integrating health and social care, provide services that aid in long-term wellness including housing, employment, community connections and so much more."
-     },
-     "1": {
-      "title": "Comprehensive Support Services",
-      "description": "Our partners play a crucial role in helping our clients develop coping skills, access community resources, and maintain stability. They also provide support to people facing complex mental and physical health challenges, addictions, dementia, homelessness, or risk of homelessness."
-     },
-     "2": {
-      "title": "Contact Us",
-      "description": "At Wadi-Kaja Organization for Refugees and Immigrants, we strongly believe that good mental health is essential to realize one's full potential and feel safe and secure. If you are interested in our Mental Health and Well-being Awareness Program, please do not hesitate to contact us."
-     }
-    },
-    "ctaLabel": "Request Mental Health Support"
+   {
+    "n": "Honesty",
+    "t": "Honesty backed by action, with respect for what is right and for ethical and moral integrity."
    },
-   "employment": {
-    "sections": {
-     "0": {
-      "title": "Job Search & Career Support",
-      "description": "Wadi-Kaja Organization for Refugees and Immigrants provides job search workshops, resume writing, interview preparation, job market information, employment laws, workplace health and safety, and networking opportunities, including linkages with employers."
-     },
-     "1": {
-      "title": "Who Can Access Employment Services",
-      "description": "Our employment support services are open to all newcomers regardless of immigration status, country of origin, or length of time in Canada. Priority is given to government-assisted refugees, privately sponsored refugees, and asylum claimants."
-     },
-     "2": {
-      "title": "Get In Touch",
-      "description": "Are you a newcomer to Canada and interested in our Employment Program? Please do not hesitate to contact us using one of the following means: Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Access Employment Support"
+   {
+    "n": "Transparency",
+    "t": "Being authentic in the way we communicate, inside and outside the organization."
    },
-   "housing": {
-    "sections": {
-     "0": {
-      "title": "Housing Information & Support",
-      "description": "We assist low-income individuals and families who face obstacles in accessing and maintaining appropriate and affordable housing by providing information designed to assist individuals and families in finding housing and preventing homelessness."
-     },
-     "1": {
-      "title": "Who Can Access Housing Services",
-      "description": "Our housing support services are open to all newcomers regardless of immigration status, country of origin, or length of time in Canada."
-     },
-     "2": {
-      "title": "Get In Touch",
-      "description": "Services are accessible to all permanent residents including resettled refugees up to the point of citizenship."
-     }
-    },
-    "ctaLabel": "Request Housing Support"
-   },
-   "women-empowerment": {
-    "sections": {
-     "0": {
-      "title": "Empowerment Through Skills & Advocacy",
-      "description": "The objective of our initiative is to address the roots of gender-based violence through personal development and empowerment of women through activities that provide coaching and support for the victims to enable them to rise above their past challenges and forge ahead to achieve success and take on leadership roles."
-     },
-     "1": {
-      "title": "Economic Independence & IT Skills",
-      "description": "We are committed to investing in empowering women in building their skills, economic development, and advocacy, promoting cultural diversity, and gender equality, aiding families to overcome poverty, and improving community accessibility through programs and services."
-     },
-     "2": {
-      "title": "Community-Driven Solutions",
-      "description": "Emphasis is placed on supporting vulnerable and disadvantaged women to participate socially and economically through local community-driven solutions that build self-reliance and resilience."
-     }
-    },
-    "ctaLabel": "Join Women's Empowerment"
-   },
-   "seniors": {
-    "sections": {
-     "0": {
-      "title": "Health, Wellness & Hot Meals",
-      "description": "We work to maintain and enhance a state of physical, mental, and social well-being for all of our seniors. They are provided with freshly made, hot meals weekly. Additionally, we organize and present workshops to address crucial issues that help seniors to access community resources and health care."
-     },
-     "1": {
-      "title": "Activities & Social Connection",
-      "description": "The program includes a wide range of social, recreational, and wellness activities designed to keep seniors engaged, active, and connected to their community."
-     },
-     "2": {
-      "title": "Get Involved",
-      "description": "Are you a senior or willing to support seniors? Please do not hesitate to contact us to get involved using one of the following means: Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Enroll a Senior"
-   },
-   "food-security": {
-    "sections": {
-     "0": {
-      "title": "Emergency Food Distribution",
-      "description": "Our initiative offers vulnerable community members consistent and reliable access to safe, nutritious food using four determinant components: ensure adequate and stable supply of safe and nutritious food; enhance the purchasing power of vulnerable community members for increased food accessibility; guarantee adequate nutrition for all, especially women and children; and promote community food production and distribution networks."
-     },
-     "1": {
-      "title": "Food Pantry & Overseas Support",
-      "description": "Based on results achieved during the emergency response phase of our current food distribution, households are provided with emergency food or vouchers they can redeem at local markets, and at least 600 families and individuals access our food pantry each month."
-     },
-     "2": {
-      "title": "Get In Touch",
-      "description": "If you or someone you know is facing food insecurity, please contact us for support. Services are open to all newcomers regardless of immigration status. Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Support Food Security"
-   },
-   "youth": {
-    "sections": {
-     "0": {
-      "title": "Youth Mentorship & Leadership",
-      "description": "The WORI Youth Program is designed to support newcomer youth aged 14–24 as they navigate the challenges of settling in a new country. Our youth mentorship initiative pairs young newcomers with trained mentors who provide guidance, encouragement, and practical support."
-     },
-     "1": {
-      "title": "Educational & Recreational Activities",
-      "description": "We offer a vibrant mix of educational and recreational programming including after-school homework clubs, STEM workshops, arts and culture sessions, sports leagues, and weekend field trips across the GTA."
-     },
-     "2": {
-      "title": "Career & Post-Secondary Pathways",
-      "description": "Our youth program includes dedicated career exploration and post-secondary preparation support. Youth participants receive guidance on course selection, university and college applications, scholarship and bursary opportunities, resume writing, interview skills, and internship placements."
-     },
-     "3": {
-      "title": "Get Involved",
-      "description": "Are you a newcomer youth looking to join our program, or a community member interested in volunteering as a youth mentor? Please contact us using one of the following means: Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Join Youth Program"
-   },
-   "community-engagement": {
-    "sections": {
-     "0": {
-      "title": "Community Outreach & Integration",
-      "description": "WORI's Community Engagement program serves as a bridge between newcomer communities and the broader Canadian society. We organize community forums, cultural exchange events, neighbourhood welcome parties, and interfaith dialogues that foster mutual understanding, break down barriers, and create opportunities for meaningful connection."
-     },
-     "1": {
-      "title": "Volunteer Mobilization & Civic Participation",
-      "description": "We believe that active citizenship is a cornerstone of successful integration. Our program encourages newcomers to participate in civic life through voting registration drives, community clean-up initiatives, public consultation meetings, and volunteer placements with local organizations."
-     },
-     "2": {
-      "title": "Cultural Celebrations & Awareness",
-      "description": "Throughout the year, WORI hosts and participates in a wide range of cultural celebrations — from Black History Month and Asian Heritage Month to Refugee Week, Canada Day, and multicultural festivals."
-     },
-     "3": {
-      "title": "Partnerships & Collaborative Action",
-      "description": "Our community engagement work is strengthened through strategic partnerships with neighbourhood associations, school boards, places of worship, libraries, community health centres, and other grassroots organizations."
-     },
-     "4": {
-      "title": "Get In Touch",
-      "description": "Interested in partnering with WORI for community engagement, volunteering at our events, or inviting us to your community gathering? Please contact us using one of the following means: Email info@wadikajaorganization.org, Telephone 647 777 8322, or Book Online through our appointment system."
-     }
-    },
-    "ctaLabel": "Engage with Community"
+   {
+    "n": "Dignity",
+    "t": "We acknowledge and honour the fundamental value and dignity of every person."
    }
-  },
-  "mission": {
-   "ourMission": "Our Mission",
-   "ourVision": "Our Vision",
-   "whatWeStandFor": "What We Stand For",
-   "ourSixCoreValues": "Our Six Core Values",
-   "valuesInAction": "Values in Action",
-   "valuesInActionDesc": "Every WORI program, partnership, and policy is measured against these six values. Explore how they come alive in our work.",
-   "fromDirector": "From the Executive Director",
-   "meetBoard": "Meet the Board",
-   "title": "Mission, Vision & Values",
-   "subtitle": "The foundational principles that guide every service, every partnership, and every decision at WORI.",
-   "breadcrumb1": "About & Governance",
-   "breadcrumb2": "Mission, Vision & Values",
-   "values": [
-    {
-     "title": "Compassion First",
-     "description": "We meet every client with empathy, recognizing the trauma, resilience, and humanity in every story we encounter."
-    },
-    {
-     "title": "Cultural Integrity",
-     "description": "Our services honor cultural identities, languages, and traditions, never asking clients to leave any part of themselves behind."
-    },
-    {
-     "title": "Equity & Access",
-     "description": "We actively dismantle barriers to housing, employment, healthcare, and education for all newcomers, with priority for the most vulnerable."
-    },
-    {
-     "title": "Community Ownership",
-     "description": "We believe refugees and immigrants are not recipients of charity but partners in building stronger, more diverse communities."
-    },
-    {
-     "title": "Innovation with Purpose",
-     "description": "We embrace technology and evidence-based practices to deliver services more effectively, while maintaining the human connection at our core."
-    },
-    {
-     "title": "Accountability",
-     "description": "We steward every donation, volunteer hour, and partnership with radical transparency, publishing full annual reports and financial disclosures."
-    }
-   ]
-  },
-  "volunteer": {
-   "application": "Volunteer Application",
-   "applicationDesc": "Complete the form below. Most applications are reviewed within 5 business days.",
-   "step1": "Step 1: Personal Information",
-   "step2": "Step 2: Program Interest",
-   "step2Desc": "Select all programs you are interested in volunteering with.",
-   "step3": "Step 3: Availability & Experience",
-   "availability": "Availability",
-   "selectAvailability": "Select availability",
-   "weekdaysDay": "Weekdays — Daytime",
-   "weekdaysEvening": "Weekdays — Evening",
-   "weekends": "Weekends",
-   "flexible": "Flexible",
-   "eventsOnly": "Events Only",
-   "relevantExperience": "Relevant Experience",
-   "experiencePlaceholder": "Tell us about any relevant experience, skills, or certifications...",
-   "nextStep": "Next Step",
-   "back": "Back",
-   "submitApplication": "Submit Application",
-   "applicationSubmitted": "Application Submitted",
-   "thankYou": "Thank you for your interest in volunteering with WORI. Our volunteer coordinator will contact you within 5 business days to discuss next steps, including orientation and training requirements.",
-   "returnHome": "Return Home",
-   "fromDirector": "From the Director",
-   "personalInfo": "Personal Information",
-   "programInterest": "Program Interest",
-   "availabilityExperience": "Availability & Experience",
-   "sending": "Sending...",
-   "submissionFailed": "Submission failed. Please try again or contact us directly.",
-   "networkError": "Network error. Please try again later.",
-   "successTitle": "Application Submitted",
-   "successDesc": "Thank you for your interest in volunteering with WORI. Our volunteer coordinator will review your application and reach out within 3 business days."
-  },
-  "accessibility": {
-   "title": "Accessibility",
-   "subtitle": "We are committed to making our website accessible to everyone, including people with disabilities.",
-   "commitment": "Our Commitment",
-   "commitmentText": "Wadi-Kaja Organization for Refugees and Immigrants (WORI) is committed to providing a website that is accessible to the widest possible audience, regardless of technology or ability. We are actively working to increase the accessibility and usability of our website and in doing so adhere to many of the available standards and guidelines.",
-   "standards": "Standards We Follow",
-   "standardsText": "This website aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards. These guidelines explain how to make web content more accessible for people with disabilities, and user-friendly for everyone.",
-   "whatWeDo": "What We Are Doing",
-   "whatWeDoItem1": "Using clear, readable fonts and sufficient color contrast throughout the website",
-   "whatWeDoItem2": "Providing text alternatives for images where possible",
-   "whatWeDoItem3": "Ensuring the website can be navigated using a keyboard alone",
-   "whatWeDoItem4": "Using semantic HTML to help screen readers understand page structure",
-   "whatWeDoItem5": "Providing consistent navigation across all pages",
-   "whatWeDoItem6": "Supporting browser zoom functionality up to 200% without loss of content",
-   "whatWeDoItem7": "Making forms accessible with proper labels and error messages",
-   "languageSupport": "Language Support",
-   "languageSupportText": "Our website supports multiple languages to serve our diverse community. You can switch languages using the language selector in the top navigation bar. Available languages include English, French, Arabic, Amharic, Somali, Tigrinya, Farsi, Hebrew, Urdu, Swahili, Oromo, and Hausa.",
-   "limitations": "Limitations",
-   "limitationsText": "While we strive to make every part of our website accessible, some older documents (such as PDF reports) may not be fully accessible. We are working to improve these materials. If you need any document in an alternative format, please contact us.",
-   "feedback": "Feedback & Assistance",
-   "feedbackText1": "We welcome your feedback on the accessibility of this website. If you experience any difficulty accessing any part of our website, or if you have suggestions for improvement, please let us know:",
-   "feedbackText2": "We aim to respond to accessibility feedback within 5 business days."
-  },
-  "privacy": {
-   "title": "Your Privacy",
-   "subtitle": "We respect your privacy and are committed to protecting your personal information.",
-   "lastUpdated": "Last updated: July 2026",
-   "s1Title": "1. Information We Collect",
-   "s1Text": "When you visit our website, contact us, fill out a form, or make a donation, we may collect the following information:",
-   "s1Item1": "Your name and contact details (email address, phone number)",
-   "s1Item2": "Information you provide through our contact forms, volunteer applications, or donation forms",
-   "s1Item3": "Website usage data such as pages visited and time spent on the site (anonymized)",
-   "s2Title": "2. How We Use Your Information",
-   "s2Text": "We use your information only for the purposes you have agreed to:",
-   "s2Item1": "To respond to your inquiries and provide the services you requested",
-   "s2Item2": "To process donations and issue tax receipts",
-   "s2Item3": "To send occasional newsletters or updates (only if you subscribed)",
-   "s2Item4": "To improve our website and services",
-   "s3Title": "3. Information Sharing",
-   "s3Text": "We do not sell, trade, or rent your personal information to third parties. We may share information only:",
-   "s3Item1": "With trusted service providers who help us operate our website and process donations",
-   "s3Item2": "When required by law or to protect our rights",
-   "s3Item3": "With your explicit consent",
-   "s4Title": "4. Data Security",
-   "s4Text": "We take reasonable precautions to protect your personal information. Our website uses secure connections (HTTPS), and donation processing is handled through secure third-party platforms (Zeffy, CanadaHelps, PayPal).",
-   "s5Title": "5. Cookies",
-   "s5Text": "Our website may use cookies to improve your browsing experience. You can disable cookies in your browser settings at any time.",
-   "s6Title": "6. Your Rights",
-   "s6Text": "You have the right to:",
-   "s6Item1": "Request access to the personal information we hold about you",
-   "s6Item2": "Ask us to correct or delete your information",
-   "s6Item3": "Unsubscribe from our communications at any time",
-   "s6Item4": "Withdraw consent for data processing",
-   "s7Title": "7. Contact Us",
-   "s7Text": "If you have any questions about this privacy policy or how we handle your data, please contact us:"
-  },
-  "terms": {
-   "title": "Terms of Use",
-   "subtitle": "By using our website, you agree to these terms. Please read them carefully.",
-   "lastUpdated": "Last updated: July 2026",
-   "s1Title": "1. Acceptance of Terms",
-   "s1Text": "By accessing and using the Wadi-Kaja Organization for Refugees and Immigrants (WORI) website, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, please do not use our website.",
-   "s2Title": "2. Website Content",
-   "s2Text": "All content on this website, including text, images, logos, and documents, is the property of WORI unless otherwise stated. You may not reproduce, distribute, or use our content for commercial purposes without our written permission.",
-   "s3Title": "3. Donations",
-   "s3Text": "All donations made through our website are processed through secure third-party platforms (Zeffy, CanadaHelps, PayPal). WORI is a registered Canadian charity (CRN: 748873338RR0001). All donations are eligible for a tax receipt. Donations are non-refundable unless a processing error occurs.",
-   "s4Title": "4. External Links",
-   "s4Text": "Our website may contain links to external websites and resources. WORI is not responsible for the content, accuracy, or practices of any third-party websites. Visiting external links is at your own risk.",
-   "s5Title": "5. Service Availability",
-   "s5Text": "While we strive to keep our website available and up to date, we do not guarantee uninterrupted access. We may update, modify, or discontinue parts of the website without prior notice.",
-   "s6Title": "6. Limitation of Liability",
-   "s6Text": "WORI shall not be held liable for any damages arising from the use or inability to use this website. The information on this website is provided for general informational purposes and should not be considered professional advice.",
-   "s7Title": "7. Changes to Terms",
-   "s7Text": "We reserve the right to update these Terms of Use at any time. Changes will be posted on this page with the updated date. Continued use of the website after changes constitutes acceptance of the new terms.",
-   "s8Title": "8. Contact",
-   "s8Text": "For questions about these terms, contact us at:"
-  },
-  "contact": {
-   "getInTouch": "Get in Touch",
-   "headOffice": "Head Office",
-   "phone": "Phone",
-   "email": "Email",
-   "scheduleConsultation": "Schedule a Consultation",
-   "scheduleDesc": "Fill out the form below and our team will contact you within 24 hours to schedule your consultation.",
-   "requestSubmitted": "Request Submitted",
-   "requestSubmittedDesc": "Our team will contact you within 24 hours. Thank you for reaching out.",
-   "fullName": "Full Name",
-   "phoneLabel": "Phone",
-   "serviceNeeded": "Service Needed",
-   "preferredDate": "Preferred Date",
-   "preferredLanguage": "Preferred Language",
-   "additionalNotes": "Additional Notes",
-   "selectService": "Select a service",
-   "selectLanguage": "Select a language",
-   "submitRequest": "Submit Consultation Request",
-   "subtitle": "Connect with WORI for services, partnerships, media inquiries, or to schedule a consultation with our settlement team.",
-   "mainPhone": "Main: +1-647-777-8322",
-   "officePhone": "Office: +1-647-777-8300",
-   "officeAddress": "10 Milner Business Court, Suite 306",
-   "officeCity": "Scarborough, ON M1B 3C6",
-   "bookConsultation": "Book Your Consultation",
-   "bookConsultationDesc": "Click the button below to open our Microsoft Bookings calendar. Select your preferred date and time, and we'll confirm your appointment.",
-   "redirectNotice": "You will be redirected to Microsoft Bookings — our secure scheduling platform.",
-   "useOnlineBooking": "Use our online booking system to schedule a consultation directly. Choose a time that works for you — our intake team is ready to help."
-  },
-  "booking": {
-   "title": "Book an Appointment",
-   "subtitle": "Schedule a free, confidential consultation with our multilingual settlement team.",
-   "yourInfo": "Your Information",
-   "yourInfoDesc": "We will use this to contact you and confirm your appointment.",
-   "appointmentDetails": "Appointment Details",
-   "appointmentDetailsDesc": "Tell us what you need and when works best for you.",
-   "reviewSubmit": "Review & Submit",
-   "reviewSubmitDesc": "Please confirm the details below before submitting.",
-   "timezone": "Time Zone",
-   "urgency": "Urgency",
-   "urgencyStandard": "Standard (within 5 days)",
-   "urgencyUrgent": "Urgent (within 48 hours)",
-   "preferredTime": "Preferred Time",
-   "selectTime": "Select a time",
-   "confirmAppointment": "Confirm Appointment",
-   "appointmentRequested": "Appointment Requested",
-   "appointmentRequestedDesc": "Thank you. Our intake team will contact you within 24 hours at the phone number or email you provided to confirm your appointment time.",
-   "returnHome": "Return Home",
-   "appointmentInfo": "Appointment Information",
-   "appointmentInfoItem1": "Initial consultations last 45-60 minutes. Please arrive 10 minutes early for your first visit.",
-   "appointmentInfoItem2": "All consultations are completely free. No payment or insurance is required.",
-   "appointmentInfoItem3": "Consultations available in 6 languages. Interpreters provided at no cost.",
-   "appointmentInfoItem4": "Need immediate help? Call our crisis line.",
-   "ourLocation": "Our Location",
-   "faq": "Frequently Asked Questions",
-   "faq1Q": "Who is eligible for a consultation?",
-   "faq1A": "Consultations are available to all refugees, immigrants, and newcomers regardless of immigration status, country of origin, or length of time in Canada. Services are free and confidential.",
-   "faq2Q": "What languages are available for consultations?",
-   "faq2A": "We offer consultations in English, French, Arabic, Amharic, Somali, and Tigrinya. Please specify your preferred language when booking and we will assign an interpreter if needed.",
-   "faq3Q": "How long does a typical consultation last?",
-   "faq3A": "Initial consultations typically run 45-60 minutes. Follow-up sessions vary based on needs but average 30 minutes.",
-   "faq4Q": "Can I bring a family member or friend?",
-   "faq4A": "Yes, you are welcome to bring a support person. They can participate in the consultation or wait in our comfortable reception area.",
-   "faq5Q": "What should I bring to my consultation?",
-   "faq5A": "If available, bring any relevant documents such as immigration papers, identification, or correspondence from IRCC. Having these is helpful but not required — we can assist you regardless.",
-   "faq6Q": "How soon can I get an appointment?",
-   "faq6A": "Our intake team responds within 24 hours. Urgent cases (housing emergencies, crisis situations) are prioritized for same-day or next-day appointments."
-  }
+  ],
+  "guided": "All our work is guided by innovation, health and well-being, and sustainability.",
+  "clustersTitle": "Seven areas of service",
+  "clusters": [
+   "Settlement and sponsorship services",
+   "Seniors and intergenerational programs",
+   "Child and parent programs",
+   "Women's programs",
+   "Youth recreation and after-school programs",
+   "Community engagement and volunteer programs",
+   "Income-generating and social enterprise programs"
+  ],
+  "regionsTitle": "Where we serve",
+  "regions": "Scarborough and the Greater Toronto Area, Peel Region and Kitchener-Waterloo."
  },
- "w": {
-  "ui": {
-   "language": "Language",
-   "chooseLanguage": "Choose your language",
-   "languagesNote": "This website speaks 12 languages.",
-   "skip": "Skip to content",
-   "menu": "Menu",
-   "close": "Close",
-   "seeAll": "See all",
-   "swipe": "Swipe to see more",
-   "photos": "photos",
-   "photo": "Photo",
-   "of": "of",
-   "prev": "Previous",
-   "next": "Next",
-   "getHelp": "Get help now",
-   "book": "Book an appointment",
-   "call": "Call",
-   "email": "Email",
-   "office": "Our office",
-   "inYourLanguage": "Help in your language",
-   "charity": "Registered charity",
-   "newsEvents": "News & events",
-   "programs": "Programs",
-   "report": "Report 2020–2022"
+ "ed": {
+  "title": "Executive Director",
+  "role": "Executive Director (CEO) since 2020",
+  "p1": "Since 2020, Mr. Nasseradin Bahar Abdullah has served as Executive Director of the Wadi-Kaja Organization for Refugees and Immigrants. He has extensive experience working with refugees and has received many awards for his volunteer service. His commitment to supporting refugee individuals and families has deepened his understanding of the challenges they face while resettling in a new country.",
+  "p2": "For more than ten years, Mr. Nasseradin worked with local and international non-governmental organizations and assisted refugees in camps. He has worked with UNHCR, UNESCO, ICRC, WFP, the Overseas Processing Entity, the Australian High Commission, the Joint Voluntary Agency, the US Refugee Program and Church World Service. He has also held leadership positions in nine refugee communities, including those from Sudan, Chad, the Central African Republic, Congo, Togo, Ivory Coast, Sierra Leone and Liberia.",
+  "p3": "Since arriving in Canada, he has partnered with organizations including the Refugee Settlement Service, the YMCA of Greater Toronto, Catholic Crosscultural Services (CCS) and Church World Service. He studied at the African University College of Communications, the Scarborough Centre for Alternative Studies, Humber College and Seneca College. He holds a Bachelor of Arts in Public Relations from the African University College of Communications, and has additional training and certification in Refugee Status Determination from IRCC and the United Nations High Commissioner for Refugees (UNHCR).",
+  "worked": "Organizations he has worked with",
+  "linkedin": "LinkedIn profile",
+  "awardsCta": "See his awards and recognition"
+ },
+ "board": {
+  "title": "Board of Directors",
+  "lead": "A volunteer board drawn from the communities we serve guides WORI's work.",
+  "roles": {
+   "secretary": "Secretary",
+   "fundraising": "Fundraising Manager",
+   "volunteer": "Volunteer Coordinator",
+   "member": "Member",
+   "chair": "President, Board Chair",
+   "treasurer": "Treasurer",
+   "program": "Program Director",
+   "fundraisingAssistant": "Fundraising Assistant Manager",
+   "atLarge": "Member at large"
   },
-  "home": {
-   "lead": "A Toronto charity that helps refugees and new immigrants settle, find a home and work, learn the language and belong.",
-   "factsTitle": "Our work in numbers, 2020–2022",
-   "fInquiries": "people asked us for help",
-   "fServed": "received our services",
-   "fLanguages": "languages on this website",
-   "fPrograms": "programs and services",
-   "storiesTitle": "In their own words",
-   "storiesNote": "Messages from clients, published in our 2020–2022 report in the language they were written in.",
-   "galleryTitle": "Life at WORI",
-   "galleryLead": "Awards, welcomes, food drives, yoga and celebrations with our community."
-  },
-  "about": {
-   "profileTitle": "Who we are",
-   "p1": "The Wadi-Kaja Organization for Refugees and Immigrants (WORI) is a registered charity founded by a group of concerned citizens to respond to the needs of refugees and new immigrants settling in the Scarborough area.",
-   "p2": "We provide relief from poverty and assistance to the most vulnerable: refugees, orphans, women at risk, elderly people and new immigrants in the Greater Toronto Area. We also offer settlement services, translation and interpretation.",
-   "p3": "Our services have since expanded to the Kitchener and Waterloo Region. We rely on the community to assess the needs of new Canadians and build programs that meet them.",
-   "mission": "WORI is dedicated to enhancing the quality of life for refugees and immigrants. We provide programs and services that promote their social and economic inclusion, so they can contribute to Canadian society and live with dignity.",
-   "vision": "Refugees and immigrants leading self-sufficient and dignified lives in an inclusive society.",
-   "edTitle": "Message from the Executive Director",
-   "ed1": "I want to express my sincere gratitude to all our funders for their financial and in-kind contributions, which enable us to provide essential services to our clients, and to our Board of Directors for its exceptional support.",
-   "ed2": "Together we have worked hard to overcome the challenges in our sector. Our collaboration with other immigrant-serving organizations has helped many newcomers settle successfully, and our services, from document help and referrals to translation, interpretation and food distribution, reached 3,906 refugees and newcomers.",
-   "ed3": "I thank our staff for their outstanding work and our volunteers for their countless hours of support. I am confident that we will take this organization to new heights.",
-   "teamTitle": "Our team",
-   "boardTitle": "Board of Directors",
-   "volunteersTitle": "Volunteers",
-   "reportSource": "Team and board as listed in our 2020–2022 report."
-  },
-  "role": {
+  "dutiesTitle": "What the board does",
+  "duties": [
+   "Effective organizational planning",
+   "Providing sufficient resources",
+   "Meeting legal obligations",
+   "Proper financial oversight",
+   "Supporting the Executive Director",
+   "Strengthening the organization's public standing",
+   "Recruiting and orienting new board members"
+  ],
+  "dutiesSource": "From the Executive Director's message, 2025 Annual Report."
+ },
+ "team": {
+  "title": "Management & team",
+  "lead": "Our staff and volunteers speak the languages of the communities we serve.",
+  "roles": {
    "ed": "Executive Director",
    "gm": "General Manager",
-   "settlement": "Settlement Worker",
-   "program": "Program Manager",
-   "volunteers": "Volunteer Coordinator",
-   "president": "President",
-   "member": "Board Member",
-   "fundraising": "Fundraising Manager",
-   "treasurer": "Treasurer",
-   "secretary": "Secretary"
+   "pm": "Program Manager",
+   "vc": "Volunteer Coordinator"
   },
-  "report": {
-   "title": "Report 2020–2022",
-   "lead": "Who we helped, where the money came from and where it went, and what we will improve.",
-   "revenue": "Revenue",
-   "expenses": "Expenses",
-   "refugee": "Direct support to refugees",
-   "statementNote": "Figures from our statements of operations (years ended 2020, 2021 and 2022), in Canadian dollars.",
-   "download": "Download the full report (PDF)",
-   "improveTitle": "What we will improve",
-   "i1": "More staff and partners to meet the growing demand for legal aid and housing.",
-   "i2": "Stronger finances: more unrestricted funding and operating reserves.",
-   "i3": "Clearer impact reports for donors and standard training for volunteers.",
-   "i4": "Digital and remote services to shorten waiting times.",
-   "i5": "A more representative board, with members from the communities we serve."
+  "volunteersTitle": "Our volunteers",
+  "volunteersLead": "Thank you to the volunteers who give their time to newcomers every week.",
+  "joinTitle": "Join our volunteers",
+  "joinText": "Fill in the volunteer application form and our Volunteer Coordinator will contact you."
+ },
+ "reports": {
+  "title": "Annual reports",
+  "lead": "Our programs, the people we serve and our finances, year by year.",
+  "y2025": "2025 Annual Report",
+  "y2025Text": "WORI's 6th anniversary report: messages from the Board Chair and the CEO, our programs and services, funders and partners, board and key staff, and the financial statements.",
+  "y2024": "2024 Annual Report",
+  "y2024Text": "Our programs, partners and results for 2024.",
+  "y2020": "Report 2020–2022",
+  "y2020Text": "Our first three years: from opening our doors during the COVID-19 pandemic to more than 3,900 people served.",
+  "pages": "pages",
+  "highlightsTitle": "2025 at a glance",
+  "h1": "unique clients served",
+  "h2": "families and individuals helped since 2020",
+  "h3": "more community contributions than in 2024",
+  "h4": "service areas",
+  "tableTitle": "Unique clients served in 2025, by program",
+  "colProgram": "Program",
+  "colClients": "Unique clients",
+  "rows": {
+   "sponsorship": "Refugee Community Sponsorship Program (applications)",
+   "sponsorshipPeople": "Refugee Community Sponsorship Program (individuals)",
+   "financial": "Financial support program",
+   "nonFinancial": "Non-financial support program",
+   "settlement": "Settlement and resettlement services",
+   "referrals": "Referrals, client accompaniment and follow-up",
+   "asylum": "Asylum seekers",
+   "seniors": "Seniors' Recreational Program",
+   "citizenship": "Citizenship class preparation",
+   "youth": "Homework club and youth sessions",
+   "housing": "Assistance with social housing",
+   "food": "Food relief for orphans and elderly people",
+   "events": "Events",
+   "total": "Total"
   },
-  "partners": {
-   "funders": "Funders",
-   "partners": "Community partners",
-   "lead": "We work with these funders and organizations to share experience, train together and serve our clients better."
+  "chairTitle": "From the Board Chair",
+  "chairQuote": "Despite the ongoing challenges in our sector and funding constraints, we remain steadfast in our mission to provide essential programs and services to support the most vulnerable members of our newcomer community.",
+  "chairName": "Babiker Yakob Abdelgadir, Board Chair and President",
+  "ceoTitle": "From the CEO",
+  "ceoQuote": "Our community has stepped up, increasing contributions by over 40% from last year. This generosity has allowed us to better assist individuals in their integration, access essential services, and foster community connections.",
+  "ceoName": "Nasseradin Abdul, CEO and Managing Director",
+  "money2020": "Revenue and spending, 2020–2022",
+  "revenue": "Revenue",
+  "expenses": "Expenses",
+  "refugeeSupport": "Of which refugee support"
+ },
+ "awards": {
+  "title": "Awards & recognition",
+  "lead": "We are proud to recognize Nasseradin Bahar Abdullah's contributions to community leadership, advocacy, volunteer service and refugee support.",
+  "items": {
+   "gov": {
+    "t": "Government of Canada Recognition",
+    "o": "Government recognition · 2026",
+    "d": "A formal greeting from the Honourable Kamal Khera, PC, MP, recognizes Nasseradin Bahar Abdullah's contributions to the community and extends best wishes for his continued success."
+   },
+   "advocacy": {
+    "t": "Advocacy & Human Rights Award",
+    "o": "Sankofa Royale and WORI · 2026",
+    "d": "Presented through Sankofa Royale and WORI, this award recognizes people who have made a meaningful difference in their communities through legal service, advocacy and the advancement of human rights."
+   },
+   "strong": {
+    "t": "Canada Strong Medal",
+    "o": "June 2026",
+    "d": "Awarded by Shaun Chen, Member of Parliament for Scarborough North, in honour of his contributions to a stronger, more independent and more resilient Canada, and his ongoing commitment to the community."
+   },
+   "sankofa": {
+    "t": "Sankofa Royale Award 2024",
+    "o": "Canadian and African Women Aid Program · 2024",
+    "d": "Recognizes his community leadership and impact, and his efforts to unite diverse groups and inspire a stronger, more connected community."
+   },
+   "unhcr": {
+    "t": "UNHCR Interpretation Services Recognition",
+    "o": "UNHCR · 2004–2010",
+    "d": "UNHCR recognized him for Arabic–English interpretation for refugees and asylum seekers in Ghana, supporting interviews, counselling sessions and refugee processing over six years."
+   },
+   "panam": {
+    "t": "Toronto 2015 Pan Am/Parapan Am Games Volunteer",
+    "o": "Volunteer service · 2015",
+    "d": "More than 100 volunteer hours with the Venue Workforce Crew: volunteer check-in, attendance, communications, logistics, recognition and special events."
+   },
+   "usrap": {
+    "t": "United States Refugee Admissions Program: Interpreter",
+    "o": "Church World Service and Refugee Support Center · 2007–2013",
+    "d": "Volunteer interpretation for refugee resettlement interviews, biographical information and processing documents in Krisan, Ghana."
+   },
+   "watch": {
+    "t": "Neighbourhood Watch Team: Service & Leadership",
+    "o": "Community safety · 2006–2009",
+    "d": "Recognition and certificates from the Neighbourhood Watch Team at the Krisan-Sanzule Refugee Settlement in Ghana, for his service, commitment to community safety and security training."
+   },
+   "hiv": {
+    "t": "STI, HIV/AIDS Peer Educator Training",
+    "o": "Community health training · November 2006",
+    "d": "Completed peer educator training that strengthened his work in community awareness, education and health outreach."
+   },
+   "refugeeDay": {
+    "t": "UNHCR Community Service Appreciation",
+    "o": "World Refugee Day",
+    "d": "A Certificate of Appreciation from UNHCR for his hard work and support of the community during World Refugee Day."
+   },
+   "sgbv": {
+    "t": "SGBV Training Certificate",
+    "o": "Community protection training · June 2008",
+    "d": "Completed a two-day training on sexual and gender-based violence, reflecting his commitment to community protection, awareness and support."
+   },
+   "c1": {
+    "t": "Volunteer Interpretation Service (1)",
+    "o": "Church World Service · July 27, 2007",
+    "d": "In recognition of volunteer interpretation for the Overseas Processing Entity (OPE) and the United States Refugee Program in Krisan, Ghana."
+   },
+   "c2": {
+    "t": "Volunteer Interpretation Service (2)",
+    "o": "Church World Service · September 22–26, 2008",
+    "d": "In appreciation of volunteer interpretation supporting the Overseas Processing Entity (OPE) and the United States Refugee Program in Krisan, Ghana."
+   },
+   "c3": {
+    "t": "Volunteer Service Recognition",
+    "o": "Joint Voluntary Agency and United States Refugee Program",
+    "d": "A certificate of appreciation for volunteer services to the Joint Voluntary Agency and the United States Refugee Program."
+   }
   },
-  "help": {
-   "title": "Get help now",
-   "lead": "If you or someone you know is in danger or in crisis, these free services answer 24 hours a day, every day.",
-   "emergency": "Emergency: police, fire, ambulance",
-   "suicide": "Suicide crisis helpline: call or text",
-   "211": "Food, housing and community services near you",
-   "kids": "Kids Help Phone, for young people",
-   "women": "Assaulted Women’s Helpline (Ontario)",
-   "worI": "WORI office (business hours)",
-   "notEmergency": "WORI is not an emergency service. In an emergency, always call 911."
-  },
-  "gal": {
-   "awards": "Awards ceremony",
-   "welcome": "Welcoming refugees",
-   "outreach": "Community outreach",
-   "sharing": "Sharing for orphans and the needy",
-   "yoga": "Yoga sessions",
-   "seniors": "Seniors entertainment program",
-   "team": "Our people",
-   "moments": "More moments"
+  "closingTitle": "Leadership that creates impact",
+  "closing": "We remain committed to contributing to our community through leadership, collaboration and meaningful action."
+ },
+ "groups": {
+  "settle": "Sponsorship & settlement",
+  "learn": "Language & learning",
+  "work": "Work & home",
+  "care": "Well-being & community"
+ },
+ "programs": {
+  "title": "Programs & services",
+  "lead": "Free, culturally sensitive support for refugees, newcomers and their families, in more than 10 languages.",
+  "orientTitle": "Orientation and workshops",
+  "orientLead": "Besides our programs, we run information sessions, workshops and one-on-one counselling on:",
+  "orient": [
+   "Life in Canada",
+   "Rights and freedoms",
+   "Canadian law and the justice system",
+   "Education",
+   "Housing",
+   "Health and mental health",
+   "Transportation",
+   "Canadian and Ontario taxes",
+   "Parenting",
+   "Stress management",
+   "Financial literacy",
+   "Citizenship classes",
+   "Women's circle",
+   "English conversation circle",
+   "Seniors' sessions",
+   "Youth sessions",
+   "Homework club"
+  ],
+  "list": {
+   "ircc": {
+    "name": "IRCC application forms & useful resources",
+    "short": "Official refugee sponsorship forms and Resettlement Assistance Program (RAP) rates.",
+    "lead": "Quick links to the official forms and rates used in refugee sponsorship.",
+    "blocks": [
+     {
+      "links": [
+       {
+        "label": "IRCC refugee sponsorship application forms (RSTP)",
+        "url": "https://www.rstp.ca/en/applications/the-refugee-sponsorship-application-forms"
+       },
+       {
+        "label": "RAP (Resettlement Assistance Program) rates (RSTP)",
+        "url": "https://www.rstp.ca/en/bvor/rap-rates/"
+       },
+       {
+        "label": "Guide to sponsoring refugees through a Community Sponsor (Government of Canada)",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-sponsor-refugee-community.html"
+       },
+       {
+        "label": "Sponsorship cost table (RSTP)",
+        "url": "https://www.rstp.ca/en/infosheet/sponsorship-cost-table-2/"
+       }
+      ]
+     }
+    ]
+   },
+   "mentorship": {
+    "name": "Newcomer Language Mentorship Program",
+    "short": "Improve your English with volunteer mentors, in person or online, with support in your language.",
+    "lead": "Helping newcomers build confidence, communication skills and meaningful community connections.",
+    "blocks": [
+     {
+      "p": [
+       "Starting a new life in Canada is exciting and challenging, and language is one of the most important parts of feeling at home. Our program supports newcomers as they improve their English, build confidence in everyday communication and connect with their new community.",
+       "Whether you are learning English for daily life, work, school or your social life, we are here to help you every step of the way."
+      ]
+     },
+     {
+      "h": "The program helps newcomers",
+      "list": [
+       "Improve everyday English fluency",
+       "Strengthen workplace and professional communication",
+       "Build confidence in speaking, listening, reading and writing",
+       "Make social connections and feel more at home",
+       "Get culturally sensitive support in a welcoming, inclusive environment"
+      ]
+     },
+     {
+      "h": "What the program offers",
+      "p": [
+       "Everyone has different learning styles, schedules and comfort levels, so we offer flexible ways to learn."
+      ],
+      "cards": [
+       {
+        "t": "In-person classes",
+        "d": "In community-friendly spaces where newcomers practise English, join group conversations and make friends."
+       },
+       {
+        "t": "Online sessions",
+        "d": "Convenient virtual classes and mentoring meetings for people who prefer to learn from home or have busy schedules."
+       },
+       {
+        "t": "Multilingual support",
+        "d": "Our volunteer mentors speak several languages, including Arabic, Farsi, Tigrinya, Urdu and Hebrew."
+       }
+      ]
+     },
+     {
+      "h": "A supportive community of mentors",
+      "p": [
+       "Our volunteer mentors are trained to offer culturally sensitive support that respects every learner's background. They provide:"
+      ],
+      "list": [
+       "One-on-one or small-group guidance",
+       "Conversation practice",
+       "Help with pronunciation and vocabulary",
+       "Support with job-related communication",
+       "Encouragement, patience and care"
+      ]
+     },
+     {
+      "h": "Why join?",
+      "list": [
+       "Better English communication",
+       "More confidence in daily life",
+       "Better preparation for work or school",
+       "Stronger social connections",
+       "A supportive community that celebrates your progress"
+      ]
+     },
+     {
+      "p": [
+       "Language is more than words: it is connection, empowerment and belonging. Your journey matters, and we are honoured to be part of it."
+      ]
+     }
+    ]
+   },
+   "sponsorship": {
+    "name": "Private Sponsorship of Refugees Program",
+    "short": "Sponsoring refugees to Canada with co-sponsors, under the auspices of IRCC.",
+    "lead": "WORI is one of the organizations in Canada that runs a Private Sponsorship of Refugees Program (PSRP) under the auspices of Immigration, Refugees and Citizenship Canada (IRCC).",
+    "notice": "WORI has suspended its Private Sponsorship Program following IRCC's temporary pause on new refugee sponsorship applications from Groups of Five and Community Sponsors.",
+    "noticeLink": "Read the IRCC notice",
+    "blocks": [
+     {
+      "p": [
+       "The program sponsors refugees and people in refugee-like situations (Convention refugees) from all over the world and resettles them in Canada. When they arrive, we provide the settlement support they need for at least one year.",
+       "When sponsoring refugees, WORI signs a formal agreement with co-sponsors: people willing and able to help sponsor refugees. A co-sponsor can be a relative, a friend, or any Canadian citizen, registered Indian or permanent resident who qualifies."
+      ]
+     },
+     {
+      "h": "We work with co-sponsors only",
+      "p": [
+       "WORI does not work with refugees directly. If you are a refugee seeking resettlement in Canada, you must have or find a co-sponsor in Canada who will contact us on your behalf. If you are a Canadian citizen, registered Indian or permanent resident who wants to sponsor a family member, relative or friend, we will help you throughout the process, following IRCC guidelines."
+      ]
+     },
+     {
+      "h": "Main countries of resettlement",
+      "chips": [
+       "Afghanistan",
+       "Sudan",
+       "Chad",
+       "Eritrea",
+       "Ethiopia",
+       "Somalia",
+       "Congo",
+       "Nicaragua",
+       "South Africa",
+       "Iraq",
+       "Syria"
+      ]
+     },
+     {
+      "h": "Requirements for co-sponsors",
+      "list": [
+       "Be 18 years of age or older",
+       "Be a Canadian citizen, a registered Indian or a permanent resident of Canada",
+       "Live in the community where the refugee will resettle",
+       "Two pieces of government-issued photo ID",
+       "Contact information: phone number and email address",
+       "A police clearance letter issued within the last six months",
+       "An employment letter and your most recent Notice of Assessment",
+       "The Sponsor Assessment form (IMM 5492)",
+       "The Financial Profile form (IMM 5373B), if you contribute from personal income"
+      ]
+     },
+     {
+      "h": "Sponsorship costs",
+      "p": [
+       "Co-sponsors must show they have enough money to meet the obligations set by IRCC. Relatives who sponsor through WORI must give clear proof that the funds are available and where they come from. We always recommend going beyond the minimum."
+      ]
+     },
+     {
+      "h": "The funds must not come from the refugee",
+      "p": [
+       "Co-sponsors must provide documents proving that the sponsorship funds do not come from the refugee. There are three ways to sponsor a family member through WORI:"
+      ],
+      "list": [
+       "Deposit the full sponsorship amount into our shared trust account, with documents showing where the money comes from",
+       "Join with at least three family members who contribute from their personal incomes",
+       "A combination of deposited funds and personal income contributions"
+      ]
+     },
+     {
+      "h": "How trust account funds are used",
+      "list": [
+       "Funds in the trust account go to the resettlement of the sponsored family or person. After arrival, they are paid out monthly (total amount ÷ 12).",
+       "If the application is refused, or the money is not needed during the sponsorship period, it is refunded to the donors or co-sponsors.",
+       "If the sponsorship is cancelled or withdrawn by the refugee, WORI or IRCC, the funds are returned to the donors or co-sponsors once the withdrawal is confirmed."
+      ]
+     },
+     {
+      "h": "Support for the refugees we welcome",
+      "p": [
+       "Financial support: a one-time start-up allowance based on family size, and monthly income support for up to one year. Non-financial support includes:"
+      ],
+      "list": [
+       "Reception at the port of entry",
+       "Temporary accommodation and help finding permanent housing",
+       "Information and orientation on financial support and on adapting to life in Canada",
+       "Links to essential federal and provincial programs",
+       "Links to other service providers: immigrant-serving organizations, schools, colleges, banks and community organizations",
+       "Needs assessment and referrals to other settlement programs (including case management) and community services",
+       "Non-clinical support for prevention, mental health and well-being, using trauma-informed approaches, with early outreach and referrals for victims of trauma"
+      ]
+     },
+     {
+      "h": "Family sponsorship and other immigration programs",
+      "p": [
+       "Our settlement counsellors help eligible people complete immigration forms to sponsor family members (spouses, children and others) who do not fall under refugee sponsorship. We also give information and referrals on other ways to come to Canada, such as the Provincial Nominee Program and the Federal Skilled Worker Program."
+      ]
+     },
+     {
+      "h": "Official information",
+      "links": [
+       {
+        "label": "Guide to sponsoring refugees through a Community Sponsor",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-sponsor-refugee-community.html"
+       },
+       {
+        "label": "Sponsorship cost table (RSTP)",
+        "url": "https://www.rstp.ca/en/infosheet/sponsorship-cost-table-2/"
+       },
+       {
+        "label": "Refugee sponsorship application forms (RSTP)",
+        "url": "https://www.rstp.ca/en/applications/the-refugee-sponsorship-application-forms/"
+       }
+      ]
+     }
+    ]
+   },
+   "settlement": {
+    "name": "Immigrant Settlement Services",
+    "short": "Needs assessment, settlement plans, forms, housing, referrals and workshops for newcomers.",
+    "lead": "Our Immigrant Settlement Program helps newcomers integrate socially and economically, and become fully engaged in every part of Canadian life.",
+    "blocks": [
+     {
+      "h": "What we offer",
+      "list": [
+       "Intake and needs assessment",
+       "Settlement and resettlement plans",
+       "Referrals and follow-up for services outside our scope",
+       "Information and orientation",
+       "Community connections",
+       "Support services such as respite childcare and non-clinical counselling"
+      ]
+     },
+     {
+      "p": [
+       "More than 80% of our core clients are refugees who have faced great challenges. We use a case management approach: a personal plan of action for each person, including women, youth, racialized people, seniors, people with disabilities and 2SLGBTQI+ people, who often face extra barriers to integration.",
+       "Our settlement counsellors help clients with housing, document translation, employment, immigration forms, accompaniment to social services and other appointments, interpretation and referrals. They also run workshops on financial literacy, health, education, employment, sponsorship and other topics newcomers ask for.",
+       "Settlement services are open to all permanent residents, including resettled refugees, until they become citizens.",
+       "Since 2020, our settlement program has brought together recently arrived immigrants and refugees, long-established immigrant families and new citizens from every part of the world. We provide services in more than 10 languages, including Amharic, Arabic, English, French and Tigrinya."
+      ]
+     },
+     {
+      "h": "Referrals, accompaniment and follow-up",
+      "p": [
+       "When you need a service we do not offer, we refer you and can go with you, with translation and interpretation, so language is never a barrier. Afterwards we follow up to make sure you received the help you needed."
+      ]
+     }
+    ]
+   },
+   "language": {
+    "name": "Language Services",
+    "short": "Enhanced Language Training, the English Conversation Circle and citizenship classes.",
+    "lead": "English for work, for daily life and for citizenship.",
+    "blocks": [
+     {
+      "h": "Enhanced Language Training (ELT)",
+      "p": [
+       "For internationally trained professionals with qualifications and experience from outside Canada who have not been able to work in their field. Participants need advanced English and training and experience in their profession or trade, and must be permanent residents, Convention refugees or holders of a Canadian temporary resident permit."
+      ],
+      "list": [
+       "Online sector-specific terminology modules",
+       "Workplace communication training",
+       "Job preparation workshops: résumés, interviews, workplace culture, ethics, employment standards, goal setting, labour market information, cold calling and networking",
+       "Exposure to the Canadian workplace",
+       "Job search support"
+      ]
+     },
+     {
+      "h": "English Conversation Circle",
+      "p": [
+       "A safe space where immigrants and refugees practise speaking, writing and reading English together. The Circle meets once a week with 20 to 25 participants, who register in advance. It is led by our community engagement worker with 4 to 5 volunteers who have experience with ESL learners.",
+       "Each week has a topic, and participants can also talk about the issues and barriers they face settling in Canada. We refer eligible clients to language assessment centres so they can join Language Instruction for Newcomers to Canada (LINC) classes."
+      ]
+     },
+     {
+      "h": "Citizenship classes",
+      "p": [
+       "For immigrants, refugees and newcomers preparing for the Canadian citizenship test. Classes cover Canada's history, geography, political system, national symbols, identity and values, and the rights and responsibilities of citizenship. They meet once a week for 7 months, in groups of about 25 people."
+      ]
+     }
+    ]
+   },
+   "youth": {
+    "name": "Youth Program",
+    "short": "Learning, sports, arts, mentoring and leadership for ages 6 to 18.",
+    "lead": "A safe, welcoming and inclusive place where young people learn, grow, make friends and build the skills they need to thrive.",
+    "blocks": [
+     {
+      "h": "Younger youth (ages 6–11)",
+      "p": [
+       "Learning, creativity, healthy development and positive friendships, through activities that encourage teamwork, self-expression and personal growth."
+      ],
+      "list": [
+       "Sports and recreation",
+       "Arts and crafts",
+       "Newcomer youth support",
+       "Homework help and tutoring",
+       "Reading and literacy",
+       "STEM and educational activities",
+       "Team-building games and group challenges",
+       "Life skills",
+       "Music, drama and storytelling",
+       "Health and wellness",
+       "Community engagement and volunteering",
+       "Themed events and seasonal celebrations",
+       "Cookie decorating and hands-on cooking",
+       "Leadership and confidence building",
+       "Social and emotional learning"
+      ]
+     },
+     {
+      "h": "Older youth (ages 12–18)",
+      "p": [
+       "Preparing for further education, work and leadership, through workshops, mentorship, recreation and personal development."
+      ],
+      "list": [
+       "Job readiness and job search support",
+       "Résumé writing and interview preparation",
+       "Entrepreneurship workshops",
+       "Leadership development",
+       "Sports and recreation",
+       "Arts and creative activities",
+       "Newcomer youth support",
+       "Young women's support group",
+       "Young men's support group",
+       "Personal goal setting and planning",
+       "Academic support and post-secondary planning",
+       "Financial literacy",
+       "Life skills: time management, communication, problem-solving",
+       "Mental health and wellness",
+       "Volunteering and community engagement",
+       "Peer mentoring",
+       "Community service and leadership projects",
+       "Special events, guest speakers and youth-led projects"
+      ]
+     },
+     {
+      "h": "Canadian and newcomer youth together",
+      "p": [
+       "Canadian youth are paired with newcomer and refugee peers for orientation to the school system, financial and digital literacy, homework help and mentoring. Young people also share their settlement stories through writing, storytelling, photography and short films."
+      ]
+     }
+    ]
+   },
+   "employment": {
+    "name": "Employment Support Services",
+    "short": "Job search, résumés, interviews and labour market information for newcomers.",
+    "lead": "Finding work in a new country is hard. We help newcomers find jobs in their own field.",
+    "blocks": [
+     {
+      "p": [
+       "We offer job search workshops, résumé writing, interview preparation, job market information, employment law, workplace health and safety, and networking, including links with mentors."
+      ]
+     },
+     {
+      "h": "How our employment counsellors help",
+      "list": [
+       "Individual assessment of your skills, interests and abilities",
+       "Job search strategies, résumés and interview preparation",
+       "Information on careers, occupations, the local labour market and job openings",
+       "Help keeping your job",
+       "Information and referrals to other employment and community services"
+      ]
+     }
+    ]
+   },
+   "wellbeing": {
+    "name": "Mental Health & Wellbeing",
+    "short": "Culturally and linguistically appropriate mental health support, with CAMH and CMHA.",
+    "lead": "Good mental health is essential to reach your full potential and to feel safe and secure.",
+    "blocks": [
+     {
+      "p": [
+       "More than 80% of our core clients are refugees who have faced great challenges, including to their mental health and well-being. We partner with the Centre for Addiction and Mental Health (CAMH) and the Canadian Mental Health Association (CMHA), which combine health and social care to support long-term wellness, including housing, employment and community connections. We also work with community organizations that use cultural and linguistic approaches to support the whole person: mental, physical, emotional and spiritual.",
+       "Our partners help clients develop coping skills, access community resources and stay stable. They also support people facing complex mental and physical health challenges, addictions, dementia, homelessness or the risk of homelessness."
+      ]
+     },
+     {
+      "h": "Services through our partners",
+      "list": [
+       "Mental health counselling",
+       "Case management",
+       "Crisis support",
+       "Psycho-geriatric support",
+       "Housing for youth, adults and seniors"
+      ]
+     }
+    ]
+   },
+   "housing": {
+    "name": "Housing Support Services",
+    "short": "Finding and keeping affordable housing, tenants' rights and eviction prevention.",
+    "lead": "Helping low-income individuals and families find and keep appropriate, affordable housing.",
+    "blocks": [
+     {
+      "p": [
+       "We give people the information they need to find housing and prevent homelessness. In 2025 we helped 230 people with social housing applications."
+      ]
+     },
+     {
+      "h": "Our services",
+      "list": [
+       "Tenants' rights and responsibilities",
+       "Eviction prevention",
+       "Housing stabilization and counselling",
+       "Referrals to community legal clinics and other resources",
+       "Client empowerment and peer support"
+      ]
+     }
+    ]
+   },
+   "women": {
+    "name": "Women's Empowerment Programs",
+    "short": "Violence prevention, life skills and employment training for newcomer women.",
+    "lead": "Helping women rise above past challenges, become financially independent and take on leadership roles.",
+    "blocks": [
+     {
+      "h": "Three main areas",
+      "list": [
+       "Violence against women",
+       "Women's employment and life skills",
+       "Women-specific employment training"
+      ]
+     },
+     {
+      "p": [
+       "We address the roots of gender-based violence through coaching and support that help survivors move forward, succeed and lead: peer support groups, one-on-one and group mentoring, life coaching and financial literacy.",
+       "Experience has taught us that survivors with the best outcomes are those who become economically independent. Our program helps women gain the skills to earn an income for themselves and their families, and so move from abusive situations to self-sufficiency. We plan to add training in Third Party Risk Management, a fast-growing field in information technology, to open the way to well-paid jobs.",
+       "We focus on vulnerable and disadvantaged women, through local, community-driven solutions that build self-reliance."
+      ]
+     },
+     {
+      "h": "Other activities",
+      "chips": [
+       "Arts and crafts groups",
+       "Lunch and learn",
+       "Technical and cognitive skills",
+       "Coping with stress",
+       "Financial literacy",
+       "Office skills",
+       "Communication workshops",
+       "Women's circle"
+      ]
+     }
+    ]
+   },
+   "seniors": {
+    "name": "Seniors' Recreational Program",
+    "short": "Weekly hot meals, workshops, yoga, outings and friendship for seniors.",
+    "lead": "Empowerment, community involvement, learning, physical activity and friendship for seniors.",
+    "blocks": [
+     {
+      "p": [
+       "We work to maintain and improve the physical, mental and social well-being of all our seniors. They receive freshly made hot meals every week. We hold workshops on important issues that help seniors access community resources and health care. Above all, we encourage seniors to take on leadership and volunteer roles, so they gain confidence, build social networks and feel a sense of accomplishment in their communities.",
+       "In 2025, 400 seniors took part in the program."
+      ]
+     },
+     {
+      "h": "What seniors gain",
+      "list": [
+       "Empowerment through leadership and volunteering",
+       "Friendship through regular activities and shared meals",
+       "Physical activity and better health",
+       "A stronger sense of belonging in the community"
+      ]
+     }
+    ]
+   },
+   "food": {
+    "name": "Food Security",
+    "short": "Emergency food, vouchers and a food pantry used by about 600 families a month.",
+    "lead": "Safe, nutritious food for vulnerable community members, here and overseas.",
+    "blocks": [
+     {
+      "p": [
+       "Our food program began as relief for orphans and elderly people. It has grown a great deal since the COVID-19 pandemic made it harder for many families to have enough to eat. It works in three ways:"
+      ],
+      "list": [
+       "A steady supply of safe, nutritious food",
+       "More purchasing power for vulnerable community members, so food is easier to get",
+       "Good nutrition for everyone, especially women and children"
+      ]
+     },
+     {
+      "p": [
+       "Households receive emergency food or vouchers they can use at local markets, and about 600 families and individuals use our food pantry every month."
+      ]
+     },
+     {
+      "h": "Overseas",
+      "p": [
+       "WORI also sends food and humanitarian aid to orphans, refugees and elderly people overseas, including a refugee camp in Sidoarjo (Jemundo), Indonesia."
+      ]
+     }
+    ]
+   },
+   "community": {
+    "name": "Community Engagement",
+    "short": "Partnerships with immigrant-serving organizations, coalitions and Toronto Public Health.",
+    "lead": "Partnership and collaboration: sharing resources and best practices, and avoiding duplicated services.",
+    "blocks": [
+     {
+      "p": [
+       "We partner with immigrant-serving organizations such as Catholic Crosscultural Services and Jewish Immigrant Aid Services, coalitions such as the Toronto East Local Immigrant Partnership and the Ontario Council of Agencies Serving Immigrants (OCASI), and Toronto Public Health for health workshops. Together with our sister organizations in the east end of Toronto, we have seen solidarity grow beyond our expectations.",
+       "The COVID-19 pandemic arrived just a few months after we opened our doors. It did not break us; it moved the whole community to act. We also link clients with federal and provincial programs and with schools, colleges, banks and community organizations."
+      ]
+     }
+    ]
+   },
+   "events": {
+    "name": "Events",
+    "short": "Canada Day, Black History Month, Women's Day and more, celebrated together.",
+    "lead": "We bring our clients together to celebrate the Canadian mosaic.",
+    "blocks": [
+     {
+      "h": "Our yearly celebrations",
+      "calendar": [
+       {
+        "m": "July 1",
+        "e": "Canada Day"
+       },
+       {
+        "m": "October",
+        "e": "Seniors' Month"
+       },
+       {
+        "m": "November",
+        "e": "International Day for Tolerance"
+       },
+       {
+        "m": "December",
+        "e": "Christmas"
+       },
+       {
+        "m": "January",
+        "e": "Volunteering Week"
+       },
+       {
+        "m": "February",
+        "e": "Family Day and Black History Month"
+       },
+       {
+        "m": "March",
+        "e": "International Women's Day"
+       }
+      ]
+     },
+     {
+      "p": [
+       "These celebrations are supported by the Ontario Trillium Foundation and our community donors. Please join us whenever you can."
+      ]
+     }
+    ]
+   }
   }
+ },
+ "events": {
+  "title": "Events & gallery",
+  "lead": "Our community celebrations and programs, in photos.",
+  "albumsTitle": "Photo albums",
+  "albums": {
+   "canada26": {
+    "t": "Happy Canada Day 2026",
+    "w": "Friday, July 3, 2026",
+    "d": "At Thompson Memorial Park, 1005 Brimley Road, Scarborough."
+   },
+   "iftar26": {
+    "t": "Ramadan 2026 Iftar",
+    "w": "March 2026",
+    "d": "Weekly iftar gatherings for refugees, newcomers and low-income families: 200 people a week, up to 800 during the holy month."
+   },
+   "awards25": {
+    "t": "WORI Awards 2025",
+    "w": "Saturday, December 20, 2025",
+    "d": "Celebrating resilience, leadership and community impact across Canada."
+   },
+   "seniors25": {
+    "t": "2025 Senior Entertainment Program",
+    "w": "October 1, 2025",
+    "d": "A gathering with our seniors for the International Day of Older Persons."
+   },
+   "yoga": {
+    "t": "Senior Yoga Session",
+    "w": "2023",
+    "d": "A free outdoor yoga class for our seniors and families."
+   },
+   "refugees": {
+    "t": "Refugees Program",
+    "w": "2022–2023",
+    "d": "Welcoming the refugees we sponsored when they arrived in Canada."
+   },
+   "canada23": {
+    "t": "Canada Day 2023",
+    "w": "July 1, 2023",
+    "d": "Seniors Entertaining Program for Canada Day."
+   },
+   "women22": {
+    "t": "Senior Women Entertaining Program",
+    "w": "August 7, 2022",
+    "d": "An afternoon of food, music and friendship for senior women."
+   },
+   "canada22": {
+    "t": "Canada Day 2022: Seniors Entertaining Program",
+    "w": "July 1, 2022",
+    "d": "Our seniors, volunteers and families celebrating Canada Day in the park."
+   },
+   "food": {
+    "t": "Food Relief for Orphans and Elderly People",
+    "w": "April 2020",
+    "d": "Sharing food with orphans and elderly people in Sidoarjo, Indonesia."
+   },
+   "flood": {
+    "t": "Sudan Flood Relief",
+    "w": "September–October 2020",
+    "d": "Emergency aid for families affected by the floods in Sudan."
+   }
+  }
+ },
+ "news": {
+  "title": "News",
+  "lead": "Updates from WORI and the communities we serve.",
+  "irccTitle": "Private Sponsorship Program suspended",
+  "irccText": "WORI has suspended its Private Sponsorship Program following the latest announcement by IRCC: a temporary pause on new refugee sponsorship applications from Groups of Five and Community Sponsors.",
+  "irccLink": "Read the IRCC notice",
+  "sudanTitle": "War in Sudan",
+  "sudanText": "Daily updates on the war in Sudan: the situation on the ground, evacuation and immigration news. Follow live coverage, and support people affected by the war.",
+  "sudanLinks": "Live coverage",
+  "egyptTitle": "Stop torture in Egypt",
+  "egyptText": "Amnesty International reports that refugees in Egypt are hiding amid a crackdown involving arbitrary arrests and unlawful deportations. WORI calls for an end to the torture and mistreatment of refugees.",
+  "egyptLink": "Read Amnesty International's report",
+  "donateSudan": "Donate to support Sudan"
+ },
+ "funders": {
+  "title": "Funders",
+  "lead": "WORI thanks all levels of government, charitable foundations, individuals and community organizations for their financial and in-kind support, which helps us bring positive change to newcomers, women at risk, orphans, seniors and victims of violence, war and abuse.",
+  "also": "We are also supported by community refugee sponsorship, membership contributions, our own income-generating activities, and donations and bequests.",
+  "esdc": "New Horizons for Seniors Program",
+  "otf": "Ontario Trillium Foundation",
+  "sbcci": "Supporting Black Canadian Communities Initiative (SBCCI), through Tropicana Community Services",
+  "sbcciText": "SBCCI funding helped us build our strategic plan, a monitoring and evaluation framework, fundraising strategies, policies and procedures, and equipment for our staff."
+ },
+ "partners": {
+  "title": "Partners",
+  "lead": "We work with our partners to help one another and share experience, and we collaborate on training and services in the best interest of our clients."
+ },
+ "contact": {
+  "title": "Contact us",
+  "lead": "Ask us anything. No question is too small.",
+  "toronto": "Toronto (head office)",
+  "kitchener": "Kitchener",
+  "mainPhone": "Main line",
+  "programsPhone": "Programs",
+  "formTitle": "Send us a message",
+  "name": "Your name",
+  "emailField": "Email",
+  "phoneField": "Phone (optional)",
+  "message": "Your message",
+  "send": "Send message",
+  "sending": "Sending…",
+  "sent": "Thank you. Your message has been sent; we will reply soon.",
+  "error": "Sorry, the message could not be sent. Please call or email us.",
+  "required": "Required",
+  "language": "Preferred language",
+  "service": "What do you need help with?",
+  "selectService": "Choose a program (optional)"
+ },
+ "donate": {
+  "title": "Make a donation",
+  "lead": "Support our mission",
+  "p1": "The Wadi-Kaja Organization for Refugees and Immigrants (WORI) is a registered charity supporting refugees, newcomers and vulnerable families.",
+  "p2": "Your donation provides essential help to refugees, orphans, seniors, women at risk and low-income families, giving them hope, stability and access to vital resources.",
+  "p3": "We are committed to building a compassionate and inclusive community where everyone has the opportunity to thrive.",
+  "receipt": "All donations are eligible for a tax receipt.",
+  "thanks": "Every gift makes a difference. Thank you for your support.",
+  "formTitle": "Donate securely",
+  "formNote": "Secure donation form by Zeffy. Zeffy is free for charities, so 100% of your gift goes to WORI.",
+  "open": "Open the donation form"
+ },
+ "booking": {
+  "title": "Book a consultation",
+  "lead": "Dear clients, if you need help with settlement or other services, such as writing a résumé, finding a job, or applying for a SIN or OHIP, please book an appointment.",
+  "button": "Book an appointment online",
+  "note": "The booking page opens Microsoft Bookings. If you have any questions or concerns, don't hesitate to call us.",
+  "orCall": "Prefer to call?"
+ },
+ "volunteer": {
+  "title": "Volunteer application",
+  "lead": "Thank you for offering your time. Tell us about yourself and our Volunteer Coordinator will contact you.",
+  "s1": "About you",
+  "first": "First name",
+  "last": "Last name",
+  "address": "Street address",
+  "city": "City",
+  "province": "Province",
+  "postal": "Postal code",
+  "phone": "Phone",
+  "email": "Email",
+  "s2": "Availability and interests",
+  "hoursQ": "When are you available?",
+  "hours": [
+   "Weekday mornings",
+   "Weekday afternoons",
+   "Weekday evenings",
+   "Weekends"
+  ],
+  "areasQ": "Which areas interest you?",
+  "areas": [
+   "Administration",
+   "Fundraising campaigns",
+   "Helping newcomers",
+   "Promoting our programs",
+   "Volunteer training programs"
+  ],
+  "languages": "Languages you speak",
+  "skills": "Special skills or qualifications",
+  "skillsHint": "Skills from work, previous volunteering or other activities, including hobbies or sports.",
+  "experience": "Previous volunteer experience",
+  "s3": "Emergency contact",
+  "emName": "Name",
+  "emRelation": "Relationship",
+  "emPhone": "Phone",
+  "s4": "Agreement",
+  "agree": "I confirm that the information in this application is true and complete. I understand that false statements or omissions may lead to dismissal if I am accepted as a volunteer.",
+  "policy": "WORI provides equal opportunities without regard to race, colour, religion, national origin, gender, sexual orientation, age, marital status or disability.",
+  "submit": "Send my application",
+  "sent": "Thank you! Your application has been sent. Our Volunteer Coordinator will contact you.",
+  "error": "Sorry, the application could not be sent. Please email us at info@wadikajaorganization.org."
+ },
+ "help": {
+  "title": "Get help now",
+  "lead": "If you or someone you know is in danger or in crisis, these free services answer 24 hours a day, every day.",
+  "emergency": "Emergency: police, fire, ambulance",
+  "suicide": "Suicide crisis helpline: call or text 9-8-8",
+  "n211": "Food, housing and community services near you",
+  "kids": "Kids Help Phone, for young people",
+  "women": "Assaulted Women's Helpline (Ontario)",
+  "wori": "WORI office (business hours)",
+  "notEmergency": "WORI is not an emergency service. In an emergency, always call 911."
+ },
+ "legal": {
+  "privacyTitle": "Privacy",
+  "privacy": [
+   "WORI collects only the information you choose to send us through our forms, by email or by phone, and uses it only to answer you and provide the services you ask for.",
+   "We never sell or rent your personal information. We share it only with your consent, when needed to deliver a service you asked for (for example, a referral), or when the law requires it.",
+   "Donations are processed securely by Zeffy; WORI does not see or store your card details.",
+   "To see, correct or delete your information, contact us at info@wadikajaorganization.org."
+  ],
+  "accessibilityTitle": "Accessibility",
+  "accessibility": [
+   "We want everyone to be able to use this website, in their own language.",
+   "The site is available in 12 languages, including right-to-left Arabic, Persian, Urdu and Hebrew. It works with screen readers and keyboards, respects your reduced-motion setting, and keeps text contrast high.",
+   "If something is hard to use, please tell us at info@wadikajaorganization.org or call 647-777-8322, and we will help you another way."
+  ],
+  "termsTitle": "Terms of use",
+  "terms": [
+   "The information on this website is general information about WORI's programs. It is not legal or immigration advice; for decisions about your case, speak with our team or a licensed professional.",
+   "Links to government and partner websites are provided for convenience; WORI is not responsible for their content.",
+   "Photos and text on this website belong to WORI. Please ask before reusing them."
+  ]
+ },
+ "footer": {
+  "about": "A registered charity in Toronto helping refugees and immigrants settle, belong and live in dignity.",
+  "rights": "All rights reserved.",
+  "programs": "Programs",
+  "org": "Organization",
+  "help": "Help"
+ },
+ "notFound": {
+  "title": "Page not found",
+  "text": "This page does not exist or has moved.",
+  "home": "Back to the home page"
  }
 }
