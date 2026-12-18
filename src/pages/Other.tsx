@@ -180,7 +180,7 @@ export function Donate() {
 
 /* ---------- Book a consultation ---------- */
 export function Booking() {
-  const { t, to } = useLang();
+  const { t, to, info } = useLang();
   return (
     <>
       <PageHero kicker={t('nav.contact')} title={t('booking.title')} lead={t('booking.lead')} crumbs={[{ to: to('/booking'), label: t('booking.title') }]}>
@@ -195,7 +195,7 @@ export function Booking() {
         </div>
         <div className="rounded-[1.75rem] bg-pine p-7 text-white on-dark">
           <p className="kicker">{t('ui.inYourLanguage')}</p>
-          <p className="mt-4 text-lg text-white/85">{t('ui.languagesNote')}</p>
+          <p className="mt-4 text-lg text-white/85">{t('ui.languagesNote', { count: new Intl.NumberFormat(info.locale).format(LANGS.length) })}</p>
           <ul className="mt-5 flex flex-wrap gap-2">{LANGS.map((l) => <li key={l.code} lang={l.code} className="rounded-full bg-white/10 px-3 py-1 text-sm">{l.name}</li>)}</ul>
         </div>
       </section>

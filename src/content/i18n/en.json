@@ -2,7 +2,7 @@
  "ui": {
   "language": "Language",
   "chooseLanguage": "Choose your language",
-  "languagesNote": "This website is available in 12 languages. We serve clients in more than 10 languages.",
+  "languagesNote": "This website is available in {count} languages. We serve clients in more than 10 languages.",
   "skip": "Skip to content",
   "menu": "Menu",
   "close": "Close",
@@ -338,6 +338,11 @@
     "t": "Volunteer Service Recognition",
     "o": "Joint Voluntary Agency and United States Refugee Program",
     "d": "A certificate of appreciation for volunteer services to the Joint Voluntary Agency and the United States Refugee Program."
+   },
+   "c4": {
+    "t": "Certificate of Volunteer Services",
+    "o": "Church World Service, Resettlement Support Center · August 7, 2013",
+    "d": "In appreciation of volunteer services to CWS/RSC and the United States Refugee Program in Krisan, Ghana."
    }
   },
   "closingTitle": "Leadership that creates impact",

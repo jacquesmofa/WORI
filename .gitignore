@@ -22,4 +22,6 @@ public/api/config.local.php
 
 # Logs
 *.log
-npm-debug.log*dist-ssr/
+npm-debug.log*
+dist-ssr/
+

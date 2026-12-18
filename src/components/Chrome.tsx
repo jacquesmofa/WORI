@@ -4,9 +4,9 @@ import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
 import { programs, site } from '../lib/content';
 import Icon from './Icon';
 
-/** The language sheet: all 12 languages, each in its own script, always one tap away. */
+/** The language sheet: all the languages, each in its own script, always one tap away. */
 export function LangSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { lang, t } = useLang();
+  const { lang, t, info } = useLang();
   const go = useSwitchLang();
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -37,7 +37,7 @@ export function LangSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-sm text-muted">{t('ui.languagesNote')}</p>
+        <p className="mt-5 text-sm text-muted">{t('ui.languagesNote', { count: new Intl.NumberFormat(info.locale).format(LANGS.length) })}</p>
       </div>
     </div>
   );
@@ -50,7 +50,7 @@ export function LangButton({ dark = false, onOpen }: { dark?: boolean; onOpen: (
       className={`flex h-11 items-center gap-2 rounded-full px-3.5 text-sm font-bold transition-colors ${dark ? 'bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20' : 'bg-white ring-1 ring-line hover:ring-pine'}`}>
       <Icon name="globe" className="h-5 w-5 text-sky" />
       <span>{info.name}</span>
-      <span aria-hidden className={`rounded-full px-1.5 py-0.5 text-[.65rem] font-bold ${dark ? 'bg-meadow text-pine' : 'bg-pine text-meadow'}`}>12</span>
+      <span aria-hidden className={`rounded-full px-1.5 py-0.5 text-[.65rem] font-bold ${dark ? 'bg-meadow text-pine' : 'bg-pine text-meadow'}`}>{LANGS.length}</span>
     </button>
   );
 }

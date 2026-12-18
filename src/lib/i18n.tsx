@@ -1,5 +1,5 @@
 /**
- * 12 languages, one address scheme: English at /services, every other language under its code (/fr/services, /ar/services...).
+ * Languages (listed in src/content/languages.json), one address scheme: English at /services, every other language under its code (/fr/services, /ar/services...).
  * Texts live in src/content/i18n/<code>.json. English is always loaded; another language is loaded
  * the first time it is needed (in the browser) so visitors only download their own language.
  */
@@ -7,21 +7,12 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import en from '../content/i18n/en.json';
 
-export const LANGS = [
-  { code: 'en', name: 'English', dir: 'ltr', welcome: 'Welcome', locale: 'en-CA' },
-  { code: 'fr', name: 'Français', dir: 'ltr', welcome: 'Bienvenue', locale: 'fr-CA' },
-  { code: 'ar', name: 'العربية', dir: 'rtl', welcome: 'أهلاً وسهلاً', locale: 'ar' },
-  { code: 'fa', name: 'فارسی', dir: 'rtl', welcome: 'خوش آمدید', locale: 'fa' },
-  { code: 'ur', name: 'اردو', dir: 'rtl', welcome: 'خوش آمدید', locale: 'ur' },
-  { code: 'he', name: 'עברית', dir: 'rtl', welcome: 'ברוכים הבאים', locale: 'he' },
-  { code: 'am', name: 'አማርኛ', dir: 'ltr', welcome: 'እንኳን ደህና መጡ', locale: 'am' },
-  { code: 'ti', name: 'ትግርኛ', dir: 'ltr', welcome: 'እንቋዕ ብደሓን መጻእኩም', locale: 'ti' },
-  { code: 'so', name: 'Soomaali', dir: 'ltr', welcome: 'Soo dhawoow', locale: 'so' },
-  { code: 'sw', name: 'Kiswahili', dir: 'ltr', welcome: 'Karibu', locale: 'sw' },
-  { code: 'om', name: 'Afaan Oromoo', dir: 'ltr', welcome: 'Baga nagaan dhuftan', locale: 'om' },
-  { code: 'ha', name: 'Hausa', dir: 'ltr', welcome: 'Barka da zuwa', locale: 'ha' },
-] as const;
-export type Lang = (typeof LANGS)[number]['code'];
+import languages from '../content/languages.json';
+
+/** The languages offered on the site. Edit src/content/languages.json (or "Languages" in the editor) to add one;
+ *  the translation robot (scripts/translate-sync.mjs) then writes src/content/i18n/<code>.json from the English. */
+export const LANGS = languages.languages as { code: string; name: string; dir: 'ltr' | 'rtl'; welcome: string; locale: string }[];
+export type Lang = string;
 export const CODES = LANGS.map((l) => l.code) as Lang[];
 export const langInfo = (c: Lang) => LANGS.find((l) => l.code === c)!;
 

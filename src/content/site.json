@@ -247,6 +247,7 @@
   {
    "id": "iftar26",
    "photos": [
+    "/media/photos/o-2026-03-iftar.webp",
     "/media/photos/o-2026-03-iftar-2.webp",
     "/media/photos/o-2026-03-iftar-3.webp",
     "/media/photos/o-2026-03-iftar-4.webp"
@@ -295,6 +296,7 @@
     "/media/photos/o-2025-10-photo-6.webp",
     "/media/photos/o-2025-10-photo-7.webp",
     "/media/photos/o-2025-10-photo-8.webp",
+    "/media/photos/o-2025-10-photo-8-1.webp",
     "/media/photos/o-2025-10-photo-9.webp",
     "/media/photos/o-2025-10-photo-10.webp"
    ],
@@ -1017,6 +1019,10 @@
   {
    "id": "c3",
    "image": "/media/photos/o-2026-09-certificate-3-volunteer-interpretation-service.webp"
+  },
+  {
+   "id": "c4",
+   "image": "/media/photos/o-2026-09-certificate-4-volunteer-interpretation-service.webp"
   }
  ],
  "funders": [

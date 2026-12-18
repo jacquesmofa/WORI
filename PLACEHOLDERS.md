@@ -12,5 +12,10 @@ Nothing is shown as a placeholder on the site. Anything not on the official site
 ## Translations
 - All 12 languages are complete and were translated from the English text by the studio. A quick read by a native speaker is still recommended, especially Tigrinya, Afaan Oromoo, Hausa and Somali.
 
+## Editing and automatic translation (set up 18 Dec 2026, waiting on accounts)
+- **Translation key**: no `AZURE_TRANSLATOR_KEY` secret yet, so text changed in English is not translated yet (other languages show the English sentence for it until then). Needs a free Microsoft Azure account in WORI's name (nonprofit offer) or Jacques's, then the key as a GitHub secret.
+- **Editors**: nobody is invited to Pages CMS yet. Ask WORI who will edit (name + email).
+- **More languages**: WORI's board wants more; which ones is to be decided at the Zoom meeting.
+
 ## Publishing
 - FTP to Network Solutions fails (connection refused on 184.107.91.1:21). The site is on GitHub (`main`) and on the Netlify test link, but not on wadikajaorganization.org until this is fixed or the domain is pointed to Netlify.

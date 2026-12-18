@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "type-check": "tsc --noEmit -p tsconfig.app.json"
+    "type-check": "tsc --noEmit -p tsconfig.app.json",
+    "cms:config": "node scripts/cms-config.mjs",
+    "cms:check": "node scripts/cms-config.mjs --check",
+    "translate": "node scripts/translate-sync.mjs",
+    "translate:check": "node scripts/translate-sync.mjs --check"
   },
   "dependencies": {
     "@fontsource/noto-sans": "^5.3.1",

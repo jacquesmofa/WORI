@@ -12,7 +12,7 @@ const SLIDE_MS = 6000;
 export default function Home() {
   const { t, to, lang, info } = useLang();
   const go = useSwitchLang();
-  // The welcome word cycles through the 12 languages (starts with the visitor's own)
+  // The welcome word cycles through all the languages (starts with the visitor's own)
   const [w, setW] = useState(LANGS.findIndex((l) => l.code === lang));
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

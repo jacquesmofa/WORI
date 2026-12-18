@@ -96,3 +96,6 @@
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .word-in, .hill-drift, .slide.on img, .bar-run { animation: none; }
 }
+
+/* Decorative tilted frames must never make phones scroll sideways. */
+html, body { overflow-x: clip; }

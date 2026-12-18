@@ -1,0 +1,57 @@
+name: Website robot (translations + photo compression)
+
+# Runs after an edit in the website editor (or any push) that changes the English text,
+# the list of languages, or uploaded photos. It:
+#   1. translates the changed English sentences into every language (keeps human corrections),
+#   2. shrinks uploaded photos,
+#   3. commits the result, which publishes the website again.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/i18n/en.json'
+      - 'src/content/languages.json'
+      - 'public/media/uploads/**'
+  workflow_dispatch:
+
+concurrency:
+  group: website-robot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Translate changed English text into every language
+        env:
+          AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
+        run: node scripts/translate-sync.mjs
+
+      - name: Shrink uploaded photos
+        run: |
+          npm i --no-save --no-package-lock sharp@0.34
+          node scripts/compress-uploads.mjs
+
+      - name: Update the editor for new languages
+        run: node scripts/cms-config.mjs
+
+      - name: Save
+        run: |
+          git config user.name "Jacques Mofa"
+          git config user.email "245858745+jacquesmofa@users.noreply.github.com"
+          git add -A src/content public/media/uploads translations .pages.yml
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git commit -m "Translations and photos updated"
+          git pull --rebase origin main
+          git push origin HEAD:main
