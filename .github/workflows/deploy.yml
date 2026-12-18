@@ -1,9 +1,9 @@
 name: Build and Deploy React Site to Network Solutions
 
+# Manual only (Actions → this workflow → Run workflow): the Network Solutions FTP server refuses
+# connections since 29 Nov 2026. The site is published by github-pages.yml instead.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   web-deploy:

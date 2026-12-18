@@ -1,4 +1,7 @@
-import data from '../content/site.json';
+import raw from '../content/site.json';
+import { deepBase } from './base';
+
+const data = deepBase(raw);
 
 export const { site, programs, albums, people, awards, funders, partners, reports, news } = data;
 export const egyptImage = data.egypt;

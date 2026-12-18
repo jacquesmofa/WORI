@@ -1,4 +1,5 @@
 import sizes from '../lib/photo-sizes.json';
+import { withBase } from '../lib/base';
 
 const SIZES = sizes as unknown as Record<string, [number, number]>;
 
@@ -9,12 +10,12 @@ const SIZES = sizes as unknown as Record<string, [number, number]>;
 export default function Photo({ src, alt, className, sizes: sz = '(min-width: 1024px) 50vw, 100vw', priority = false, style }: {
   src: string; alt: string; className?: string; sizes?: string; priority?: boolean; style?: React.CSSProperties;
 }) {
-  const m = src.match(/^\/media\/photos\/([\w-]+)\.webp$/);
+  const m = src.match(/\/media\/photos\/([\w-]+)\.webp$/);
   const dim = m ? SIZES[m[1]] : undefined;
   return (
     <img
       src={src}
-      srcSet={m ? `/media/photos/${m[1]}-sm.webp 560w, ${src} 1400w` : undefined}
+      srcSet={m ? `${withBase(`/media/photos/${m[1]}-sm.webp`)} 560w, ${src} 1400w` : undefined}
       sizes={m ? sz : undefined}
       alt={alt}
       width={dim?.[0]}
@@ -29,7 +30,7 @@ export default function Photo({ src, alt, className, sizes: sz = '(min-width: 10
 }
 
 export const ratioOf = (src: string): number => {
-  const m = src.match(/^\/media\/photos\/([\w-]+)\.webp$/);
+  const m = src.match(/\/media\/photos\/([\w-]+)\.webp$/);
   const d = m ? SIZES[m[1]] : undefined;
   return d ? d[0] / d[1] : 4 / 3;
 };

@@ -11,10 +11,13 @@
  *   - a person corrected the translation (in the editor) and the English did not change -> kept as is
  * Texts removed from English are removed from every language.
  *
- * Translation service (free monthly allowances; set ONE as a GitHub secret):
- *   AZURE_TRANSLATOR_KEY (+ AZURE_TRANSLATOR_REGION, e.g. canadacentral)   Microsoft Translator
- *   GOOGLE_TRANSLATE_KEY                                                   Google Cloud Translation
- * Without a key the robot changes nothing and lists what is waiting for translation.
+ * Translation service, first one available:
+ *   AZURE_TRANSLATOR_KEY (+ AZURE_TRANSLATOR_REGION, e.g. canadacentral)   Microsoft Translator (best; free 2M chars/month, needs an Azure account)
+ *   GOOGLE_TRANSLATE_KEY                                                   Google Cloud Translation (needs a Google Cloud account)
+ *   otherwise MyMemory (mymemory.translated.net): no account, no card, no key; 50,000 characters a day
+ *   with a contact email (MYMEMORY_EMAIL, default WORI's public email). Enough for everyday edits;
+ *   a whole new language (~50,000 characters) may take two days (the robot continues the next run).
+ *   TRANSLATE_OFF=1 turns translation off (the robot then only lists what is waiting).
  *
  *   node scripts/translate-sync.mjs            sync all languages
  *   node scripts/translate-sync.mjs --check    only report (exit 1 if something waits)
@@ -58,8 +61,37 @@ const PROTECT = /\{[^}]+\}|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+|\b\d[\d\s,.:/â
 const mask = (s) => { const kept = []; const text = s.replace(PROTECT, (m) => { kept.push(m); return `[[${kept.length - 1}]]`; }); return { text, kept }; };
 const unmask = (s, kept) => s.replace(/\[\[\s*(\d+)\s*\]\]/g, (_, i) => kept[+i] ?? '');
 
+const EMAIL = process.env.MYMEMORY_EMAIL || 'info@wadikajaorganization.org';
+// MyMemory takes up to ~500 bytes per request: long paragraphs go sentence by sentence.
+const pieces = (s) => {
+  if (Buffer.byteLength(s) <= 480) return [s];
+  const parts = s.match(/[^.!?]+[.!?]*\s*/g) || [s];
+  const out = []; let cur = '';
+  for (const p of parts) { if (cur && Buffer.byteLength(cur + p) > 480) { out.push(cur); cur = ''; } cur += p; }
+  if (cur) out.push(cur);
+  return out;
+};
+async function myMemory(text, to) {
+  const out = [];
+  for (const piece of pieces(text)) {
+    const lead = piece.match(/^\s*/)[0], tail = piece.match(/\s*$/)[0];
+    const r = await fetch(`https://api.mymemory.translated.net/get?${new URLSearchParams({ q: piece.trim(), langpair: `en|${to}`, de: EMAIL, mt: '1' })}`);
+    const j = r.ok ? await r.json() : null;
+    const t = j?.responseData?.translatedText;
+    if (!j || +j.responseStatus !== 200 || !t || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(t)) throw new Error(`MyMemory (${to}): ${j?.responseDetails || t || r.status}`);
+    out.push(lead + t + tail);
+    await new Promise((ok) => setTimeout(ok, 150)); // be gentle with the free service
+  }
+  return out.join('');
+}
+
 async function translate(texts, to) {
   const azure = process.env.AZURE_TRANSLATOR_KEY, google = process.env.GOOGLE_TRANSLATE_KEY;
+  if (!azure && !google) {
+    const out = [];
+    for (const t of texts) { const m = mask(t); out.push(unmask(await myMemory(m.text, to), m.kept)); }
+    return out;
+  }
   const out = [];
   for (let i = 0; i < texts.length; i += 50) {
     const batch = texts.slice(i, i + 50).map(mask);
@@ -85,7 +117,12 @@ async function translate(texts, to) {
   return out;
 }
 
-const hasKey = !!(process.env.AZURE_TRANSLATOR_KEY || process.env.GOOGLE_TRANSLATE_KEY);
+const hasKey = !process.env.TRANSLATE_OFF;
+
+if (args.has('--sample')) { // test the service: one sentence into every language, nothing saved
+  for (const code of langs) { try { console.log(code, (await translate(['Welcome! Our team helps newcomers find housing and work in Toronto.'], code))[0]); } catch (e) { console.log(code, 'FAILED', e.message.slice(0, 160)); } }
+  process.exit(0);
+}
 let waiting = 0, done = 0, failed = [];
 for (const code of langs) {
   const path = resolve(dir, `${code}.json`);
@@ -104,12 +141,20 @@ for (const code of langs) {
   }
   for (const key of Object.keys(mem)) if (!(key in enFlat)) delete mem[key];
   waiting += todo.length;
-  if (todo.length && hasKey && !args.has('--check')) {
-    try {
-      const res = await translate(todo.map((k) => enFlat[k]), code);
-      todo.forEach((k, i) => { values[k] = res[i]; mem[k] = [fp(enFlat[k]), fp(res[i]), 'm']; });
-      done += todo.length;
-    } catch (e) { failed.push(`${code}: ${e.message.slice(0, 200)}`); todo.forEach((k) => { if (cur[k] !== undefined) values[k] = cur[k]; }); }
+  if (todo.length && hasKey && !args.has('--check') && !args.has('--init')) {
+    // In small batches, so whatever was translated is kept if the service stops (daily limit): the rest waits for the next run.
+    for (let i = 0; i < todo.length; i += 10) {
+      const batch = todo.slice(i, i + 10);
+      try {
+        const res = await translate(batch.map((k) => enFlat[k]), code);
+        batch.forEach((k, j) => { values[k] = res[j]; mem[k] = [fp(enFlat[k]), fp(res[j]), 'm']; });
+        done += batch.length;
+      } catch (e) {
+        failed.push(`${code}: ${e.message.slice(0, 200)}`);
+        todo.slice(i).forEach((k) => { if (cur[k] !== undefined) values[k] = cur[k]; });
+        break;
+      }
+    }
   } else {
     todo.forEach((k) => { if (cur[k] !== undefined) values[k] = cur[k]; }); // keep the old text until it can be translated (English shows if none)
     if (todo.length) console.log(`${code}: ${todo.length} text(s) waiting for translation, e.g. ${todo.slice(0, 3).join(', ')}`);
@@ -118,5 +163,5 @@ for (const code of langs) {
 }
 if (!args.has('--check')) { mkdirSync(dirname(memPath), { recursive: true }); writeFileSync(memPath, JSON.stringify(memory) + '\n'); }
 if (failed.length) console.error('Translation failed for:\n' + failed.join('\n'));
-console.log(args.has('--init') ? `Recorded ${langs.length} languages as approved.` : `Translated ${done} text(s); ${waiting - done} waiting${hasKey ? '' : ' (no translation key set)'}.`);
+console.log(args.has('--init') ? `Recorded ${langs.length} languages as approved.` : `Translated ${done} text(s); ${waiting - done} waiting${hasKey ? '' : ' (translation turned off)'}.`);
 if (args.has('--check') && waiting) process.exit(1);

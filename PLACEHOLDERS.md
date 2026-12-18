@@ -13,9 +13,9 @@ Nothing is shown as a placeholder on the site. Anything not on the official site
 - All 12 languages are complete and were translated from the English text by the studio. A quick read by a native speaker is still recommended, especially Tigrinya, Afaan Oromoo, Hausa and Somali.
 
 ## Editing and automatic translation (set up 18 Dec 2026, waiting on accounts)
-- **Translation key**: no `AZURE_TRANSLATOR_KEY` secret yet, so text changed in English is not translated yet (other languages show the English sentence for it until then). Needs a free Microsoft Azure account in WORI's name (nonprofit offer) or Jacques's, then the key as a GitHub secret.
+- **Translation service**: running on MyMemory (free, no account). Optional upgrade if WORI opens its own Azure account: `AZURE_TRANSLATOR_KEY` secret.
 - **Editors**: nobody is invited to Pages CMS yet. Ask WORI who will edit (name + email).
 - **More languages**: WORI's board wants more; which ones is to be decided at the Zoom meeting.
 
 ## Publishing
-- FTP to Network Solutions fails (connection refused on 184.107.91.1:21). The site is on GitHub (`main`) and on the Netlify test link, but not on wadikajaorganization.org until this is fixed or the domain is pointed to Netlify.
+- The site is published on GitHub Pages (test copy https://jacquesmofa.github.io/WORI/). It reaches wadikajaorganization.org once WORI (or whoever holds the Network Solutions login) changes the domain's A and www records to GitHub (see DEVELOPMENT.md → Deploy). FTP to Network Solutions is refused since 29 Nov 2026.

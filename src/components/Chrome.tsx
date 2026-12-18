@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
@@ -56,7 +57,7 @@ export function LangButton({ dark = false, onOpen }: { dark?: boolean; onOpen: (
 }
 
 export function Logo({ light = false }: { light?: boolean }) {
-  return <img src={light ? '/media/brand/wori-logo-light.webp' : '/media/brand/wori-logo.webp'} alt="WORI" width={498} height={278} className="h-11 w-auto lg:h-12" />;
+  return <img src={withBase(light ? '/media/brand/wori-logo-light.webp' : '/media/brand/wori-logo.webp')} alt="WORI" width={498} height={278} className="h-11 w-auto lg:h-12" />;
 }
 
 function Drop({ label, items, active }: { label: string; items: { to: string; label: string }[]; active: boolean }) {

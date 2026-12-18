@@ -17,9 +17,10 @@ import '@fontsource/noto-sans-ethiopic/ethiopic-700.css';
 import './index.css';
 import App from './App';
 import { langOf, loadLang } from './lib/i18n';
+import { BASE } from './lib/base';
 
 const root = document.getElementById('root')!;
-const path = window.location.pathname.replace(/\/+$/, '') || '/';
+const path = (BASE && window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : window.location.pathname).replace(/\/+$/, '') || '/';
 // Load this page's language first, then take over the prerendered HTML.
 loadLang(langOf(path)).then(() => {
   const app = <StrictMode><App /></StrictMode>;

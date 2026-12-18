@@ -11,11 +11,11 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'dist');
 const ssr = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href);
-const { render, tFor, PAGES, titleOf, descOf, site, LANGS, localize } = ssr;
+const { render, tFor, PAGES, titleOf, descOf, site, LANGS, localize, BASE } = ssr;
 const SITE = (process.env.SITE_URL || site.url).replace(/\/+$/, '');
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const url = (p) => SITE + (p === '/' ? '/' : p);
-const abs = (u) => (/^https?:/.test(u) ? u : SITE + u);
+const abs = (u) => (/^https?:/.test(u) ? u : SITE + (BASE && u.startsWith(BASE + '/') ? u.slice(BASE.length) : u));
 
 const template = readFileSync(resolve(out, 'index.html'), 'utf8');
 const [before, rest] = template.split('<!--seo:start-->');
