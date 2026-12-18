@@ -134,9 +134,9 @@ for (const code of langs) {
     const have = cur[key];
     const m = mem[key];
     if (args.has('--init')) { if (have !== undefined) { values[key] = have; mem[key] = [fp(src), fp(have)]; } continue; }
-    if (untranslatable(src)) { values[key] = src; mem[key] = [fp(src), fp(src)]; continue; }
     const englishChanged = !m || m[0] !== fp(src);
     if (have !== undefined && !englishChanged) { values[key] = have; if (fp(have) !== m[1]) m[2] = 'h'; continue; } // up to date, or corrected by a person (kept)
+    if (untranslatable(src)) { values[key] = src; mem[key] = [fp(src), fp(src)]; continue; } // numbers, links: copied as is
     todo.push(key);
   }
   for (const key of Object.keys(mem)) if (!(key in enFlat)) delete mem[key];
