@@ -129,6 +129,8 @@
    "group": "settle",
    "icon": "compass",
    "photos": [
+    "/media/photos/o-welcome-newcomers-2.webp",
+    "/media/photos/o-welcome-newcomers-1.webp",
     "/media/photos/o-2023-08-2.webp",
     "/media/photos/o-2023-08-arrived-refugee-photos-21.webp",
     "/media/photos/o-2023-08-arrived-refugee-photos-page-003.webp"
@@ -884,7 +886,7 @@
  "people": {
   "ed": {
    "name": "Nasseradin Bahar Abdullah",
-   "photo": "/media/photos/o-2024-12-nasseradin-bahar.webp",
+   "photo": "/media/photos/o-nasseradin-portrait.webp",
    "linkedin": "https://www.linkedin.com/in/nasseradin-abdullah-867b4a128/"
   },
   "board": [
@@ -929,7 +931,7 @@
     "name": "Nasseradin Bahar Abdullah",
     "role": "ed",
     "phone": "647-656-7436",
-    "photo": "/media/photos/o-2024-12-nasseradin-bahar-abdullah.webp"
+    "photo": "/media/photos/o-nasseradin-portrait.webp"
    },
    {
     "name": "Suher Moussa",
