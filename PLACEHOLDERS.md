@@ -17,5 +17,8 @@ Nothing is shown as a placeholder on the site. Anything not on the official site
 - **Editors**: nobody is invited to Pages CMS yet. Ask WORI who will edit (name + email).
 - **10 new languages (19 Dec 2026)**: Spanish, Chinese, Portuguese, Dari, Pashto, Punjabi, Hindi, Bengali, Tamil, Ukrainian are machine-translated by the robot (free service, daily limit, so it may take a few days; until then those pages show English for what is not yet translated). Ask WORI for native speakers to read them ("4.xx Fix a translation" in the editor).
 
+## Visual editor (built 19 Dec 2026, waiting on Jacques)
+- Connect the repository to Cloudflare Workers (project `wori-editor`), add the secrets `GITHUB_TOKEN` and `ADMIN_KEY`, then create editor links at `/edit/admin`.
+
 ## Publishing
 - The site is published on GitHub Pages (test copy https://jacquesmofa.github.io/WORI/). It reaches wadikajaorganization.org once WORI (or whoever holds the Network Solutions login) changes the domain's A and www records to GitHub (see DEVELOPMENT.md → Deploy). FTP to Network Solutions is refused since 29 Nov 2026.

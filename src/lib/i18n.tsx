@@ -6,6 +6,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import en from '../content/i18n/en.json';
+import { tag, tagDeep, useEditVersion } from '../editor/flag';
 
 import languages from '../content/languages.json';
 
@@ -25,6 +26,8 @@ export async function loadLang(l: Lang): Promise<void> {
   const load = loaders[`../content/i18n/${l}.json`];
   cache[l] = load ? (await load()).default : {};
 }
+/** The loaded language files (the visual editor edits them in place). */
+export const dicts = cache;
 /** Build time: make every language available synchronously. */
 export function preloadAll(all: Partial<Record<Lang, Dict>>) { Object.assign(cache, all); }
 
@@ -51,6 +54,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 export function useLang() {
   useContext(Ctx);
+  useEditVersion(); // editor: re-render texts after each change (never changes on the public site)
   const { pathname } = useLocation();
   const lang = langOf(pathname);
   const info = langInfo(lang);
@@ -61,10 +65,10 @@ export function useLang() {
     if (typeof s !== 'string' || !s) s = get(cache.en, key);
     let out = typeof s === 'string' ? s : '';
     if (vars) for (const [k, val] of Object.entries(vars)) out = out.replace(`{${k}}`, String(val));
-    return out;
+    return tag(out, key);
   };
   /** Any value (list, object) for a key, falling back to English. */
-  const tv = <T,>(key: string): T => (get(dict, key) ?? get(cache.en, key)) as T;
+  const tv = <T,>(key: string): T => tagDeep((get(dict, key) ?? get(cache.en, key)) as T, key);
   return { lang, dir: info.dir, info, t, tv, to: (p: string) => localize(p, lang), base: basePath(pathname), isRtl: info.dir === 'rtl' };
 }
 

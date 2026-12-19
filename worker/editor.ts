@@ -1,0 +1,281 @@
+/**
+ * WORI website editor (Cloudflare Worker, free plan).
+ *
+ * Serves the editor build of the site (dist-editor/) and a small API:
+ *   GET  /edit                   sign-in help page (editors use their personal link)
+ *   GET  /edit/login?t=…         personal sign-in link → session cookie (30 days)
+ *   GET  /edit/logout
+ *   GET  /edit/admin             admin page: create / revoke editor links (needs ADMIN_KEY)
+ *   GET  /api/editor/me          who is signed in
+ *   GET  /api/editor/files       latest content files from GitHub
+ *   POST /api/editor/publish     apply the editor's operations to the LATEST files and commit once
+ *
+ * Settings (Cloudflare → Workers → wori-editor → Settings → Variables and secrets):
+ *   GITHUB_TOKEN   secret: fine-grained token, repository jacquesmofa/WORI, "Contents: read and write"
+ *   ADMIN_KEY      secret: the admin password (to create editor links)
+ *   REPO           variable (default jacquesmofa/WORI), BRANCH (default main)
+ * Editors are listed in editor/editors.json in the repository (only a fingerprint of each link is stored).
+ */
+import { applyOp, mirrorForLanguage, remapMemory, formatLike, summarize, type Op } from '../src/editor/ops';
+
+interface Env {
+  ASSETS: { fetch: (r: Request) => Promise<Response> };
+  GITHUB_TOKEN?: string;
+  ADMIN_KEY?: string;
+  SESSION_SECRET?: string;
+  REPO?: string;
+  BRANCH?: string;
+}
+type Editor = { name: string; email: string; hash: string; created: string; active: boolean };
+type Session = { n: string; e: string; adm?: boolean; x: number };
+
+const ALLOWED = /^(src\/content\/(site|languages)\.json|src\/content\/i18n\/[\w-]+\.json)$/;
+const UPLOAD = /^public\/media\/uploads\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/;
+const enc = new TextEncoder();
+
+// ---------- small helpers ----------
+const b64url = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromB64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+async function sha256(s: string) { return b64url(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
+async function hmac(secret: string, data: string) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
+}
+function same(a: string, b: string) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const utf8ToB64 = (s: string) => { const b = enc.encode(s); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(out); };
+
+// ---------- GitHub ----------
+function gh(env: Env) {
+  const repo = env.REPO || 'jacquesmofa/WORI';
+  const branch = env.BRANCH || 'main';
+  const call = async (path: string, init: RequestInit = {}, accept = 'application/vnd.github+json') => {
+    const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+      ...init,
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept, 'user-agent': 'wori-editor', 'x-github-api-version': '2022-11-28', ...(init.body ? { 'content-type': 'application/json' } : {}) },
+    });
+    return r;
+  };
+  return {
+    branch,
+    async raw(path: string, ref = branch): Promise<string | null> {
+      const r = await call(`/contents/${path}?ref=${ref}`, {}, 'application/vnd.github.raw+json');
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error(`GitHub read ${path}: ${r.status}`);
+      return r.text();
+    },
+    async j<T>(path: string, init?: RequestInit): Promise<T> {
+      const r = await call(path, init);
+      if (!r.ok) throw Object.assign(new Error(`GitHub ${path}: ${r.status} ${(await r.text()).slice(0, 200)}`), { status: r.status });
+      return r.json() as Promise<T>;
+    },
+  };
+}
+
+/** One commit with many files (text or base64), on top of the latest branch head. */
+async function commitFiles(env: Env, files: { path: string; text?: string; base64?: string }[], message: string, author: { name: string; email: string }, head: string) {
+  const g = gh(env);
+  const commit = await g.j<{ tree: { sha: string } }>(`/git/commits/${head}`);
+  const tree = [];
+  for (const f of files) {
+    const blob = await g.j<{ sha: string }>('/git/blobs', { method: 'POST', body: JSON.stringify(f.base64 !== undefined ? { content: f.base64, encoding: 'base64' } : { content: utf8ToB64(f.text!), encoding: 'base64' }) });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const t = await g.j<{ sha: string }>('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+  const date = new Date().toISOString();
+  const c = await g.j<{ sha: string; html_url: string }>('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [head], author: { ...author, date } }) });
+  await g.j(`/git/refs/heads/${g.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) });
+  return c;
+}
+
+// ---------- editors & sessions ----------
+let editorsCache: { at: number; list: Editor[] } | null = null;
+async function editors(env: Env, fresh = false): Promise<Editor[]> {
+  if (!fresh && editorsCache && Date.now() - editorsCache.at < 60_000) return editorsCache.list;
+  const text = await gh(env).raw('editor/editors.json');
+  const list = text ? (JSON.parse(text).editors as Editor[]) : [];
+  editorsCache = { at: Date.now(), list };
+  return list;
+}
+const secret = (env: Env) => env.SESSION_SECRET || `wori:${env.ADMIN_KEY}`;
+async function makeCookie(env: Env, s: Session) {
+  const payload = b64url(enc.encode(JSON.stringify(s)));
+  return `wori_ed=${payload}.${await hmac(secret(env), payload)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`;
+}
+async function session(req: Request, env: Env): Promise<Session | null> {
+  const m = (req.headers.get('cookie') || '').match(/(?:^|;\s*)wori_ed=([\w-]+)\.([\w-]+)/);
+  if (!m || !env.ADMIN_KEY) return null;
+  if (!same(await hmac(secret(env), m[1]), m[2])) return null;
+  const s = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))) as Session;
+  if (s.x < Date.now()) return null;
+  if (!s.adm) {
+    const ok = (await editors(env)).some((e) => e.active && e.email === s.e);
+    if (!ok) return null; // link revoked
+  }
+  return s;
+}
+
+// ---------- pages ----------
+const page = (title: string, body: string) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · WORI editor</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;background:#f4faf8;color:#06303b;margin:0;display:grid;min-height:100vh;place-items:center}main{background:#fff;max-width:560px;width:calc(100% - 32px);padding:32px;border-radius:24px;box-shadow:0 30px 60px -30px rgba(6,48,59,.4)}h1{margin:0 0 8px;font-size:26px}a.b,button{display:inline-block;background:#06303b;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #d3e6e1;font-size:16px;margin:4px 0 12px}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;border-top:1px solid #e6f3ef}.m{color:#48616a;font-size:14px}.ok{background:#eaf6dc;padding:12px;border-radius:12px;word-break:break-all}.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#84c443,#b9d531,#5fc6c6);margin-bottom:20px}</style></head><body><main><div class="bar"></div>${body}</main></body></html>`,
+  { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+
+async function admin(req: Request, env: Env, url: URL): Promise<Response> {
+  const s = await session(req, env);
+  if (req.method === 'POST' && !s?.adm) {
+    const f = await req.formData();
+    const key = String(f.get('key') || '');
+    if (!env.ADMIN_KEY || !same(await sha256(key), await sha256(env.ADMIN_KEY))) {
+      await new Promise((r) => setTimeout(r, 1200));
+      return page('Admin', `<h1>Admin</h1><p class="m">Wrong password.</p><a class="b" href="/edit/admin">Try again</a>`);
+    }
+    return new Response(null, { status: 303, headers: { location: '/edit/admin', 'set-cookie': await makeCookie(env, { n: 'Admin', e: 'admin', adm: true, x: Date.now() + 7 * 86400_000 }) } });
+  }
+  if (!s?.adm) {
+    return page('Admin', `<h1>Editor administration</h1><p class="m">Create sign-in links for WORI's editors.</p><form method="post"><label>Admin password<input type="password" name="key" autocomplete="current-password" required></label><button>Sign in</button></form>`);
+  }
+  let note = '';
+  if (req.method === 'POST') {
+    const f = await req.formData();
+    const action = String(f.get('action'));
+    const list = await editors(env, true);
+    const g = gh(env);
+    const head = (await g.j<{ object: { sha: string } }>(`/git/ref/heads/${g.branch}`)).object.sha;
+    if (action === 'invite') {
+      const name = String(f.get('name') || '').trim().slice(0, 80);
+      const email = String(f.get('email') || '').trim().toLowerCase().slice(0, 120);
+      if (name && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+        const others = list.filter((e) => e.email !== email);
+        others.push({ name, email, hash: await sha256(token), created: new Date().toISOString().slice(0, 10), active: true });
+        await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: others }, null, 1) + '\n' }], `Website editor: sign-in link for ${name}`, { name: 'WORI editor', email: 'editor@wadikajaorganization.org' }, head);
+        editorsCache = null;
+        const link = `${url.origin}/edit/login?t=${token}`;
+        note = `<div class="ok"><b>Sign-in link for ${esc(name)}</b> (send it privately, it works like a key; a new link replaces the old one):<br><a href="${esc(link)}">${esc(link)}</a></div>`;
+      } else note = '<p class="m">Please give a name and a valid email.</p>';
+    }
+    if (action === 'revoke') {
+      const email = String(f.get('email'));
+      const next = list.map((e) => (e.email === email ? { ...e, active: false } : e));
+      await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: next }, null, 1) + '\n' }], `Website editor: link removed for ${email}`, { name: 'WORI editor', email: 'editor@wadikajaorganization.org' }, head);
+      editorsCache = null;
+      note = `<p class="ok">${esc(email)} can no longer edit.</p>`;
+    }
+  }
+  const list = await editors(env, true);
+  const rows = list.filter((e) => e.active).map((e) => `<tr><td>${esc(e.name)}</td><td>${esc(e.email)}</td><td class="m">${e.created}</td><td><form method="post" onsubmit="return confirm('Remove access?')"><input type="hidden" name="action" value="revoke"><input type="hidden" name="email" value="${esc(e.email)}"><button style="padding:6px 12px;background:#b3261e">Remove</button></form></td></tr>`).join('');
+  return page('Admin', `<h1>Editors</h1>${note}<table>${rows || '<tr><td class="m">No editors yet.</td></tr>'}</table>
+<h2 style="font-size:18px;margin-top:28px">Add an editor</h2><form method="post"><input type="hidden" name="action" value="invite"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><button>Create sign-in link</button></form>
+<p class="m" style="margin-top:24px"><a href="/">Open the editor</a> · <a href="/edit/logout">Sign out</a></p>`);
+}
+
+// ---------- publish ----------
+async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { path: string; data: string }[]; message?: string }) {
+  const ops = body.ops ?? [];
+  const uploads = body.uploads ?? [];
+  if (!Array.isArray(ops) || ops.length > 2000) throw Object.assign(new Error('Too many changes at once'), { status: 400 });
+  for (const o of ops) if (!ALLOWED.test(o.file)) throw Object.assign(new Error(`Not editable: ${o.file}`), { status: 400 });
+  for (const u of uploads) {
+    if (!UPLOAD.test(u.path)) throw Object.assign(new Error(`Bad photo name: ${u.path}`), { status: 400 });
+    if (u.data.length > 8_000_000) throw Object.assign(new Error('A photo is too large'), { status: 413 });
+  }
+  const g = gh(env);
+  const enFile = 'src/content/i18n/en.json';
+  const structural = ops.filter((o) => o.file === enFile && o.op !== 'set');
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const head = (await g.j<{ object: { sha: string } }>(`/git/ref/heads/${g.branch}`)).object.sha;
+    // files to load: those edited + (if English lists changed shape) every language file and the robot's memory
+    const paths = new Set(ops.map((o) => o.file));
+    let langs: string[] = [];
+    if (structural.length) {
+      const l = JSON.parse((await g.raw('src/content/languages.json', head)) || '{"languages":[]}').languages as { code: string }[];
+      langs = l.map((x) => x.code).filter((c) => c !== 'en');
+      langs.forEach((c) => paths.add(`src/content/i18n/${c}.json`));
+    }
+    const texts: Record<string, string> = {};
+    const data: Record<string, Record<string, unknown>> = {};
+    for (const p of paths) {
+      const t = await g.raw(p, head);
+      texts[p] = t ?? '{}';
+      data[p] = JSON.parse(texts[p]);
+    }
+    let memText: string | null = null, memory: Record<string, Record<string, unknown>> | null = null;
+    if (structural.length) { memText = await g.raw('translations/memory.json', head); memory = memText ? JSON.parse(memText) : null; }
+    let skipped = 0;
+    for (const o of ops) {
+      if (!applyOp(data[o.file], o)) skipped++;
+      if (o.file === enFile && o.op !== 'set') {
+        for (const c of langs) { const m = mirrorForLanguage(o, `src/content/i18n/${c}.json`); if (m) applyOp(data[m.file], m); }
+        if (memory) remapMemory(memory, o);
+      }
+    }
+    const files: { path: string; text?: string; base64?: string }[] = [];
+    for (const p of paths) {
+      const out = formatLike(texts[p], data[p]);
+      if (out !== texts[p]) files.push({ path: p, text: out });
+    }
+    if (memory && memText) files.push({ path: 'translations/memory.json', text: JSON.stringify(memory) + '\n' });
+    for (const u of uploads) files.push({ path: u.path, base64: u.data });
+    if (!files.length) return { commit: head, skipped, url: '' };
+    const msg = `Website editor: ${body.message?.trim() ? body.message.trim().slice(0, 120) : summarize(ops)} (by ${s.n})`;
+    try {
+      const c = await commitFiles(env, files, msg, { name: s.n, email: s.adm ? 'editor@wadikajaorganization.org' : s.e }, head);
+      return { commit: c.sha, url: c.html_url, skipped };
+    } catch (e) {
+      if ((e as { status?: number }).status === 422 && attempt < 3) continue; // someone else saved meanwhile: redo on the newest version
+      throw e;
+    }
+  }
+  throw new Error('The website was busy; please publish again.');
+}
+
+// ---------- router ----------
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    try {
+      if (p === '/edit' || p === '/edit/') {
+        const s = await session(req, env);
+        return page('Sign in', s
+          ? `<h1>You are signed in</h1><p>As <b>${esc(s.n)}</b>.</p><a class="b" href="/">Start editing</a> <a href="/edit/logout" style="margin-left:12px">Sign out</a>`
+          : `<h1>WORI website editor</h1><p>To edit the website, open the <b>personal sign-in link</b> you received from the WORI website administrator.</p><p class="m">No link, or it stopped working? Ask the administrator for a new one.</p><p class="m"><a href="/edit/admin">Administrator</a></p>`);
+      }
+      if (p === '/edit/login') {
+        const t = url.searchParams.get('t') || '';
+        const h = await sha256(t);
+        const e = (await editors(env, true)).find((x) => x.active && same(x.hash, h));
+        if (!e || !env.ADMIN_KEY) return page('Sign in', `<h1>This link does not work</h1><p class="m">It may have been replaced or removed. Ask the administrator for a new one.</p>`);
+        return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': await makeCookie(env, { n: e.name, e: e.email, x: Date.now() + 30 * 86400_000 }) } });
+      }
+      if (p === '/edit/logout') return new Response(null, { status: 303, headers: { location: '/edit', 'set-cookie': 'wori_ed=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' } });
+      if (p === '/edit/admin') return admin(req, env, url);
+
+      if (p.startsWith('/api/editor/')) {
+        if (!env.GITHUB_TOKEN || !env.ADMIN_KEY) return json({ error: 'The editor is not set up yet (GITHUB_TOKEN / ADMIN_KEY).' }, 503);
+        const s = await session(req, env);
+        if (!s) return json({ error: 'Please sign in again with your link.' }, 401);
+        if (req.method !== 'GET' && (req.headers.get('x-wori-editor') !== '1' || !(req.headers.get('content-type') || '').includes('application/json'))) return json({ error: 'Bad request' }, 400);
+        if (p === '/api/editor/me') return json({ name: s.n, email: s.e, admin: !!s.adm });
+        if (p === '/api/editor/files') {
+          const list = (url.searchParams.get('paths') || '').split(',').filter((x) => ALLOWED.test(x)).slice(0, 10);
+          const g = gh(env);
+          const out: Record<string, string> = {};
+          for (const f of list) { const t = await g.raw(f); if (t !== null) out[f] = t; }
+          return json(out);
+        }
+        if (p === '/api/editor/publish' && req.method === 'POST') return json(await publishOps(env, s, await req.json()));
+        return json({ error: 'Not found' }, 404);
+      }
+      const res = await env.ASSETS.fetch(req);
+      const r = new Response(res.body, res);
+      r.headers.set('x-robots-tag', 'noindex, nofollow');
+      return r;
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      return json({ error: (e as Error).message }, status && status >= 400 && status < 600 ? status : 500);
+    }
+  },
+};

@@ -2,7 +2,7 @@ import { withBase } from '../lib/base';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
-import { programs, site, num } from '../lib/content';
+import { programs, site, num, customPages } from '../lib/content';
 import Icon from './Icon';
 
 /** The language sheet: all the languages, each in its own script, always one tap away. */
@@ -114,7 +114,9 @@ export function Header() {
     ['/about', 'nav.aboutWori'], ['/about/mission', 'nav.mission'], ['/about/executive-director', 'nav.ed'], ['/about/board', 'nav.board'],
     ['/about/team', 'nav.team'], ['/about/annual-reports', 'nav.reports'], ['/about/awards', 'nav.awards'], ['/about/funders', 'nav.funders'], ['/about/partners', 'nav.partners'],
   ].map(([p, k]) => ({ to: to(p), label: t(k) }));
-  const progs = [{ to: to('/services'), label: t('ui.allPrograms') }, ...programs.map((s) => ({ to: to(`/services/${s.id}`), label: t(`programs.list.${s.id}.name`) }))];
+  const progs = [{ to: to('/services'), label: t('ui.allPrograms') }, ...programs.map((s) => ({ to: to(`/services/${s.id}`), label: t(`programs.list.${s.id}.name`) })),
+    ...customPages.filter((c) => c.menu === 'programs').map((c) => ({ to: to(`/p/${c.slug}`), label: t(`pages.${c.id}.title`) }))];
+  about.push(...customPages.filter((c) => c.menu === 'about').map((c) => ({ to: to(`/p/${c.slug}`), label: t(`pages.${c.id}.title`) })));
   const simple = [
     { to: to('/events'), label: t('nav.events') }, { to: to('/news'), label: t('nav.news') },
     { to: to('/volunteer'), label: t('nav.volunteer') }, { to: to('/contact'), label: t('nav.contact') },
@@ -202,7 +204,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h2 className="kicker">{t('footer.org')}</h2>
             <ul className="mt-4 space-y-2 text-white/80">
-              {[['/about', 'nav.aboutWori'], ['/about/mission', 'nav.mission'], ['/about/board', 'nav.board'], ['/about/team', 'nav.team'], ['/about/annual-reports', 'nav.reports'], ['/about/awards', 'nav.awards'], ['/about/funders', 'nav.funders'], ['/about/partners', 'nav.partners'], ['/events', 'nav.events'], ['/news', 'nav.news']].map(([p, k]) => <li key={p}><Link to={to(p)} className="transition-colors hover:text-lime">{t(k)}</Link></li>)}
+              {[['/about', 'nav.aboutWori'], ['/about/mission', 'nav.mission'], ['/about/board', 'nav.board'], ['/about/team', 'nav.team'], ['/about/annual-reports', 'nav.reports'], ['/about/awards', 'nav.awards'], ['/about/funders', 'nav.funders'], ['/about/partners', 'nav.partners'], ['/events', 'nav.events'], ['/news', 'nav.news'], ...customPages.filter((c) => c.menu).map((c) => [`/p/${c.slug}`, `pages.${c.id}.title`])].map(([p, k]) => <li key={p}><Link to={to(p)} className="transition-colors hover:text-lime">{t(k)}</Link></li>)}
             </ul>
           </div>
           <div className="lg:col-span-3">

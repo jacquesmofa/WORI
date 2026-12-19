@@ -46,6 +46,16 @@ Source of truth: the current official site, wadikajaorganization.org, read page 
   - The whole site is about 50,000 characters, so adding a new language costs about 50,000 characters (2.5% of the free month).
 - **Adding a language**: add a line to `languages.json` (in the editor: "3. Languages") → robot writes `src/content/i18n/<code>.json` → the language switch, the welcome word, the language count, `/xx/...` pages, hreflang and sitemap all follow automatically. Old-address redirects (`.htaccess`, `_redirects`) only exist for the first 12 languages (new languages have no old addresses, so nothing to do).
 
+## Visual editor (19 Dec 2026)
+Editors change the real site in place at a private address (Cloudflare Worker `wori-editor`, free plan, no card).
+- Build: `npm run build:editor` (VITE_EDITOR=1, output `dist-editor/`). The public build contains none of the editor code.
+- Worker: `worker/editor.ts`, config `wrangler.editor.jsonc`. Secrets: `GITHUB_TOKEN` (fine-grained, WORI only, Contents read/write), `ADMIN_KEY`.
+- Sign-in: personal links made at `/edit/admin`; only a sha-256 fingerprint is stored in `editor/editors.json`. Session = signed cookie, 30 days; removing an editor stops their access within a minute.
+- How it works: every text from the language files carries an invisible key tag in edit mode (`src/editor/flag.ts`), so a click finds its key. Edits are operations (`src/editor/ops.ts`) applied live in the browser and, on Publish, re-applied by the worker on the LATEST files in one commit (no overwriting someone else's save). English list changes (add/move/remove an item) are mirrored to every language file and to the robot's memory so translations stay on the right items.
+- Content added with the editor: `site.json` → `sections.<page>` (types text, split, gallery, list, cta) and `pages` (custom pages at `/p/<slug>`); their texts in `en.json` under `sections.<id>` and `pages.<id>`. The robot translates them like everything else.
+- Photos are shrunk in the browser (webp, 1600 px + 560 px small) and saved in `public/media/uploads/`.
+- Test: `node /tmp/ed.mjs`-style playwright run against `dist-editor` with a mocked `/api/editor/*`.
+
 ## Deploy
 - **GitHub Pages** (`.github/workflows/github-pages.yml`), on every push to `main` and after each robot run. Chosen over Netlify: Netlify's free plan is 300 credits a month (15 per publish, plus bandwidth) and pauses the site when they run out; GitHub Pages has no such cap for a public repo.
   - Now: test copy at https://jacquesmofa.github.io/WORI/ (built with `BASE_PATH=/WORI/`, hidden from Google). `src/lib/base.ts` prefixes every local address.

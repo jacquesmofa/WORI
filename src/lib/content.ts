@@ -4,6 +4,18 @@ import { deepBase } from './base';
 const data = deepBase(raw);
 
 export const { site, programs, albums, people, awards, funders, partners, reports, news } = data;
+
+/** Sections added with the visual editor, per page (key = pageKey(path)), and pages created with it. */
+export type SectionType = 'text' | 'split' | 'gallery' | 'list' | 'cta';
+export type Section = { id: string; type: SectionType; image?: string; photos?: string[]; href?: string; flip?: boolean };
+export type CustomPage = { id: string; slug: string; image?: string; menu?: 'about' | 'programs' | 'events' | 'footer' };
+const extra = data as unknown as { sections?: Record<string, Section[]>; pages?: CustomPage[] };
+export const sections: Record<string, Section[]> = (extra.sections ??= {});
+export const customPages: CustomPage[] = (extra.pages ??= []);
+/** "/" -> "home", "/about/team" -> "about-team", "/p/our-story" -> "p-our-story" */
+export const pageKey = (path: string) => (path === '/' ? 'home' : path.replace(/^\//, '').replace(/\//g, '-'));
+/** The raw content (the visual editor edits it in place). */
+export const siteData = data as unknown as Record<string, unknown>;
 export const egyptImage = data.egypt;
 export const sudanImage = data.sudan;
 export type Program = (typeof programs)[number];
@@ -41,8 +53,14 @@ export const PAGES: PageDef[] = [
   { path: '/accessibility', title: 'legal.accessibilityTitle', desc: 'legal.accessibility.0' },
   { path: '/privacy', title: 'legal.privacyTitle', desc: 'legal.privacy.0' },
   { path: '/terms', title: 'legal.termsTitle', desc: 'legal.terms.0' },
+  ...customPages.map((c) => ({ path: `/p/${c.slug}`, title: `pages.${c.id}.title`, desc: `pages.${c.id}.lead`, image: c.image, kind: 'custom' })),
 ];
-export const pageFor = (base: string) => PAGES.find((p) => p.path === base);
+export const pageFor = (base: string): PageDef | undefined => {
+  const p = PAGES.find((x) => x.path === base);
+  if (p) return p;
+  const c = customPages.find((x) => `/p/${x.slug}` === base); // pages created after the build (editor preview)
+  return c && { path: base, title: `pages.${c.id}.title`, desc: `pages.${c.id}.lead`, image: c.image, kind: 'custom' };
+};
 export const titleOf = (t: (k: string) => string, p?: PageDef) => (p ? (p.path === '/' ? `${ORG} | ${t(p.title)}` : `${t(p.title)} | ${ORG}`) : `404 | ${ORG}`);
 export const descOf = (t: (k: string) => string, p?: PageDef) => {
   const d = p ? t(p.desc) : '';

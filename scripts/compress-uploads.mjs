@@ -5,7 +5,7 @@
  * become about 300–600 KB, so pages stay fast. Photos already small enough are left alone.
  * Run by the "Website robot" GitHub Action (needs: npm i --no-save sharp).
  */
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -27,4 +27,13 @@ for (const name of readdirSync(dir)) {
     : await img.jpeg({ quality: 80, mozjpeg: true }).toBuffer();
   if (out.length < size) { writeFileSync(file, out); n++; console.log(`${name}: ${Math.round(size / 1024)} KB -> ${Math.round(out.length / 1024)} KB`); }
 }
-console.log(`Compressed ${n} uploaded photo(s).`);
+// The site serves .webp uploads in two sizes (name.webp + name-sm.webp, like /media/photos/): make the small one if missing.
+let small = 0;
+for (const name of readdirSync(dir)) {
+  if (!name.endsWith('.webp') || name.endsWith('-sm.webp')) continue;
+  const sm = resolve(dir, name.replace(/\.webp$/, '-sm.webp'));
+  if (existsSync(sm)) continue;
+  writeFileSync(sm, await sharp(resolve(dir, name), { failOn: 'none' }).rotate().resize({ width: 560, withoutEnlargement: true }).webp({ quality: 76 }).toBuffer());
+  small++;
+}
+console.log(`Compressed ${n} uploaded photo(s); made ${small} small version(s).`);

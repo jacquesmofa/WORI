@@ -11,7 +11,9 @@
     "cms:config": "node scripts/cms-config.mjs",
     "cms:check": "node scripts/cms-config.mjs --check",
     "translate": "node scripts/translate-sync.mjs",
-    "translate:check": "node scripts/translate-sync.mjs --check"
+    "translate:check": "node scripts/translate-sync.mjs --check",
+    "build:editor": "VITE_EDITOR=1 vite build --outDir dist-editor --emptyOutDir",
+    "deploy:editor": "wrangler deploy -c wrangler.editor.jsonc"
   },
   "dependencies": {
     "@fontsource-variable/geologica": "^5.3.1",

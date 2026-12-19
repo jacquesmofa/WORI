@@ -25,8 +25,11 @@ import { BASE } from './lib/base';
 const root = document.getElementById('root')!;
 const path = (BASE && window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : window.location.pathname).replace(/\/+$/, '') || '/';
 // Load this page's language first, then take over the prerendered HTML.
-loadLang(langOf(path)).then(() => {
-  const app = <StrictMode><App /></StrictMode>;
-  if (root.hasChildNodes() && root.dataset.path === path) hydrateRoot(root, app);
-  else { root.replaceChildren(); createRoot(root).render(app); }
-});
+loadLang(langOf(path))
+  // Editor build (the private editing address): check whether an editor is signed in before showing the site.
+  .then(() => (import.meta.env.VITE_EDITOR ? import('./editor/boot').then((m) => m.bootEditor(langOf(path))) : undefined))
+  .then(() => {
+    const app = <StrictMode><App /></StrictMode>;
+    if (!import.meta.env.VITE_EDITOR && root.hasChildNodes() && root.dataset.path === path) hydrateRoot(root, app);
+    else { root.replaceChildren(); createRoot(root).render(app); }
+  });
