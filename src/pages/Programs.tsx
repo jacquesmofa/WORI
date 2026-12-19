@@ -25,7 +25,7 @@ export function Programs() {
         <section className="rounded-[2rem] bg-white p-7 ring-1 ring-line sm:p-10">
           <h2 className="text-3xl">{t('programs.orientTitle')}</h2>
           <p className="mt-3 max-w-2xl text-muted">{t('programs.orientLead')}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">{tv<string[]>('programs.orient').map((o) => <li key={o} className="rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-line">{o}</li>)}</ul>
+          <ul className="mt-6 flex flex-wrap gap-2">{tv<string[]>('programs.orient').map((o) => <li key={o} className="rounded-full bg-mist px-4 py-2 text-sm font-semibold ring-1 ring-line">{o}</li>)}</ul>
         </section>
       </div>
       <ActBand />
@@ -41,30 +41,30 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       {blocks.map((b, i) => (
         <section key={i} data-reveal>
           {b.h && <h2 className="text-2xl sm:text-3xl">{b.h}</h2>}
-          {b.p && !b.list && <div className="prose-w mt-4 text-[1.07rem] text-pine/85">{b.p.map((x) => <p key={x}>{x}</p>)}</div>}
-          {b.p && b.list && <div className="prose-w mt-4 text-[1.07rem] text-pine/85"><p>{b.p[0]}</p></div>}
+          {b.p && !b.list && <div className="prose-w mt-4 text-[1.07rem] text-ink/85">{b.p.map((x) => <p key={x}>{x}</p>)}</div>}
+          {b.p && b.list && <div className="prose-w mt-4 text-[1.07rem] text-ink/85"><p>{b.p[0]}</p></div>}
           {b.list && (
             <ul className={`mt-5 grid gap-2.5 ${b.list.length > 8 ? 'sm:grid-cols-2' : ''}`}>
-              {b.list.map((x) => <li key={x} className="flex gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-line"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-meadow" /><span>{x}</span></li>)}
+              {b.list.map((x) => <li key={x} className="flex gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-line"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-leaf" /><span>{x}</span></li>)}
             </ul>
           )}
-          {b.p && b.list && b.p.length > 1 && <div className="prose-w mt-5 text-[1.07rem] text-pine/85">{b.p.slice(1).map((x) => <p key={x}>{x}</p>)}</div>}
-          {b.chips && <ul className="mt-5 flex flex-wrap gap-2">{b.chips.map((c) => <li key={c} className="rounded-full bg-sky-soft px-4 py-2 font-semibold">{c}</li>)}</ul>}
+          {b.p && b.list && b.p.length > 1 && <div className="prose-w mt-5 text-[1.07rem] text-ink/85">{b.p.slice(1).map((x) => <p key={x}>{x}</p>)}</div>}
+          {b.chips && <ul className="mt-5 flex flex-wrap gap-2">{b.chips.map((c) => <li key={c} className="rounded-full bg-lagoon-soft px-4 py-2 font-semibold">{c}</li>)}</ul>}
           {b.cards && (
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-              {b.cards.map((c) => <li key={c.t} className="rounded-2xl bg-meadow-soft p-5"><p className="font-bold">{c.t}</p><p className="mt-2 text-sm">{c.d}</p></li>)}
+              {b.cards.map((c) => <li key={c.t} className="rounded-2xl bg-leaf-soft p-5"><p className="font-bold">{c.t}</p><p className="mt-2 text-sm">{c.d}</p></li>)}
             </ul>
           )}
           {b.links && (
             <ul className="mt-5 grid gap-3">
               {b.links.map((l) => (
-                <li key={l.url + l.label}><a href={l.url} target="_blank" rel="noopener" className="lift flex items-center justify-between gap-4 rounded-2xl bg-white p-5 font-semibold ring-1 ring-line"><span className="flex items-center gap-3"><Icon name="doc" className="h-6 w-6 shrink-0 text-sky" />{l.label}</span><Icon name="arrowUp" className="flip h-5 w-5 shrink-0" /></a></li>
+                <li key={l.url + l.label}><a href={l.url} target="_blank" rel="noopener" className="lift flex items-center justify-between gap-4 rounded-2xl bg-white p-5 font-semibold ring-1 ring-line"><span className="flex items-center gap-3"><Icon name="doc" className="h-6 w-6 shrink-0 text-lagoon-deep" />{l.label}</span><Icon name="arrowUp" className="flip h-5 w-5 shrink-0" /></a></li>
               ))}
             </ul>
           )}
           {b.calendar && (
             <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-              {b.calendar.map((c) => <li key={c.e} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line"><span className="grid h-14 min-w-14 place-items-center rounded-xl bg-pine px-2 text-center text-xs font-bold text-meadow">{c.m}</span><span className="font-semibold">{c.e}</span></li>)}
+              {b.calendar.map((c) => <li key={c.e} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line"><span className="grid h-14 min-w-14 place-items-center rounded-xl bg-ink px-2 text-center text-xs font-bold text-leaf">{c.m}</span><span className="font-semibold">{c.e}</span></li>)}
             </ol>
           )}
         </section>
@@ -91,9 +91,9 @@ export function Program() {
       <div className="wrap grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
         <article className="lg:col-span-8">
           {p.id === 'sponsorship' && (
-            <div className="mb-10 flex gap-4 rounded-2xl bg-[#fbe9e1] p-5 ring-1 ring-clay/30" role="note">
-              <Icon name="news" className="mt-0.5 h-6 w-6 shrink-0 text-clay" />
-              <div><p className="font-semibold">{t(`${k}.notice`)}</p><a href={news.ircc} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 font-bold text-clay underline underline-offset-4">{t(`${k}.noticeLink`)}<Icon name="arrowUp" className="flip h-4 w-4" /></a></div>
+            <div className="mb-10 flex gap-4 rounded-2xl bg-[#fbe9e1] p-5 ring-1 ring-leaf/30" role="note">
+              <Icon name="news" className="mt-0.5 h-6 w-6 shrink-0 text-leaf-deep" />
+              <div><p className="font-semibold">{t(`${k}.notice`)}</p><a href={news.ircc} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 font-bold text-leaf-deep underline underline-offset-4">{t(`${k}.noticeLink`)}<Icon name="arrowUp" className="flip h-4 w-4" /></a></div>
             </div>
           )}
           {p.photos.length > 1 && (
@@ -111,10 +111,10 @@ export function Program() {
             <p className="px-3 pb-2 pt-3 text-sm font-bold uppercase tracking-wider text-muted">{t('nav.programs')}</p>
             <ul>
               {programs.map((x) => (
-                <li key={x.id}><NavLink to={to(`/services/${x.id}`)} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[.95rem] ${isActive ? 'bg-pine font-semibold text-white' : 'hover:bg-paper'}`}><Icon name={x.icon} className="h-5 w-5 shrink-0 opacity-70" />{t(`programs.list.${x.id}.name`)}</NavLink></li>
+                <li key={x.id}><NavLink to={to(`/services/${x.id}`)} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[.95rem] ${isActive ? 'bg-ink font-semibold text-white' : 'hover:bg-mist'}`}><Icon name={x.icon} className="h-5 w-5 shrink-0 opacity-70" />{t(`programs.list.${x.id}.name`)}</NavLink></li>
               ))}
             </ul>
-            <Link to={to('/services')} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-paper px-3 py-3 text-sm font-bold">{t('ui.allPrograms')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
+            <Link to={to('/services')} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-mist px-3 py-3 text-sm font-bold">{t('ui.allPrograms')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
           </nav>
         </aside>
       </div>

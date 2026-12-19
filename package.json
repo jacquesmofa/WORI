@@ -14,11 +14,11 @@
     "translate:check": "node scripts/translate-sync.mjs --check"
   },
   "dependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
     "@fontsource/noto-sans": "^5.3.1",
     "@fontsource/noto-sans-arabic": "^5.3.1",
     "@fontsource/noto-sans-ethiopic": "^5.3.1",
     "@fontsource/noto-sans-hebrew": "^5.3.1",
-    "@fontsource/young-serif": "^5.3.1",
     "react": "^19.1.2",
     "react-dom": "^19.1.2",
     "react-router-dom": "^7.6.3"

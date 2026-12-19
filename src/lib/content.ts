@@ -49,5 +49,7 @@ export const descOf = (t: (k: string) => string, p?: PageDef) => {
   return d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d;
 };
 
-export const money = (n: number, locale: string) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n);
-export const num = (n: number, locale: string) => new Intl.NumberFormat(locale).format(n);
+/** Browsers without Pashto number data would print 4,000 where the prerendered page says ۴٬۰۰۰: use Dari/Persian (same digits). */
+const numLocale = (l: string) => (l.startsWith('ps') ? 'fa-AF' : l);
+export const money = (n: number, locale: string) => new Intl.NumberFormat(numLocale(locale), { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n);
+export const num = (n: number, locale: string) => new Intl.NumberFormat(numLocale(locale)).format(n);

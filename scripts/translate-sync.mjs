@@ -88,7 +88,9 @@ async function myMemory(text, to) {
   return out.join('');
 }
 
-async function translate(texts, to) {
+const keepSpaces = (src, t) => src.match(/^\s*/)[0] + t.trim() + src.match(/\s*$/)[0];
+async function translate(texts, to) { return (await translateRaw(texts, to)).map((t, i) => keepSpaces(texts[i], t)); }
+async function translateRaw(texts, to) {
   const azure = process.env.AZURE_TRANSLATOR_KEY, google = process.env.GOOGLE_TRANSLATE_KEY;
   if (!azure && !google) {
     const out = [];
@@ -136,7 +138,8 @@ for (const code of langs) {
   for (const [key, src] of Object.entries(enFlat)) {
     const have = cur[key];
     const m = mem[key];
-    if (args.has('--init')) { if (have !== undefined) { values[key] = have; mem[key] = [fp(src), fp(have)]; } continue; }
+    // --init: record the current translations as approved (an English copy is not a translation: it stays waiting)
+    if (args.has('--init')) { if (have !== undefined) { values[key] = have; if (have !== src || untranslatable(src)) mem[key] = [fp(src), fp(have)]; else delete mem[key]; } continue; }
     const englishChanged = !m || m[0] !== fp(src);
     if (have !== undefined && !englishChanged) { values[key] = have; if (fp(have) !== m[1]) m[2] = 'h'; continue; } // up to date, or corrected by a person (kept)
     if (untranslatable(src)) { values[key] = src; mem[key] = [fp(src), fp(src)]; continue; } // numbers, links: copied as is

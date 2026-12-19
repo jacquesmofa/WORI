@@ -31,6 +31,10 @@ Source of truth: the current official site, wadikajaorganization.org, read page 
 - Reports: `public/media/reports/` (2025, 2024 and 2020–2022 PDFs + covers).
 - Sudan news: the official page linked to Yahoo search results with tracking codes; replaced with clean links to the same sources (Al Jazeera, Al Arabiya, Al Hadath on YouTube, NewsNow).
 
+## Languages (22, since 19 Dec 2026)
+- Order and names in `src/content/languages.json` follow WORI's priority list (EN, FR, AR, SO, TI, AM, SW, ES, ZH, PT, Dari, PS, UR, PA, HI, BN, TA, UK, FA, OM) + Hausa and Hebrew kept from before. Dari's site code is `prs` (`/prs/...`), its date format `fa-AF`, and `"mt": "fa-AF"` tells the robot which code the translation service uses. Chinese is Simplified (`zh`, `mt: zh-CN`).
+- RTL: ar, fa, prs, ps, ur, he. Fonts: see brand-dna.md (Chinese and Indian scripts use device fonts).
+
 ## Editing and translation (18 Dec 2026)
 - **Website editor: Pages CMS** (https://app.pagescms.org, repo `jacquesmofa/wori`). Editors sign in with their email (no GitHub account): Jacques invites them in Pages CMS → the WORI project → Settings → Collaborators. Config `.pages.yml` is GENERATED: `npm run cms:config` (labels in `scripts/cms-registry.mjs`; `npm run cms:check` fails if stale). Sections: 1. English text, 2. Photos/albums/people/awards/partners (`site.json`), 3. Languages, 4.xx Fix a translation (one per language). Uploads go to `public/media/uploads/`.
   - No Sveltia at `/admin` on this site: its GitHub sign-in needs our PHP files on the host, and the host's FTP is broken. Add it once the site is on a host we control.

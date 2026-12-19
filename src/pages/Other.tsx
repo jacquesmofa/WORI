@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { LANGS, useLang } from '../lib/i18n';
-import { site, albums, programs, news, egyptImage, sudanImage } from '../lib/content';
+import { site, albums, programs, news, egyptImage, sudanImage, num } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
@@ -40,10 +40,10 @@ export function Events() {
               <Link to={to(`/events/${a.id}`)} className="lift group block h-full overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
                 <div className="relative overflow-hidden">
                   <Photo src={a.cover} alt="" sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute end-3 top-3 rounded-full bg-pine/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">{a.photos.length} {t('ui.photos')}</span>
+                  <span className="absolute end-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">{a.photos.length} {t('ui.photos')}</span>
                 </div>
                 <div className="p-6">
-                  <p className="text-sm font-semibold text-sky">{t(`events.albums.${a.id}.w`)}</p>
+                  <p className="text-sm font-semibold text-lagoon-deep">{t(`events.albums.${a.id}.w`)}</p>
                   <h3 className="mt-1 text-xl leading-snug">{t(`events.albums.${a.id}.t`)}</h3>
                   <p className="mt-2 text-sm text-muted">{t(`events.albums.${a.id}.d`)}</p>
                 </div>
@@ -57,7 +57,7 @@ export function Events() {
           <h2 className="text-3xl sm:text-4xl">{t('programs.list.events.blocks.0.h')}</h2>
           <p className="mt-3 text-muted">{t('programs.list.events.lead')}</p>
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {cal.map((c) => <li key={c.e} className="rounded-2xl bg-paper p-5 ring-1 ring-line"><p className="text-sm font-bold uppercase tracking-wider text-sky">{c.m}</p><p className="mt-1 text-lg font-semibold">{c.e}</p></li>)}
+            {cal.map((c) => <li key={c.e} className="rounded-2xl bg-mist p-5 ring-1 ring-line"><p className="text-sm font-bold uppercase tracking-wider text-lagoon-deep">{c.m}</p><p className="mt-1 text-lg font-semibold">{c.e}</p></li>)}
           </ol>
         </div>
       </section>
@@ -90,7 +90,7 @@ export function AlbumPage() {
             </li>
           ))}
         </ul>
-        {more < shots.length && <div className="mt-8 text-center"><button type="button" onClick={() => setMore((m) => m + 60)} className="btn btn-pine">{t('ui.seeAll')} ({shots.length - more})</button></div>}
+        {more < shots.length && <div className="mt-8 text-center"><button type="button" onClick={() => setMore((m) => m + 60)} className="btn btn-ink">{t('ui.seeAll')} ({shots.length - more})</button></div>}
       </section>
       <section className="wrap pb-16">
         <h2 className="text-2xl">{t('events.albumsTitle')}</h2>
@@ -112,25 +112,25 @@ export function News() {
     <>
       <PageHero kicker={t('nav.news')} title={t('news.title')} lead={t('news.lead')} crumbs={[{ to: to('/news'), label: t('nav.news') }]} />
       <div className="wrap space-y-8 py-14 lg:py-20">
-        <article id="ircc" className="scroll-mt-32 rounded-[2rem] bg-sand p-7 ring-1 ring-line sm:p-10">
+        <article id="ircc" className="scroll-mt-32 rounded-[2rem] bg-foam p-7 ring-1 ring-line sm:p-10">
           <p className="kicker">IRCC</p>
           <h2 className="mt-3 text-3xl">{t('news.irccTitle')}</h2>
           <p className="mt-4 max-w-3xl text-lg">{t('news.irccText')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={news.ircc} target="_blank" rel="noopener" className="btn btn-pine">{t('news.irccLink')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
+            <a href={news.ircc} target="_blank" rel="noopener" className="btn btn-ink">{t('news.irccLink')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
             <Link to={to('/services/sponsorship')} className="btn btn-line">{t('programs.list.sponsorship.name')}</Link>
           </div>
         </article>
         <article id="sudan" className="grid scroll-mt-32 overflow-hidden rounded-[2rem] bg-white ring-1 ring-line lg:grid-cols-2">
-          <Photo src={sudanImage} alt={t('news.sudanTitle')} sizes="(min-width:1024px) 40vw, 100vw" className="h-full max-h-[28rem] w-full bg-pine object-contain" />
+          <Photo src={sudanImage} alt={t('news.sudanTitle')} sizes="(min-width:1024px) 40vw, 100vw" className="h-full max-h-[28rem] w-full bg-ink object-contain" />
           <div className="p-7 sm:p-10">
             <h2 className="text-3xl">{t('news.sudanTitle')}</h2>
             <p className="mt-4 text-lg text-muted">{t('news.sudanText')}</p>
             <p className="mt-6 font-bold">{t('news.sudanLinks')}</p>
             <ul className="mt-3 grid gap-2" dir="ltr">
-              {news.sudanLinks.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener" className="flex items-center justify-between gap-3 rounded-xl bg-paper px-4 py-3 font-semibold hover:bg-sky-soft">{l.label}<Icon name="arrowUp" className="h-4 w-4" /></a></li>)}
+              {news.sudanLinks.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener" className="flex items-center justify-between gap-3 rounded-xl bg-mist px-4 py-3 font-semibold hover:bg-lagoon-soft">{l.label}<Icon name="arrowUp" className="h-4 w-4" /></a></li>)}
             </ul>
-            <Link to={to('/donate')} className="btn btn-clay mt-6"><Icon name="heart" className="h-4 w-4" />{t('news.donateSudan')}</Link>
+            <Link to={to('/donate')} className="btn btn-give mt-6"><Icon name="heart" className="h-4 w-4" />{t('news.donateSudan')}</Link>
           </div>
         </article>
         <article id="egypt" className="grid scroll-mt-32 overflow-hidden rounded-[2rem] bg-white ring-1 ring-line lg:grid-cols-2">
@@ -139,8 +139,8 @@ export function News() {
             <h2 className="text-3xl">{t('news.egyptTitle')}</h2>
             <p className="mt-4 text-lg text-muted">{t('news.egyptText')}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={news.egypt} target="_blank" rel="noopener" className="btn btn-pine">{t('news.egyptLink')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
-              <Link to={to('/donate')} className="btn btn-clay"><Icon name="heart" className="h-4 w-4" />{t('nav.donate')}</Link>
+              <a href={news.egypt} target="_blank" rel="noopener" className="btn btn-ink">{t('news.egyptLink')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
+              <Link to={to('/donate')} className="btn btn-give"><Icon name="heart" className="h-4 w-4" />{t('nav.donate')}</Link>
             </div>
           </div>
         </article>
@@ -158,8 +158,8 @@ export function Donate() {
       <PageHero kicker={t('donate.lead')} title={t('donate.title')} image={site.slides[6].image} crumbs={[{ to: to('/donate'), label: t('nav.donate') }]} />
       <section className="wrap grid gap-10 py-14 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-5">
-          <div className="prose-w text-lg text-pine/85"><p className="text-2xl leading-snug text-pine" style={{ fontFamily: 'var(--font-display)' }}>{t('donate.p1')}</p><p>{t('donate.p2')}</p><p>{t('donate.p3')}</p></div>
-          <p className="mt-6 flex items-center gap-3 rounded-2xl bg-meadow-soft p-5 font-bold"><Icon name="file" className="h-6 w-6 shrink-0" />{t('donate.receipt')}</p>
+          <div className="prose-w text-lg text-ink/85"><p className="text-2xl leading-snug text-ink" style={{ fontFamily: 'var(--font-display)' }}>{t('donate.p1')}</p><p>{t('donate.p2')}</p><p>{t('donate.p3')}</p></div>
+          <p className="mt-6 flex items-center gap-3 rounded-2xl bg-leaf-soft p-5 font-bold"><Icon name="file" className="h-6 w-6 shrink-0" />{t('donate.receipt')}</p>
           <p className="mt-4 text-lg font-semibold">{t('donate.thanks')}</p>
           <p className="mt-6 text-sm text-muted">{t('ui.charity')} <span dir="ltr">{site.charity}</span></p>
         </div>
@@ -167,7 +167,7 @@ export function Donate() {
           <div className="overflow-hidden rounded-[2rem] bg-white ring-1 ring-line">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-5">
               <h2 className="text-2xl">{t('donate.formTitle')}</h2>
-              <a href={site.zeffyPage} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-bold text-sky">{t('donate.open')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
+              <a href={site.zeffyPage} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-bold text-lagoon-deep">{t('donate.open')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
             </div>
             <iframe title={t('donate.formTitle')} src={site.zeffy} loading="lazy" allow="payment" className="block h-[1100px] w-full border-0" />
           </div>
@@ -184,18 +184,18 @@ export function Booking() {
   return (
     <>
       <PageHero kicker={t('nav.contact')} title={t('booking.title')} lead={t('booking.lead')} crumbs={[{ to: to('/booking'), label: t('booking.title') }]}>
-        <a href={site.booking} target="_blank" rel="noopener" className="btn btn-meadow mt-8"><Icon name="calendar" className="h-4 w-4" />{t('booking.button')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
+        <a href={site.booking} target="_blank" rel="noopener" className="btn btn-leaf mt-8"><Icon name="calendar" className="h-4 w-4" />{t('booking.button')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
       </PageHero>
       <section className="wrap grid gap-5 py-14 md:grid-cols-2 lg:py-20">
         <div className="rounded-[1.75rem] bg-white p-7 ring-1 ring-line">
           <p className="text-muted">{t('booking.note')}</p>
           <p className="mt-6 font-bold">{t('booking.orCall')}</p>
-          {site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="mt-3 flex items-center gap-3 text-xl font-bold hover:text-sky"><Icon name="phone" className="h-5 w-5 text-meadow" /><span dir="ltr">{p.display}</span></a>)}
-          <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-3 break-all hover:text-sky"><Icon name="mail" className="h-5 w-5 shrink-0 text-meadow" />{site.email}</a>
+          {site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="mt-3 flex items-center gap-3 text-xl font-bold hover:text-lagoon-deep"><Icon name="phone" className="h-5 w-5 text-leaf" /><span dir="ltr">{p.display}</span></a>)}
+          <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-3 break-all hover:text-lagoon-deep"><Icon name="mail" className="h-5 w-5 shrink-0 text-leaf" />{site.email}</a>
         </div>
-        <div className="rounded-[1.75rem] bg-pine p-7 text-white on-dark">
+        <div className="rounded-[1.75rem] bg-ink p-7 text-white on-dark">
           <p className="kicker">{t('ui.inYourLanguage')}</p>
-          <p className="mt-4 text-lg text-white/85">{t('ui.languagesNote', { count: new Intl.NumberFormat(info.locale).format(LANGS.length) })}</p>
+          <p className="mt-4 text-lg text-white/85">{t('ui.languagesNote', { count: num(LANGS.length, info.locale) })}</p>
           <ul className="mt-5 flex flex-wrap gap-2">{LANGS.map((l) => <li key={l.code} lang={l.code} className="rounded-full bg-white/10 px-3 py-1 text-sm">{l.name}</li>)}</ul>
         </div>
       </section>
@@ -215,21 +215,21 @@ export function Contact() {
           {site.offices.map((o) => (
             <div key={o.id} className="rounded-[1.75rem] bg-white p-7 ring-1 ring-line">
               <p className="kicker">{t(`contact.${o.id}`)}</p>
-              <p className="mt-4 flex gap-3 text-lg"><Icon name="pin" className="mt-1 h-5 w-5 shrink-0 text-meadow" /><span dir="ltr" className="text-start">{o.street}<br />{o.city}, {o.region} {o.postal}</span></p>
-              <a href={`tel:${o.phone.tel}`} className="mt-3 flex items-center gap-3 text-lg font-bold hover:text-sky"><Icon name="phone" className="h-5 w-5 text-meadow" /><span dir="ltr">{o.phone.display}</span></a>
+              <p className="mt-4 flex gap-3 text-lg"><Icon name="pin" className="mt-1 h-5 w-5 shrink-0 text-leaf" /><span dir="ltr" className="text-start">{o.street}<br />{o.city}, {o.region} {o.postal}</span></p>
+              <a href={`tel:${o.phone.tel}`} className="mt-3 flex items-center gap-3 text-lg font-bold hover:text-lagoon-deep"><Icon name="phone" className="h-5 w-5 text-leaf" /><span dir="ltr">{o.phone.display}</span></a>
               <a href={o.map} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 font-semibold underline underline-offset-4">{t('ui.map')}<Icon name="arrowUp" className="flip h-4 w-4" /></a>
             </div>
           ))}
           <div className="rounded-[1.75rem] bg-white p-7 ring-1 ring-line">
-            <a href={`tel:${site.phones[1].tel}`} className="flex items-center gap-3 text-lg font-bold hover:text-sky"><Icon name="phone" className="h-5 w-5 text-meadow" /><span>{t('contact.programsPhone')}: <span dir="ltr">{site.phones[1].display}</span></span></a>
-            <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-3 break-all hover:text-sky"><Icon name="mail" className="h-5 w-5 shrink-0 text-meadow" />{site.email}</a>
+            <a href={`tel:${site.phones[1].tel}`} className="flex items-center gap-3 text-lg font-bold hover:text-lagoon-deep"><Icon name="phone" className="h-5 w-5 text-leaf" /><span>{t('contact.programsPhone')}: <span dir="ltr">{site.phones[1].display}</span></span></a>
+            <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-3 break-all hover:text-lagoon-deep"><Icon name="mail" className="h-5 w-5 shrink-0 text-leaf" />{site.email}</a>
           </div>
-          <a href={site.booking} target="_blank" rel="noopener" className="btn btn-meadow w-full"><Icon name="calendar" className="h-4 w-4" />{t('ui.book')}</a>
+          <a href={site.booking} target="_blank" rel="noopener" className="btn btn-leaf w-full"><Icon name="calendar" className="h-4 w-4" />{t('ui.book')}</a>
         </div>
         <div className="lg:col-span-7">
           <div className="rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-10">
             <h2 className="text-3xl">{t('contact.formTitle')}</h2>
-            {state === 'ok' ? <p role="status" className="mt-6 rounded-2xl bg-meadow-soft p-6 text-lg">{t('contact.sent')}</p> : (
+            {state === 'ok' ? <p role="status" className="mt-6 rounded-2xl bg-leaf-soft p-6 text-lg">{t('contact.sent')}</p> : (
               <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
                 <label className="text-sm font-semibold">{t('contact.name')} *<input required name="name" className="field" autoComplete="name" /></label>
                 <label className="text-sm font-semibold">{t('contact.emailField')} *<input required type="email" name="email" className="field" autoComplete="email" dir="ltr" /></label>
@@ -242,8 +242,8 @@ export function Contact() {
                 </label>
                 <label className="text-sm font-semibold sm:col-span-2">{t('contact.message')} *<textarea required name="message" rows={5} className="field" /></label>
                 <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden />
-                {state === 'error' && <p role="alert" className="rounded-xl bg-clay/10 p-4 text-clay-deep sm:col-span-2">{t('contact.error')}</p>}
-                <div className="sm:col-span-2"><button type="submit" disabled={state === 'sending'} className="btn btn-pine disabled:opacity-60">{state === 'sending' ? t('contact.sending') : t('contact.send')}<Icon name="arrow" className="flip h-4 w-4" /></button></div>
+                {state === 'error' && <p role="alert" className="rounded-xl bg-[#fdecea] p-4 text-[#9f2219] sm:col-span-2">{t('contact.error')}</p>}
+                <div className="sm:col-span-2"><button type="submit" disabled={state === 'sending'} className="btn btn-ink disabled:opacity-60">{state === 'sending' ? t('contact.sending') : t('contact.send')}<Icon name="arrow" className="flip h-4 w-4" /></button></div>
               </form>
             )}
           </div>
@@ -266,7 +266,7 @@ export function Volunteer() {
       <PageHero kicker={t('nav.volunteer')} title={t('volunteer.title')} lead={t('volunteer.lead')} image={site.slides[7].image} crumbs={[{ to: to('/volunteer'), label: t('nav.volunteer') }]} />
       <section className="wrap py-14 lg:py-20">
         <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-10">
-          {state === 'ok' ? <p role="status" className="rounded-2xl bg-meadow-soft p-6 text-lg">{t('volunteer.sent')}</p> : (
+          {state === 'ok' ? <p role="status" className="rounded-2xl bg-leaf-soft p-6 text-lg">{t('volunteer.sent')}</p> : (
             <form onSubmit={submit} className="space-y-10">
               <fieldset className="grid gap-4 sm:grid-cols-2">
                 <legend className="mb-4 text-2xl" style={{ fontFamily: 'var(--font-display)' }}>{t('volunteer.s1')}</legend>
@@ -282,9 +282,9 @@ export function Volunteer() {
               <fieldset>
                 <legend className="mb-4 text-2xl" style={{ fontFamily: 'var(--font-display)' }}>{t('volunteer.s2')}</legend>
                 <p className="text-sm font-semibold">{t('volunteer.hoursQ')}</p>
-                <div className="mt-3 flex flex-wrap gap-2">{tv<string[]>('volunteer.hours').map((h) => <label key={h} className="flex cursor-pointer items-center gap-2 rounded-full bg-paper px-4 py-2 ring-1 ring-line has-[:checked]:bg-meadow-soft has-[:checked]:ring-meadow"><input type="checkbox" name="availability[]" value={h} className="accent-[#0f2a22]" />{h}</label>)}</div>
+                <div className="mt-3 flex flex-wrap gap-2">{tv<string[]>('volunteer.hours').map((h) => <label key={h} className="flex cursor-pointer items-center gap-2 rounded-full bg-mist px-4 py-2 ring-1 ring-line has-[:checked]:bg-leaf-soft has-[:checked]:ring-leaf"><input type="checkbox" name="availability[]" value={h} className="accent-[#06303b]" />{h}</label>)}</div>
                 <p className="mt-6 text-sm font-semibold">{t('volunteer.areasQ')}</p>
-                <div className="mt-3 flex flex-wrap gap-2">{tv<string[]>('volunteer.areas').map((h) => <label key={h} className="flex cursor-pointer items-center gap-2 rounded-full bg-paper px-4 py-2 ring-1 ring-line has-[:checked]:bg-meadow-soft has-[:checked]:ring-meadow"><input type="checkbox" name="interests[]" value={h} className="accent-[#0f2a22]" />{h}</label>)}</div>
+                <div className="mt-3 flex flex-wrap gap-2">{tv<string[]>('volunteer.areas').map((h) => <label key={h} className="flex cursor-pointer items-center gap-2 rounded-full bg-mist px-4 py-2 ring-1 ring-line has-[:checked]:bg-leaf-soft has-[:checked]:ring-leaf"><input type="checkbox" name="interests[]" value={h} className="accent-[#06303b]" />{h}</label>)}</div>
                 <div className="mt-6 grid gap-4">
                   <F k="volunteer.languages" name="languages" />
                   <label className="text-sm font-semibold">{t('volunteer.skills')}<span className="block font-normal text-muted">{t('volunteer.skillsHint')}</span><textarea name="skills" rows={3} className="field" /></label>
@@ -299,12 +299,12 @@ export function Volunteer() {
               </fieldset>
               <fieldset>
                 <legend className="mb-4 text-2xl" style={{ fontFamily: 'var(--font-display)' }}>{t('volunteer.s4')}</legend>
-                <label className="flex gap-3 rounded-2xl bg-paper p-4 ring-1 ring-line"><input type="checkbox" required name="agreement" value="yes" className="mt-1 h-5 w-5 shrink-0 accent-[#0f2a22]" /><span>{t('volunteer.agree')}</span></label>
+                <label className="flex gap-3 rounded-2xl bg-mist p-4 ring-1 ring-line"><input type="checkbox" required name="agreement" value="yes" className="mt-1 h-5 w-5 shrink-0 accent-[#06303b]" /><span>{t('volunteer.agree')}</span></label>
                 <p className="mt-4 text-sm text-muted">{t('volunteer.policy')}</p>
               </fieldset>
               <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden />
-              {state === 'error' && <p role="alert" className="rounded-xl bg-clay/10 p-4 text-clay-deep">{t('volunteer.error')}</p>}
-              <button type="submit" disabled={state === 'sending'} className="btn btn-pine disabled:opacity-60">{state === 'sending' ? t('contact.sending') : t('volunteer.submit')}<Icon name="arrow" className="flip h-4 w-4" /></button>
+              {state === 'error' && <p role="alert" className="rounded-xl bg-[#fdecea] p-4 text-[#9f2219]">{t('volunteer.error')}</p>}
+              <button type="submit" disabled={state === 'sending'} className="btn btn-ink disabled:opacity-60">{state === 'sending' ? t('contact.sending') : t('volunteer.submit')}<Icon name="arrow" className="flip h-4 w-4" /></button>
             </form>
           )}
         </div>
@@ -330,13 +330,13 @@ export function Help() {
       <section className="wrap py-14 lg:py-20">
         <ul className="grid gap-4 md:grid-cols-2">
           {lines.map((l) => (
-            <li key={l.n}><a href={`tel:${l.tel}`} className={`lift flex items-center gap-5 rounded-[1.5rem] p-6 ring-1 ${l.strong ? 'bg-clay text-white ring-clay' : 'bg-white ring-line'}`}>
+            <li key={l.n}><a href={`tel:${l.tel}`} className={`lift flex items-center gap-5 rounded-[1.5rem] p-6 ring-1 ${l.strong ? 'bg-[#b3261e] text-white ring-[#b3261e] shadow-[0_20px_40px_-20px_rgb(179_38_30/.7)]' : 'bg-white ring-line'}`}>
               <Icon name="phone" className="h-7 w-7 shrink-0" />
               <span><span className="block text-3xl font-bold" dir="ltr">{l.n}</span><span className={l.strong ? 'text-white/90' : 'text-muted'}>{t(l.k)}</span></span>
             </a></li>
           ))}
         </ul>
-        <p className="mt-8 rounded-2xl bg-sand p-5 font-semibold">{t('help.notEmergency')}</p>
+        <p className="mt-8 rounded-2xl bg-foam p-5 font-semibold">{t('help.notEmergency')}</p>
       </section>
     </>
   );
