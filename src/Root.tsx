@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { CODES } from './lib/i18n';
 import { Header, Footer } from './components/Chrome';
@@ -22,14 +22,14 @@ export default function Root() {
   // After the first page, each new page fades in (the first one is already on screen from the prerendered HTML).
   const { pathname } = useLocation();
   const first = useRef(pathname);
-  const [moved, setMoved] = useState(false);
-  useEffect(() => { if (pathname !== first.current) setMoved(true); }, [pathname]);
+  const moved = useRef(false);
+  if (pathname !== first.current) moved.current = true;
   return (
     <>
       <HeadSync />
       <ScrollProgress />
       <Header />
-      <main id="main" key={moved ? pathname : undefined} className={moved ? 'page-in' : undefined}>
+      <main id="main" key={moved.current ? pathname : undefined} className={moved.current ? 'page-in' : undefined}>
         <Routes>
           {PAGES.flatMap(([p, el]) => CODES.map((l) => <Route key={l + p} path={l === 'en' ? p || '/' : `/${l}${p}`} element={el} />))}
           <Route path="*" element={<NotFound />} />

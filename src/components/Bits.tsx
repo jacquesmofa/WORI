@@ -40,15 +40,26 @@ export function CountUp({ value, format }: { value: number; format: (n: number) 
 }
 
 export function useReveal() {
-  const { pathname } = useLocation();
+  // Watches the whole page, including content that appears later (new page, new language, opened tabs),
+  // so nothing can stay invisible.
   useEffect(() => {
     document.documentElement.classList.add('js');
-    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)'));
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, [pathname]);
+    const show = (e: Element) => e.classList.add('is-in');
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-reveal]').forEach(show);
+      return;
+    }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    const scan = (root: ParentNode) => root.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)').forEach((e) => io.observe(e));
+    scan(document);
+    const mo = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+      if (!(n instanceof HTMLElement)) return;
+      if (n.matches('[data-reveal]:not(.is-in)')) io.observe(n);
+      scan(n);
+    })));
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
 }
 
 /** Language, direction, title and description follow every page change. */
