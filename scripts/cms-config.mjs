@@ -27,9 +27,13 @@ const words = (key) => {
 };
 
 /** Infer a field description from a key and every value seen for it. */
+// Text-only files (the language files): every value is words, never an image or a file, whatever its key
+// is called (e.g. ui.photos = the word "photos"). Set per entry with `textOnly: true` in the registry.
+let TEXT_ONLY = false;
 function infer(key, values) {
   const present = values.filter((v) => v !== undefined && v !== null);
-  const hint = FIELD_HINTS[key] ?? {};
+  const raw = FIELD_HINTS[key] ?? {};
+  const hint = TEXT_ONLY ? { label: raw.label, itemName: raw.itemName, type: raw.type === 'text' ? 'text' : undefined, description: raw.textDescription } : raw;
   const field = { name: key, label: hint.label ?? words(key) };
   if (hint.description) field.description = hint.description;
   if (hint.hidden) field.hidden = true;
@@ -52,6 +56,7 @@ function infer(key, values) {
 
   const strings = present.map(String);
   if (hint.type) return { ...field, kind: hint.type };
+  if (TEXT_ONLY) return { ...field, kind: strings.some((s) => s.length > 90 || s.includes('\n')) ? 'text' : 'string' };
   if (IMAGE_KEY.test(key) || (strings.length && strings.every((s) => s === '' || IMAGE_URL.test(s)) && strings.some((s) => s))) {
     return { ...field, kind: 'image' };
   }
@@ -113,6 +118,7 @@ for (const entry of ENTRIES) {
   if (!existsSync(path)) throw new Error(`Missing content file ${entry.file}`);
   const data = JSON.parse(readFileSync(path, 'utf8'));
   if (Array.isArray(data)) throw new Error(`${entry.file}: the top level must be an object (wrap lists as {"items": [...]})`);
+  TEXT_ONLY = !!entry.textOnly;
   const fields = inferObject([data]).map((f) => {
     const o = entry.fields?.[f.name];
     return o ? { ...f, ...o } : f;

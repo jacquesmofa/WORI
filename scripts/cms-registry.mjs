@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 const languages = JSON.parse(readFileSync(new URL('../src/content/languages.json', import.meta.url), 'utf8')).languages;
 
 export const ENTRIES = [
-  { name: 'english', label: '1. Website text: English (translated automatically)', file: 'src/content/i18n/en.json',
+  { name: 'english', label: '1. Website text: English (translated automatically)', file: 'src/content/i18n/en.json', textOnly: true,
     description: 'All the words on the website, in English. Change them here: within about 5 minutes the translation robot updates the same text in every other language, then the website is published again. Keep the {curly words} as they are: they are filled in by the website.' },
   { name: 'site', label: '2. Photos, albums, team, board, awards, partners, contact details', file: 'src/content/site.json',
     description: 'Everything that is not text: photos, people, logos, addresses, phone, links. A new album or award also needs its title in "1. Website text" (Events → Albums, or Awards → Items) with the SAME code.' },
@@ -23,6 +23,7 @@ export const ENTRIES = [
       name: `lang-${l.code}`,
       label: `4.${String(i + 1).padStart(2, '0')} Fix a translation: ${l.name}`,
       file: `src/content/i18n/${l.code}.json`,
+      textOnly: true,
       description: `The ${l.name} text, written by the translation robot. Correct any word here: your correction is kept, until the same sentence changes in English.`,
     })),
 ];
