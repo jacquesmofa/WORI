@@ -33,7 +33,10 @@ const dir = resolve(root, 'src/content/i18n');
 const args = new Set(process.argv.slice(2));
 const read = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fallback);
 
-const langs = read(resolve(root, 'src/content/languages.json'), { languages: [] }).languages.map((l) => l.code).filter((c) => c !== 'en');
+const LANG_LIST = read(resolve(root, 'src/content/languages.json'), { languages: [] }).languages;
+const langs = LANG_LIST.map((l) => l.code).filter((c) => c !== 'en');
+// Code the translation service knows the language by (e.g. Dari "prs" -> "fa-AF"), from "mt" in languages.json.
+const svc = (code) => LANG_LIST.find((l) => l.code === code)?.mt || code;
 const en = read(resolve(dir, 'en.json'));
 const memPath = resolve(root, 'translations/memory.json');
 const memory = read(memPath, {});
@@ -120,7 +123,7 @@ async function translate(texts, to) {
 const hasKey = !process.env.TRANSLATE_OFF;
 
 if (args.has('--sample')) { // test the service: one sentence into every language, nothing saved
-  for (const code of langs) { try { console.log(code, (await translate(['Welcome! Our team helps newcomers find housing and work in Toronto.'], code))[0]); } catch (e) { console.log(code, 'FAILED', e.message.slice(0, 160)); } }
+  for (const code of (process.env.SAMPLE_CODES ? process.env.SAMPLE_CODES.split(',') : langs.map(svc))) { try { console.log(code, (await translate(['Welcome! Our team helps newcomers find housing and work in Toronto.'], code))[0]); } catch (e) { console.log(code, 'FAILED', e.message.slice(0, 160)); } }
   process.exit(0);
 }
 let waiting = 0, done = 0, failed = [];
@@ -146,7 +149,7 @@ for (const code of langs) {
     for (let i = 0; i < todo.length; i += 10) {
       const batch = todo.slice(i, i + 10);
       try {
-        const res = await translate(batch.map((k) => enFlat[k]), code);
+        const res = await translate(batch.map((k) => enFlat[k]), svc(code));
         batch.forEach((k, j) => { values[k] = res[j]; mem[k] = [fp(enFlat[k]), fp(res[j]), 'm']; });
         done += batch.length;
       } catch (e) {

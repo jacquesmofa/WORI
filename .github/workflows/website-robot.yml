@@ -12,12 +12,18 @@ on:
       - 'src/content/i18n/en.json'
       - 'src/content/languages.json'
       - 'public/media/uploads/**'
+  schedule:
+    - cron: '23 9 * * *' # every day: finishes anything the free service could not do yet (daily limit)
   workflow_dispatch:
     inputs:
       sample:
         description: 'Only test the translation service (one sentence into every language, nothing saved)'
         type: boolean
         default: false
+      codes:
+        description: 'Language codes to test (comma-separated, optional)'
+        type: string
+        default: ''
 
 concurrency:
   group: website-robot
@@ -43,6 +49,7 @@ jobs:
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
           GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
           MYMEMORY_EMAIL: ${{ vars.MYMEMORY_EMAIL }}
+          SAMPLE_CODES: ${{ inputs.codes }}
         run: node scripts/translate-sync.mjs --sample
 
       - name: Translate changed English text into every language

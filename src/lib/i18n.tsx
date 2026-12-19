@@ -11,7 +11,7 @@ import languages from '../content/languages.json';
 
 /** The languages offered on the site. Edit src/content/languages.json (or "Languages" in the editor) to add one;
  *  the translation robot (scripts/translate-sync.mjs) then writes src/content/i18n/<code>.json from the English. */
-export const LANGS = languages.languages as { code: string; name: string; dir: 'ltr' | 'rtl'; welcome: string; locale: string }[];
+export const LANGS = languages.languages as { code: string; name: string; dir: 'ltr' | 'rtl'; welcome: string; locale: string; mt?: string }[];
 export type Lang = string;
 export const CODES = LANGS.map((l) => l.code) as Lang[];
 export const langInfo = (c: Lang) => LANGS.find((l) => l.code === c)!;
@@ -22,8 +22,8 @@ const cache: Partial<Record<Lang, Dict>> = { en: en as Dict };
 
 export async function loadLang(l: Lang): Promise<void> {
   if (cache[l]) return;
-  const mod = await loaders[`../content/i18n/${l}.json`]();
-  cache[l] = mod.default;
+  const load = loaders[`../content/i18n/${l}.json`];
+  cache[l] = load ? (await load()).default : {};
 }
 /** Build time: make every language available synchronously. */
 export function preloadAll(all: Partial<Record<Lang, Dict>>) { Object.assign(cache, all); }

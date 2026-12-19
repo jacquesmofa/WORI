@@ -22,32 +22,11 @@
       "locale": "ar"
     },
     {
-      "code": "fa",
-      "name": "فارسی",
-      "dir": "rtl",
-      "welcome": "خوش آمدید",
-      "locale": "fa"
-    },
-    {
-      "code": "ur",
-      "name": "اردو",
-      "dir": "rtl",
-      "welcome": "خوش آمدید",
-      "locale": "ur"
-    },
-    {
-      "code": "he",
-      "name": "עברית",
-      "dir": "rtl",
-      "welcome": "ברוכים הבאים",
-      "locale": "he"
-    },
-    {
-      "code": "am",
-      "name": "አማርኛ",
+      "code": "so",
+      "name": "Soomaali",
       "dir": "ltr",
-      "welcome": "እንኳን ደህና መጡ",
-      "locale": "am"
+      "welcome": "Soo dhawoow",
+      "locale": "so"
     },
     {
       "code": "ti",
@@ -57,11 +36,11 @@
       "locale": "ti"
     },
     {
-      "code": "so",
-      "name": "Soomaali",
+      "code": "am",
+      "name": "አማርኛ",
       "dir": "ltr",
-      "welcome": "Soo dhawoow",
-      "locale": "so"
+      "welcome": "እንኳን ደህና መጡ",
+      "locale": "am"
     },
     {
       "code": "sw",
@@ -69,6 +48,92 @@
       "dir": "ltr",
       "welcome": "Karibu",
       "locale": "sw"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "dir": "ltr",
+      "welcome": "Bienvenidos",
+      "locale": "es"
+    },
+    {
+      "code": "zh",
+      "name": "中文（简体）",
+      "dir": "ltr",
+      "welcome": "欢迎",
+      "locale": "zh-CN",
+      "mt": "zh-CN"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "dir": "ltr",
+      "welcome": "Bem-vindos",
+      "locale": "pt"
+    },
+    {
+      "code": "prs",
+      "name": "دری",
+      "dir": "rtl",
+      "welcome": "خوش آمدید",
+      "locale": "fa-AF",
+      "mt": "fa-AF"
+    },
+    {
+      "code": "ps",
+      "name": "پښتو",
+      "dir": "rtl",
+      "welcome": "ښه راغلاست",
+      "locale": "ps-AF"
+    },
+    {
+      "code": "ur",
+      "name": "اردو",
+      "dir": "rtl",
+      "welcome": "خوش آمدید",
+      "locale": "ur"
+    },
+    {
+      "code": "pa",
+      "name": "ਪੰਜਾਬੀ",
+      "dir": "ltr",
+      "welcome": "ਜੀ ਆਇਆਂ ਨੂੰ",
+      "locale": "pa-IN"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "dir": "ltr",
+      "welcome": "स्वागत है",
+      "locale": "hi-IN"
+    },
+    {
+      "code": "bn",
+      "name": "বাংলা",
+      "dir": "ltr",
+      "welcome": "স্বাগতম",
+      "locale": "bn-BD"
+    },
+    {
+      "code": "ta",
+      "name": "தமிழ்",
+      "dir": "ltr",
+      "welcome": "வரவேற்கிறோம்",
+      "locale": "ta-IN"
+    },
+    {
+      "code": "uk",
+      "name": "Українська",
+      "dir": "ltr",
+      "welcome": "Ласкаво просимо",
+      "locale": "uk-UA"
+    },
+    {
+      "code": "fa",
+      "name": "فارسی",
+      "dir": "rtl",
+      "welcome": "خوش آمدید",
+      "locale": "fa"
     },
     {
       "code": "om",
@@ -83,6 +148,13 @@
       "dir": "ltr",
       "welcome": "Barka da zuwa",
       "locale": "ha"
+    },
+    {
+      "code": "he",
+      "name": "עברית",
+      "dir": "rtl",
+      "welcome": "ברוכים הבאים",
+      "locale": "he"
     }
   ]
 }
