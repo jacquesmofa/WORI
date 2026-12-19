@@ -15910,7 +15910,7 @@ content:
             type: "string"
           - name: "chairQuote"
             label: "Chair quote"
-            type: "text"
+            type: "string"
           - name: "chairName"
             label: "Chair name"
             type: "string"
@@ -15919,7 +15919,7 @@ content:
             type: "string"
           - name: "ceoQuote"
             label: "Ceo quote"
-            type: "text"
+            type: "string"
           - name: "ceoName"
             label: "Ceo name"
             type: "string"
@@ -16149,7 +16149,7 @@ content:
             type: "string"
           - name: "closing"
             label: "Closing"
-            type: "text"
+            type: "string"
       - name: "groups"
         label: "Groups"
         type: "object"
@@ -16239,7 +16239,7 @@ content:
                     fields:
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "h"
                         label: "Heading"
@@ -16274,7 +16274,7 @@ content:
                     type: "text"
                   - name: "notice"
                     label: "Notice"
-                    type: "text"
+                    type: "string"
                   - name: "noticeLink"
                     label: "Notice link"
                     type: "string"
@@ -16296,7 +16296,7 @@ content:
                         list: true
                       - name: "list"
                         label: "Bullet points"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "links"
                         label: "Links"
@@ -16365,7 +16365,7 @@ content:
                         list: true
                       - name: "list"
                         label: "Bullet points"
-                        type: "text"
+                        type: "string"
                         list: true
               - name: "youth"
                 label: "Youth"
@@ -16390,7 +16390,7 @@ content:
                         type: "string"
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "list"
                         label: "Bullet points"
@@ -16416,7 +16416,7 @@ content:
                     fields:
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "h"
                         label: "Heading"
@@ -16474,7 +16474,7 @@ content:
                     fields:
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "h"
                         label: "Heading"
@@ -16565,7 +16565,7 @@ content:
                     fields:
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
                       - name: "list"
                         label: "Bullet points"
@@ -16630,7 +16630,7 @@ content:
                             type: "string"
                       - name: "p"
                         label: "Paragraphs"
-                        type: "text"
+                        type: "string"
                         list: true
       - name: "events"
         label: "Events"
@@ -16844,7 +16844,7 @@ content:
             type: "text"
           - name: "also"
             label: "Also"
-            type: "text"
+            type: "string"
           - name: "esdc"
             label: "Esdc"
             type: "string"
@@ -16853,10 +16853,10 @@ content:
             type: "string"
           - name: "sbcci"
             label: "Sbcci"
-            type: "text"
+            type: "string"
           - name: "sbcciText"
             label: "Sbcci text"
-            type: "text"
+            type: "string"
       - name: "partners"
         label: "Partners"
         type: "object"
@@ -17117,7 +17117,7 @@ content:
             type: "string"
           - name: "privacy"
             label: "Privacy"
-            type: "text"
+            type: "string"
             list: true
           - name: "accessibilityTitle"
             label: "Accessibility title"
@@ -17131,7 +17131,7 @@ content:
             type: "string"
           - name: "terms"
             label: "Terms"
-            type: "text"
+            type: "string"
             list: true
       - name: "footer"
         label: "Footer"
@@ -18077,7 +18077,7 @@ content:
                         fields:
                           - name: "label"
                             label: "Label"
-                            type: "string"
+                            type: "text"
                           - name: "url"
                             label: "Address (https://…)"
                             type: "text"
