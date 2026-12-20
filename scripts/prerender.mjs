@@ -21,7 +21,7 @@ const template = readFileSync(resolve(out, 'index.html'), 'utf8');
 const [before, rest] = template.split('<!--seo:start-->');
 const after = rest.split('<!--seo:end-->')[1];
 const assets = readdirSync(resolve(out, 'assets'));
-const fonts = assets.filter((f) => /^(young-serif-latin-400|noto-sans-latin-400)-normal.*\.woff2$/.test(f)).map((f) => `/assets/${f}`);
+const fonts = assets.filter((f) => /^(young-serif-latin-400|noto-sans-latin-400)-normal.*\.woff2$/.test(f)).map((f) => `${BASE}/assets/${f}`);
 const org = {
   '@context': 'https://schema.org', '@type': 'NGO', '@id': `${SITE}/#org`,
   name: site.name, alternateName: 'WORI', url: `${SITE}/`, logo: `${SITE}/media/brand/wori-logo.png`, image: abs(site.slides[0].image),
