@@ -1136,7 +1136,8 @@
     "id": "y2020",
     "year": 2022,
     "pdf": "/media/reports/wori-report-2020-2022.pdf",
-    "cover": "/media/reports/report-cover.webp"
+    "cover": "/media/reports/report-cover.webp",
+    "pages": 20
    }
   ],
   "stats2025": {
