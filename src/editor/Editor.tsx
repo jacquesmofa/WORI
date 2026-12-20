@@ -485,6 +485,8 @@ function NewReport({ onClose, onDone }: { onClose: () => void; onDone: () => voi
   const [text, setText] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [err, setErr] = useState('');
+  const cur = (reports as unknown as { stats: { year: number; served: number; since2020: number; pantry: number; languages: number; growth?: number; clusters: number } }).stats;
+  const [nums, setNums] = useState({ served: '', since2020: String(cur.since2020), pantry: String(cur.pantry), languages: String(cur.languages), growth: '' });
   const y = Number(year);
   const ok = y > 2000 && y < 2100 && !!file;
   const create = async () => {
@@ -497,6 +499,10 @@ function NewReport({ onClose, onDone }: { onClose: () => void; onDone: () => voi
         { file: SITE, op: 'insert', path: ['reports', 'list'], index: 0, value: { id, year: y, pdf } },
         { file: langFile('en'), op: 'set', path: ['reports', id], value: title.trim() || `${y} Annual Report` },
         { file: langFile('en'), op: 'set', path: ['reports', `${id}Text`], value: text.trim() || `Our programs, partners and results for ${y}.` },
+        // the key numbers (home page and "at a glance") follow the newest report when they are given
+        ...(Number(nums.served) > 0 && y >= cur.year ? [{ file: SITE, op: 'set' as const, path: ['reports', 'stats'], value: {
+          year: y, served: Number(nums.served), since2020: Number(nums.since2020) || cur.since2020, pantry: Number(nums.pantry) || cur.pantry,
+          languages: Number(nums.languages) || cur.languages, ...(Number(nums.growth) ? { growth: Number(nums.growth) } : {}), clusters: cur.clusters, rows: [] } }] : []),
       ]);
       onDone();
     } catch (e) { setErr((e as Error).message); }
@@ -510,6 +516,13 @@ function NewReport({ onClose, onDone }: { onClose: () => void; onDone: () => voi
       <Field label="The report (PDF)" hint="Up to 30 MB. The newest year is always shown first; the home page and menus already lead to the list of all reports.">
         <input type="file" accept="application/pdf" className="mt-1 block text-sm font-normal" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       </Field>
+      <fieldset className="rounded-2xl bg-mist p-4 ring-1 ring-line">
+        <legend className="px-1 text-sm font-bold">Key numbers from this report (home page)</legend>
+        <p className="text-xs text-muted">Fill in “unique clients served” and the home page and “at a glance” switch to this report. Leave it empty to keep showing the {cur.year} numbers.</p>
+        {([['served', 'Unique clients served that year'], ['since2020', 'Families and individuals helped since 2020 (total)'], ['pantry', 'Families and individuals using the food pantry each month'], ['languages', 'Languages spoken by the team and volunteers'], ['growth', 'Increase in community contributions vs. the year before (%) — optional']] as const).map(([k, label]) => (
+          <Field key={k} label={label}><input className={input} inputMode="numeric" value={nums[k]} onChange={(e) => setNums({ ...nums, [k]: e.target.value.replace(/\D/g, '').slice(0, 7) })} /></Field>
+        ))}
+      </fieldset>
       {err && <p className="rounded-xl bg-[#fdecea] p-3 text-sm text-[#9f2219]">{err}</p>}
       <button type="button" disabled={!ok} onClick={create} className={`${btn} w-full bg-ink py-3 text-white`}>Add the report</button>
     </Modal>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
-import { site, programs, albums, awards, people, reports, funders, partners, num, GROUPS, egyptImage, sudanImage, news } from '../lib/content';
+import { yearText, site, programs, albums, awards, people, reports, funders, partners, num, GROUPS, egyptImage, sudanImage, news } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Slideshow, { useSlides } from '../components/Slideshow';
@@ -44,7 +44,8 @@ export default function Home() {
   const slides = site.slides.map((s) => ({ image: s.image, alt: t(`home.slides.${s.id}`) }));
   const sh = useSlides(slides.length, SLIDE_MS);
   const cur = site.slides[sh.i];
-  const s25 = reports.stats2025;
+  const s25 = reports.stats; // the numbers of the most recent report that has them
+  const year = yearText(s25.year, info.locale);
   const featured = ['strong', 'sankofa', 'gov', 'unhcr'].map((id) => awards.find((a) => a.id === id)!);
   const albumCards = albums.filter((a) => a.id !== 'canada26').slice(0, 8);
   const n = (v: number) => num(v, info.locale);
@@ -52,7 +53,7 @@ export default function Home() {
   const logos = [...funders.map((f) => ({ ...f, href: '/about/funders' })), ...partners.map((p) => ({ ...p, href: '/about/partners' }))];
   const stats: [number, (v: number) => string, string, string][] = [
     [s25.since2020, (v) => `${n(v)}+`, t('home.s1'), 'from-[#2f7d35] to-[#4d9a3c]'],
-    [s25.served, (v) => n(v), t('home.s2'), 'from-lagoon-deep to-[#13858b]'],
+    [s25.served, (v) => n(v), t('home.s2', { year }), 'from-lagoon-deep to-[#13858b]'],
     [s25.pantry, (v) => `~${n(v)}`, t('home.s3'), 'from-leaf-deep to-[#5f8f17]'],
     [s25.languages, (v) => `${n(v)}+`, t('home.s4'), 'from-ink-3 to-lagoon-deep'],
   ];
@@ -60,7 +61,7 @@ export default function Home() {
   return (
     <>
       {/* HERO: WORI's own photos, the welcome word in every language, the logo's landscape at the bottom */}
-      <section className="on-dark relative isolate overflow-hidden bg-ink text-white" onMouseEnter={() => sh.setPaused(true)} onMouseLeave={() => sh.setPaused(false)} aria-roledescription="carousel" aria-label={t('home.galleryTitle')}>
+      <section className="on-dark relative isolate overflow-hidden bg-mist text-white" onMouseEnter={() => sh.setPaused(true)} onMouseLeave={() => sh.setPaused(false)} aria-roledescription="carousel" aria-label={t('home.galleryTitle')}>
         <Slideshow slides={slides} index={sh.i} onSwipe={sh.go} className="-z-10" />
         <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
         <div aria-hidden className="pointer-events-none absolute -start-40 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-lagoon/25 blur-[110px]" />
@@ -113,7 +114,7 @@ export default function Home() {
             ))}
           </dl>
           <Link to={to('/about/annual-reports')} className="flex items-center justify-between gap-3 rounded-[1.4rem] bg-mist px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-lagoon-soft">
-            <span className="flex items-center gap-2"><Icon name="news" className="h-4 w-4 text-lagoon-deep" />{t('home.statsSource')}</span><Icon name="arrow" className="flip h-4 w-4" />
+            <span className="flex items-center gap-2"><Icon name="news" className="h-4 w-4 text-lagoon-deep" />{t('home.statsSource', { year })}</span><Icon name="arrow" className="flip h-4 w-4" />
           </Link>
         </div>
       </section>
@@ -237,7 +238,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="-mt-px bg-ink"><Hills tone="paper" /></div>
+        <div className="-mt-px bg-[#edf7e0]"><Hills tone="paper" /></div>
       </section>
 
       {/* NEWS */}

@@ -124,7 +124,7 @@ export function Header() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-leaf focus:px-4 focus:py-2">{t('ui.skip')}</a>
-      <div className="on-dark bg-ink text-[.82rem] text-white/85">
+      <div className="on-dark border-b border-line bg-[linear-gradient(90deg,#e1f3ef,#edf7e0)] text-[.82rem] text-white/85">
         <div className="wrap flex h-10 items-center justify-between gap-4">
           <Link to={to('/help')} className="flex items-center gap-2 font-semibold text-white hover:text-leaf">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime" /></span>
@@ -152,7 +152,7 @@ export function Header() {
 
       <div role="dialog" aria-modal="true" aria-label={t('ui.menu')} hidden={!menu} className="on-dark aurora fixed inset-0 z-[70] overflow-y-auto text-white xl:hidden" style={{ position: 'fixed' }}>
         <div className="wrap flex h-[4.5rem] items-center justify-between">
-          <Logo light />
+          <Logo />
           <button type="button" onClick={() => setMenu(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10"><Icon name="close" /><span className="sr-only">{t('ui.close')}</span></button>
         </div>
         <div className="wrap pb-16">
@@ -195,7 +195,7 @@ export function Footer() {
         </div>
         <div className="grid gap-10 pt-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo light />
+            <Logo />
             <p className="mt-5 max-w-sm text-white/75">{t('footer.about')}</p>
             <p className="mt-4 text-sm text-white/60">{t('ui.charity')} <span dir="ltr">{site.charity}</span></p>
             <p className="kicker mt-6">{t('ui.followUs')}</p>
@@ -238,7 +238,7 @@ export function Footer() {
  *  ribbon of light flowing along it, then the next section's colour. `to` = colour of the section below. */
 export function Hills({ tone = 'light', flip = false, className = '' }: { tone?: 'light' | 'dark' | 'paper'; flip?: boolean; className?: string }) {
   const id = tone + (flip ? 'f' : '');
-  const below = tone === 'dark' ? '#06303b' : tone === 'paper' ? '#f4faf8' : '#ffffff';
+  const below = tone === 'dark' ? '#f1faf8' : tone === 'paper' ? '#f4faf8' : '#ffffff';
   return (
     <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden className={`block h-[72px] w-full sm:h-[120px] ${className}`} style={{ background: flip ? 'var(--color-mist)' : 'transparent' }}>
       <defs>
@@ -246,8 +246,8 @@ export function Hills({ tone = 'light', flip = false, className = '' }: { tone?:
         <linearGradient id={`h2${id}`} x1="0" x2="1"><stop offset="0" stopColor="#b9d531" /><stop offset=".5" stopColor="#84c443" /><stop offset="1" stopColor="#4fa346" /></linearGradient>
         <linearGradient id={`r${id}`} x1="0" x2="1"><stop offset="0" stopColor="#6bc9ce" /><stop offset=".6" stopColor="#67c1bb" /><stop offset="1" stopColor="#60b095" /></linearGradient>
       </defs>
-      <g className="hill-drift"><path d="M-40 92 C 120 18 300 8 470 58 C 620 102 760 40 920 34 C 1090 28 1250 70 1480 54 L1480 140 L-40 140Z" fill={`url(#h1${id})`} opacity={tone === 'dark' ? 0.55 : 0.9} /></g>
-      <g className="hill-sway"><path d="M-40 104 C 160 66 330 60 520 84 C 720 110 900 58 1100 62 C 1260 66 1380 92 1480 86 L1480 140 L-40 140Z" fill={`url(#h2${id})`} opacity={tone === 'dark' ? 0.4 : 0.75} /></g>
+      <g className="hill-drift"><path d="M-40 92 C 120 18 300 8 470 58 C 620 102 760 40 920 34 C 1090 28 1250 70 1480 54 L1480 140 L-40 140Z" fill={`url(#h1${id})`} opacity={0.9} /></g>
+      <g className="hill-sway"><path d="M-40 104 C 160 66 330 60 520 84 C 720 110 900 58 1100 62 C 1260 66 1380 92 1480 86 L1480 140 L-40 140Z" fill={`url(#h2${id})`} opacity={0.75} /></g>
       <path d="M-40 112 C 220 88 420 96 620 108 C 820 120 1000 90 1180 96 C 1320 100 1410 112 1480 110 L1480 126 C 1400 128 1300 118 1170 114 C 990 108 820 134 620 124 C 420 114 220 104 -40 126Z" fill={`url(#r${id})`} />
       <path className="river-flow" d="M-40 118 C 220 96 420 104 620 116 C 820 127 1000 99 1180 105 C 1320 109 1410 119 1480 118" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M-40 124 C 220 104 420 112 620 122 C 820 132 1000 106 1180 112 C 1320 116 1410 124 1480 122 L1480 141 L-40 141Z" fill={below} />

@@ -13,8 +13,8 @@ const languages = JSON.parse(readFileSync(new URL('../src/content/languages.json
 export const ENTRIES = [
   { name: 'english', label: '1. Website text: English (translated automatically)', file: 'src/content/i18n/en.json', textOnly: true,
     description: 'All the words on the website, in English. Change them here: within about 5 minutes the translation robot updates the same text in every other language, then the website is published again. Keep the {curly words} as they are: they are filled in by the website.' },
-  { name: 'site', label: '2. Photos, albums, team, board, awards, partners, contact details', file: 'src/content/site.json',
-    description: 'Everything that is not text: photos, people, logos, addresses, phone, links. A new album or award also needs its title in "1. Website text" (Events → Albums, or Awards → Items) with the SAME code.' },
+  { name: 'site', label: '2. Advanced (administrator only): photos, lists, contact details', file: 'src/content/site.json',
+    description: 'For the website administrator only. Photos here show no preview and a wrong change can break a page: to change photos, albums, sections or reports, use the visual editor instead (you see the page while you edit it). Addresses and phone numbers can be changed here safely.' },
   { name: 'languages', label: '3. Languages offered on the website', file: 'src/content/languages.json',
     description: 'To add a language: add a line with its code (2 letters, e.g. ti, ln, rw), its name written in that language, the word "Welcome" in it, and the direction (rtl only for Arabic-script and Hebrew-script languages). The robot then translates the whole website into it.' },
   ...languages

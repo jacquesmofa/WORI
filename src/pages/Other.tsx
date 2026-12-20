@@ -122,7 +122,7 @@ export function News() {
           </div>
         </article>
         <article id="sudan" className="grid scroll-mt-32 overflow-hidden rounded-[2rem] bg-white ring-1 ring-line lg:grid-cols-2">
-          <Photo src={sudanImage} alt={t('news.sudanTitle')} sizes="(min-width:1024px) 40vw, 100vw" className="h-full max-h-[28rem] w-full bg-ink object-contain" />
+          <Photo src={sudanImage} alt={t('news.sudanTitle')} sizes="(min-width:1024px) 40vw, 100vw" className="h-full max-h-[28rem] w-full bg-foam object-contain" />
           <div className="p-7 sm:p-10">
             <h2 className="text-3xl">{t('news.sudanTitle')}</h2>
             <p className="mt-4 text-lg text-muted">{t('news.sudanText')}</p>
@@ -193,7 +193,7 @@ export function Booking() {
           {site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="mt-3 flex items-center gap-3 text-xl font-bold hover:text-lagoon-deep"><Icon name="phone" className="h-5 w-5 text-leaf" /><span dir="ltr">{p.display}</span></a>)}
           <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-3 break-all hover:text-lagoon-deep"><Icon name="mail" className="h-5 w-5 shrink-0 text-leaf" />{site.email}</a>
         </div>
-        <div className="rounded-[1.75rem] bg-ink p-7 text-white on-dark">
+        <div className="rounded-[1.75rem] deep p-7 text-white on-dark">
           <p className="kicker">{t('ui.inYourLanguage')}</p>
           <p className="mt-4 text-lg text-white/85">{t('ui.languagesNote', { count: num(LANGS.length, info.locale) })}</p>
           <ul className="mt-5 flex flex-wrap gap-2">{LANGS.map((l) => <li key={l.code} lang={l.code} className="rounded-full bg-white/10 px-3 py-1 text-sm">{l.name}</li>)}</ul>

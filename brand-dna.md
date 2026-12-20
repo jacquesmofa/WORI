@@ -35,3 +35,10 @@ Every colour is sampled from the logo (hills #429e49 → #83c043 → #b8d32f, ri
   6. Language chooser with search; partner logos travelling slowly; leaf-to-river scroll line at the top.
 - **Motion rules:** everything stops for "reduce motion"; no transform left on `<main>` (viewers stay full-screen); first page never fades (prerendered HTML shows at once).
 - **Imagery:** only WORI's own photos, each in the album it belongs to. No stock photos. A program without a matching photo gets a colour tile with its icon, never an unrelated picture.
+
+## Update 20 Dec 2026: soft, light surfaces
+The president asked for lightness: hope and a bright future. The deep marine (#06303b) is no longer used for large surfaces
+(page heroes, leadership band, footer, news and donate panels, top bar, highlights). Those are now "morning" gradients:
+#f1faf8 → #e1f3ef → #edf7e0 (river mist into hill light), with soft green and lagoon glows. Photo heroes use a light mist scrim.
+Ink stays for text and small buttons (AA contrast). Light green and light marine blue remain the stars.
+Technique: `.on-dark` sections remap white → ink and light accents → their deep shades (src/index.css), so contrast stays AA.

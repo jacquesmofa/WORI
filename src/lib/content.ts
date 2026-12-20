@@ -8,6 +8,8 @@ export const { site, programs, albums, people, awards, funders, partners, report
 /** Annual reports: add one (PDF + title) and it appears first automatically; the cover and page count are made by the website robot. */
 export type Report = { id: string; year: number; pdf: string; cover?: string; pages?: number };
 export const reportList = (): Report[] => [...((reports as { list: Report[] }).list ?? [])].sort((a, b) => b.year - a.year);
+/** A year written in the reader's digits, without a thousands separator. */
+export function yearText(y: number, locale: string) { try { return new Intl.NumberFormat(numLocale(locale), { useGrouping: false }).format(y); } catch { return String(y); } }
 export const newestReport = (): Report | undefined => reportList()[0];
 
 /** Sections added with the visual editor, per page (key = pageKey(path)), and pages created with it. */

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
-import { reportList, site, people, reports, awards, funders, partners, money, num } from '../lib/content';
+import { yearText, reportList, site, people, reports, awards, funders, partners, money, num } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
@@ -184,7 +184,8 @@ export function Team() {
 
 export function Reports() {
   const { t, to, info } = useLang();
-  const s = reports.stats2025;
+  const s = reports.stats;
+  const year = yearText(s.year, info.locale), prev = yearText(s.year - 1, info.locale);
   const docs = reportList();
   useEditVersion();
   return (
@@ -214,12 +215,12 @@ export function Reports() {
         </ul>
       </section>
 
-      <section className="on-dark bg-ink py-16 text-white lg:py-24">
+      <section className="on-dark soft py-16 text-white lg:py-24">
         <div className="wrap">
-          <h2 className="text-3xl sm:text-4xl">{t('reports.highlightsTitle')}</h2>
+          <h2 className="text-3xl sm:text-4xl">{t('reports.highlightsTitle', { year })}</h2>
           <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {[[num(s.served, info.locale), 'h1'], [`${num(s.since2020, info.locale)}+`, 'h2'], [`+${s.growth}%`, 'h3'], [String(s.clusters), 'h4']].map(([v, k]) => (
-              <div key={k} className="rounded-[1.5rem] bg-white/5 p-6 ring-1 ring-white/10"><dd className="text-4xl text-leaf sm:text-5xl" style={{ fontFamily: 'var(--font-display)' }} dir="ltr">{v}</dd><dt className="mt-2 text-sm text-white/75">{t(`reports.${k}`)}</dt></div>
+            {[[num(s.served, info.locale), 'h1'], [`${num(s.since2020, info.locale)}+`, 'h2'], ...(s.growth ? [[`+${s.growth}%`, 'h3']] : []), [String(s.clusters), 'h4']].map(([v, k]) => (
+              <div key={k} className="rounded-[1.5rem] bg-white/5 p-6 ring-1 ring-white/10"><dd className="text-4xl text-leaf sm:text-5xl" style={{ fontFamily: 'var(--font-display)' }} dir="ltr">{v}</dd><dt className="mt-2 text-sm text-white/75">{t(`reports.${k}`, { prev })}</dt></div>
             ))}
           </dl>
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -235,13 +236,13 @@ export function Reports() {
       </section>
 
       <section className="wrap grid gap-12 py-16 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-7">
-          <h2 className="text-2xl sm:text-3xl">{t('reports.tableTitle')}</h2>
+        {s.rows?.length ? <div className="lg:col-span-7">
+          <h2 className="text-2xl sm:text-3xl">{t('reports.tableTitle', { year })}</h2>
           <div className="mt-6 overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-line">
             <table className="w-full text-start">
               <thead className="bg-foam text-sm"><tr><th className="p-4 text-start">{t('reports.colProgram')}</th><th className="p-4 text-end">{t('reports.colClients')}</th></tr></thead>
               <tbody>
-                {reports.rows.map(([k, n]) => (
+                {s.rows.map(([k, n]) => (
                   <tr key={k as string} className="border-t border-line">
                     <td className="p-4">{t(`reports.rows.${k}`)}<span aria-hidden className="mt-2 block h-1.5 rounded-full bg-leaf" style={{ width: `${Math.max(4, ((n as number) / 501) * 100)}%` }} /></td>
                     <td className="p-4 text-end text-lg font-bold" dir="ltr">{num(n as number, info.locale)}</td>
@@ -251,8 +252,8 @@ export function Reports() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-muted">{t('home.statsSource')}</p>
-        </div>
+          <p className="mt-3 text-sm text-muted">{t('home.statsSource', { year })}</p>
+        </div> : null}
         <div className="lg:col-span-5">
           <h2 className="text-2xl sm:text-3xl">{t('reports.money2020')}</h2>
           <ul className="mt-6 space-y-4">
@@ -299,7 +300,7 @@ export function Awards() {
             </li>
           ))}
         </ul>
-        <div className="mt-14 rounded-[2rem] bg-ink p-8 text-white on-dark sm:p-12">
+        <div className="mt-14 rounded-[2rem] deep p-8 text-white on-dark sm:p-12">
           <h2 className="text-3xl sm:text-4xl">{t('awards.closingTitle')}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/80">{t('awards.closing')}</p>
           <Link to={to('/about/executive-director')} className="btn btn-leaf mt-7">{t('nav.ed')}<Icon name="arrow" className="flip h-4 w-4" /></Link>

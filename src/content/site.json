@@ -1140,68 +1140,69 @@
     "pages": 20
    }
   ],
-  "stats2025": {
+  "stats": {
+   "year": 2025,
    "served": 2857,
    "since2020": 4000,
    "growth": 40,
    "clusters": 7,
    "pantry": 600,
-   "languages": 10
-  },
-  "rows": [
-   [
-    "sponsorship",
-    47
-   ],
-   [
-    "sponsorshipPeople",
-    237
-   ],
-   [
-    "financial",
-    235
-   ],
-   [
-    "nonFinancial",
-    200
-   ],
-   [
-    "settlement",
-    250
-   ],
-   [
-    "referrals",
-    501
-   ],
-   [
-    "asylum",
-    67
-   ],
-   [
-    "seniors",
-    400
-   ],
-   [
-    "citizenship",
-    50
-   ],
-   [
-    "youth",
-    40
-   ],
-   [
-    "housing",
-    230
-   ],
-   [
-    "food",
-    200
-   ],
-   [
-    "events",
-    400
+   "languages": 10,
+   "rows": [
+    [
+     "sponsorship",
+     47
+    ],
+    [
+     "sponsorshipPeople",
+     237
+    ],
+    [
+     "financial",
+     235
+    ],
+    [
+     "nonFinancial",
+     200
+    ],
+    [
+     "settlement",
+     250
+    ],
+    [
+     "referrals",
+     501
+    ],
+    [
+     "asylum",
+     67
+    ],
+    [
+     "seniors",
+     400
+    ],
+    [
+     "citizenship",
+     50
+    ],
+    [
+     "youth",
+     40
+    ],
+    [
+     "housing",
+     230
+    ],
+    [
+     "food",
+     200
+    ],
+    [
+     "events",
+     400
+    ]
    ]
-  ],
+  },
   "years": [
    {
     "year": 2020,
