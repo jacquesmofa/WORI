@@ -31504,7 +31504,7 @@ content:
                         list: true
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
                       - name: "h"
                         label: "Heading"
@@ -31788,7 +31788,7 @@ content:
             type: "string"
           - name: "sbcci"
             label: "Sbcci"
-            type: "text"
+            type: "string"
           - name: "sbcciText"
             label: "Sbcci text"
             type: "text"
@@ -33015,7 +33015,7 @@ content:
                         fields:
                           - name: "label"
                             label: "Label"
-                            type: "string"
+                            type: "text"
                           - name: "url"
                             label: "Address (https://…)"
                             type: "text"
@@ -33046,7 +33046,7 @@ content:
                         type: "string"
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
                       - name: "cards"
                         label: "Cards"
@@ -33369,7 +33369,7 @@ content:
                         list: true
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
                       - name: "h"
                         label: "Heading"
