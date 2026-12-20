@@ -1,0 +1,12 @@
+name: Link check
+on: { push: { branches: [link-check] } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while read -r u; do [ -z "$u" ] && continue
+            r=$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -w "%{http_code} %{url_effective}" "$u")
+            echo "RESULT $r <= $u"
+          done < urls.txt
