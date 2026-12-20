@@ -168,9 +168,12 @@
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .bar-run { transform-origin: 0 50%; animation: progress var(--dur, 6s) linear both; }
 [dir="rtl"] .bar-run { transform-origin: 100% 50%; }
-.hero-shade { background: linear-gradient(90deg, rgb(241 250 248 / .95) 0%, rgb(241 250 248 / .8) 40%, rgb(241 250 248 / .12) 76%), linear-gradient(0deg, rgb(237 247 224 / .7) 0%, transparent 30%); }
-[dir="rtl"] .hero-shade { background: linear-gradient(270deg, rgb(241 250 248 / .95) 0%, rgb(241 250 248 / .8) 40%, rgb(241 250 248 / .12) 76%), linear-gradient(0deg, rgb(237 247 224 / .7) 0%, transparent 30%); }
-@media (max-width: 767px) { .hero-shade, [dir="rtl"] .hero-shade { background: linear-gradient(0deg, rgb(241 250 248 / .97) 0%, rgb(241 250 248 / .88) 55%, rgb(241 250 248 / .7) 100%); } }
+.hero-shade { background: linear-gradient(90deg, rgb(241 250 248 / .86) 0%, rgb(241 250 248 / .55) 34%, rgb(241 250 248 / 0) 62%), linear-gradient(0deg, rgb(237 247 224 / .55) 0%, transparent 22%); }
+[dir="rtl"] .hero-shade { background: linear-gradient(270deg, rgb(241 250 248 / .86) 0%, rgb(241 250 248 / .55) 34%, rgb(241 250 248 / 0) 62%), linear-gradient(0deg, rgb(237 247 224 / .55) 0%, transparent 22%); }
+@media (max-width: 767px) { .hero-shade, [dir="rtl"] .hero-shade { background: linear-gradient(0deg, rgb(241 250 248 / .9) 0%, rgb(241 250 248 / .62) 50%, rgb(241 250 248 / .25) 100%); } }
+/* text stays readable on the clearer photo: a soft light halo behind the letters */
+.hero-shade ~ * h1, .hero-shade ~ * h1 + p, .hero-shade ~ * p { text-shadow: 0 0 18px rgb(241 250 248 / .95), 0 0 4px rgb(241 250 248 / .9); }
+.hero-shade ~ * .hero-word, .hero-shade ~ * .hero-word *, .hero-shade ~ * [class*="text-brand"], .hero-shade ~ * [class*="text-hills"] { text-shadow: none; }
 .hero-word { filter: drop-shadow(0 2px 14px rgb(255 255 255 / .8)); }
 
 /* Photo frame with the logo's colours glowing around it */
