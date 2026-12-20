@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { LANGS, useLang } from '../lib/i18n';
-import { site, albums, programs, news, egyptImage, sudanImage, num } from '../lib/content';
+import { site, albums, programs, news, egyptImage, sudanImage, num, shownPrograms } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
@@ -238,7 +238,7 @@ export function Contact() {
                   <select name="preferred_language" className="field" defaultValue={info.name}>{LANGS.map((l) => <option key={l.code} value={l.name}>{l.name}</option>)}</select>
                 </label>
                 <label className="text-sm font-semibold sm:col-span-2">{t('contact.service')}
-                  <select name="service" className="field" defaultValue=""><option value="">{t('contact.selectService')}</option>{programs.map((s) => <option key={s.id} value={s.id}>{t(`programs.list.${s.id}.name`)}</option>)}</select>
+                  <select name="service" className="field" defaultValue=""><option value="">{t('contact.selectService')}</option>{shownPrograms().map((s) => <option key={s.id} value={s.id}>{t(`programs.list.${s.id}.name`)}</option>)}</select>
                 </label>
                 <label className="text-sm font-semibold sm:col-span-2">{t('contact.message')} *<textarea required name="message" rows={5} className="field" /></label>
                 <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden />

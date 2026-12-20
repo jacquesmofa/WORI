@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
-import { programs, GROUPS, news } from '../lib/content';
+import { programs, GROUPS, news, shownPrograms } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
@@ -18,7 +18,7 @@ export function Programs() {
           <section key={g} className="mb-16" aria-labelledby={`g-${g}`}>
             <h2 id={`g-${g}`} className="text-3xl sm:text-4xl">{t(`groups.${g}`)}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {programs.filter((p) => p.group === g).map((p) => <li key={p.id}><ProgramCard p={p} /></li>)}
+              {shownPrograms().filter((p) => p.group === g).map((p) => <li key={p.id}><ProgramCard p={p} /></li>)}
             </ul>
           </section>
         ))}
@@ -110,7 +110,7 @@ export function Program() {
           <nav aria-label={t('nav.programs')} className="sticky top-28 rounded-[1.75rem] bg-white p-3 ring-1 ring-line">
             <p className="px-3 pb-2 pt-3 text-sm font-bold uppercase tracking-wider text-muted">{t('nav.programs')}</p>
             <ul>
-              {programs.map((x) => (
+              {shownPrograms().map((x) => (
                 <li key={x.id}><NavLink to={to(`/services/${x.id}`)} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[.95rem] ${isActive ? 'bg-ink font-semibold text-white' : 'hover:bg-mist'}`}><Icon name={x.icon} className="h-5 w-5 shrink-0 opacity-70" />{t(`programs.list.${x.id}.name`)}</NavLink></li>
               ))}
             </ul>

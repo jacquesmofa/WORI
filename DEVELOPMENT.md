@@ -56,6 +56,7 @@ Editors change the real site in place at a private address (Cloudflare Worker `w
 - Photos are shrunk in the browser (webp, 1600 px + 560 px small) and saved in `public/media/uploads/`. Each file is sent on its own (`/api/editor/upload` makes a GitHub blob), then Publish makes one commit: this keeps every request light enough for Cloudflare's free plan.
 - English list changes (add/move/remove an item) are noted in `editor/pending-ops.json`; the robot's first step (`scripts/apply-pending-ops.mjs`) mirrors them into the 21 other languages and the translation memory.
 - Editor features: click text; photo tools (change, earlier/later, make cover, remove); item tools on awards, funders, partners, albums, banner photos (earlier/later, remove); header photo button on photo headers; Home banner photos window; + Add: section, photos, page, album, annual report (with key numbers), award/certificate, funder/donor, partner/sponsor.
+- Lists & details window (`src/editor/Details.tsx`): contact & links, phones, offices, social media, Executive Director, board, team (roles incl. new ones), volunteers, funders, partners, news links, hidden pages (`site.hidden`: hidden pages leave menus and lists and show "page not found").
 - Privacy: `editor/editors.json` stores names and a fingerprint of each email only; every commit is authored as Jacques Mofa (noreply), the editor's name is in the message.
 - Test: `node /tmp/ed.mjs`-style playwright run against `dist-editor` with a mocked `/api/editor/*`.
 

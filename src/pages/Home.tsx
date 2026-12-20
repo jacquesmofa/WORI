@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
-import { yearText, site, programs, albums, awards, people, reports, funders, partners, num, GROUPS, egyptImage, sudanImage, news } from '../lib/content';
+import { yearText, site, programs, albums, awards, people, reports, funders, partners, num, GROUPS, egyptImage, sudanImage, news, shownPrograms } from '../lib/content';
 import Photo from '../components/Photo';
 import { edit } from '../editor/flag';
 import Icon from '../components/Icon';
@@ -152,7 +152,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {GROUPS.map((g, gi) => {
-              const list = programs.filter((p) => p.group === g);
+              const list = shownPrograms().filter((p) => p.group === g);
               const cover = (g === 'care' ? list.find((p) => p.id === 'seniors')! : list.find((p) => p.photos[0])!).photos[0];
               return (
                 <div key={g} className="edge group/card flex flex-col shadow-[0_24px_50px_-36px_rgb(6_48_59/.5)]" data-reveal style={{ ['--d' as string]: `${gi * 90}ms` }}>

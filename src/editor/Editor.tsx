@@ -9,6 +9,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { edit, keysIn } from './flag';
 import { store, apply, applyMany, undo, publish, refresh, addUpload, pathsOf, keyToPath, read, fileObj, SITE, langFile } from './store';
 import { getAt, type Op, type Path } from './ops';
+import Details from './Details';
+import { pageFor } from '../lib/content';
 import { useLang, LANGS, localize, langOf } from '../lib/i18n';
 import { albums, programs, customPages, sections, pageKey, site, reports, awards, funders, partners, type Report, type SectionType } from '../lib/content';
 
@@ -57,6 +59,10 @@ async function addPdf(file: File, year: number): Promise<string> {
   return path;
 }
 
+/** Which tab of "Lists & details" fits the page being edited. */
+const detailsTab = (p: string) => (/\/about\/board/.test(p) ? 'board' : /\/about\/team/.test(p) ? 'team' : /\/about\/funders/.test(p) ? 'funders' : /\/about\/partners/.test(p) ? 'partners'
+  : /executive-director/.test(p) ? 'ed' : /\/news/.test(p) ? 'news' : 'contact');
+
 // ---------- shared bits ----------
 const btn = 'inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold sm:px-3.5 transition-colors disabled:opacity-40';
 function Modal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
@@ -77,13 +83,13 @@ const Field = ({ label, children, hint }: { label: string; children: React.React
 // ---------- the editor ----------
 export default function Editor() {
   useStore();
-  const { lang, base } = useLang();
+  const { lang, base, t } = useLang();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'edit' | 'browse'>('edit');
   const [sel, setSel] = useState<{ key: string; file: string; rect: DOMRect } | null>(null);
   const [photo, setPhoto] = useState<{ src: string; rect: DOMRect } | null>(null);
-  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu' | 'report' | 'slides' | 'award' | 'funder' | 'partner'>(null);
+  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu' | 'report' | 'slides' | 'award' | 'funder' | 'partner' | 'details' | 'hidden'>(null);
   const [sectionPage, setSectionPage] = useState('');
   const [busy, setBusy] = useState('');
   const [toast, setToast] = useState('');
@@ -196,7 +202,7 @@ export default function Editor() {
       }
     };
     edit.onPhoto = (src, el) => setPhoto({ src, rect: el.getBoundingClientRect() });
-    edit.onOpen = (name) => { if (name === 'slides') setModal('slides'); };
+    edit.onOpen = (name) => { if (name === 'slides') setModal('slides'); else if (name === 'details') setModal('details'); };
     return () => { edit.onAddSection = null; edit.onSection = null; edit.onReport = null; edit.onPhoto = null; edit.onOpen = null; };
   }, []);
 
@@ -264,6 +270,8 @@ export default function Editor() {
             <Choice icon="♥" title="A new funder or donor" text="Logo, name and website, on the Funders page and in the logo band." onClick={() => setModal('funder')} />
             <Choice icon="🤝" title="A new partner or sponsor" text="Logo, name and website, on the Partners page and in the logo band." onClick={() => setModal('partner')} />
             <Choice icon="🖼" title="Home page banner photos" text="Change, add, reorder or remove the big photos at the top of the home page." onClick={() => setModal('slides')} />
+            <Choice icon="☰" title="Lists & details" text="People (board, team, volunteers, Executive Director), phones, offices, email, social media, donation and booking links, funders, partners, news links." onClick={() => setModal('details')} />
+            <Choice icon="◌" title="Hide or show pages" text="Hide a page from the menus and from visitors, or show a hidden page again. Nothing is deleted." onClick={() => setModal('hidden')} />
             {custom && <Choice icon="✕" title="Delete this page" text="Removes this page you created." onClick={() => { setModal(null); deletePage(); }} />}
           </div>
           <p className="text-xs text-muted">Tip: click any text on the page to change it, hover a photo to replace it. Use “Browse” to move around the site.</p>
@@ -273,6 +281,8 @@ export default function Editor() {
       {modal === 'page' && <NewPage onClose={() => setModal(null)} onDone={(slug) => { setModal(null); navigate(localize(`/p/${slug}`, lang)); setToast('Page created. Click its texts to write them, then “+ Add” → a section.'); }} setBusy={setBusy} />}
       {modal === 'album' && <NewAlbum onClose={() => setModal(null)} onDone={(id) => { setModal(null); navigate(localize(`/events/${id}`, lang)); }} setBusy={setBusy} />}
       {modal === 'report' && <NewReport onClose={() => setModal(null)} onDone={() => { setModal(null); navigate(localize('/about/annual-reports', lang)); setToast('Report added at the top of Annual reports. Publish when ready: its cover picture is made automatically.'); }} />}
+      {(modal === 'details' || modal === 'hidden') && <Details start={modal === 'hidden' ? 'hidden' : detailsTab(base)} path={base} onClose={() => setModal(null)} setBusy={setBusy} addPhoto={addPhoto} pickFiles={pickFiles} Modal={Modal}
+        pageLabel={(p) => { const d = pageFor(p); return d ? String(t(d.title)).replace(/[\u200b-\u2064]/g, '') : p; }} />}
       {modal === 'slides' && <Slides onClose={() => setModal(null)} setBusy={setBusy} />}
       {(modal === 'award' || modal === 'funder' || modal === 'partner') && <NewItem kind={modal} onClose={() => setModal(null)} setBusy={setBusy} onDone={(path, msg) => { setModal(null); navigate(localize(path, lang)); setToast(msg); }} />}
       {modal === 'publish' && <Publish onClose={() => setModal(null)} onDone={(m) => { setModal(null); setToast(m); }} />}

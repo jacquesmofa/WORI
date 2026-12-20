@@ -215,4 +215,4 @@ html, body { overflow-x: clip; }
 .on-dark .bg-ink\/85 { background-color: rgb(255 255 255 / .88); }
 
 /* Hero introduction on a photo: a small frosted pane, so the photo can stay clear everywhere else */
-.hero-lead { width: fit-content; margin-inline-start: -.9rem; padding: .6rem .9rem; border-radius: 1.1rem; background: rgb(241 250 248 / .62); -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2); text-shadow: none !important; color: var(--color-ink) !important; }
+.hero-lead { width: fit-content; margin-inline-start: -.7rem; padding: .45rem .7rem; border-radius: 1rem; background: rgb(241 250 248 / .26); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); color: var(--color-ink) !important; font-weight: 500; text-shadow: 0 0 14px rgb(241 250 248 / 1), 0 0 6px rgb(241 250 248 / 1), 0 0 2px rgb(241 250 248 / 1) !important; }

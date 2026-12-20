@@ -12,6 +12,7 @@ import CustomPage from './pages/CustomPage';
 import Sections from './components/Sections';
 import { useLang } from './lib/i18n';
 import { useEditVersion, edit } from './editor/flag';
+import { isHidden } from './lib/content';
 
 // The visual editor exists only in the editor build (VITE_EDITOR=1); the public site never loads it.
 const EditorUI = import.meta.env.VITE_EDITOR ? lazy(() => import('./editor/Editor')) : null;
@@ -41,11 +42,14 @@ export default function Root() {
       <ScrollProgress />
       <Header />
       <main id="main" key={moved.current ? pathname : undefined} className={moved.current ? 'page-in' : undefined}>
+        {isHidden(base) && !edit.active ? <NotFound /> : <>
+        {isHidden(base) && <p data-editor-ui className="wrap mt-4 rounded-2xl bg-[#fdecea] p-4 font-bold text-[#9f2219]">This page is hidden: visitors see “page not found”. Use + Add → Hidden pages to show it again.</p>}
         <Routes>
           {PAGES.flatMap(([p, el]) => CODES.map((l) => <Route key={l + p} path={l === 'en' ? p || '/' : `/${l}${p}`} element={el} />))}
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Sections path={base} />
+        </>}
       </main>
       <Footer />
       {EditorUI && edit.active && <Suspense fallback={null}><EditorUI /></Suspense>}
