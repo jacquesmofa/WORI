@@ -29316,7 +29316,7 @@ content:
                         type: "string"
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
                       - name: "cards"
                         label: "Cards"
@@ -31181,7 +31181,7 @@ content:
                         type: "string"
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
                       - name: "cards"
                         label: "Cards"
@@ -31358,7 +31358,7 @@ content:
                         type: "string"
                       - name: "list"
                         label: "Bullet points"
-                        type: "string"
+                        type: "text"
                         list: true
               - name: "wellbeing"
                 label: "Wellbeing"
