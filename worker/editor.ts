@@ -29,6 +29,8 @@ interface Env {
 // The repository is public: an editor is stored by name and a fingerprint of their email (`id`), never the email itself.
 type Editor = { name: string; id?: string; email?: string; hash: string; created: string; active: boolean };
 const AUTHOR = { name: 'Jacques Mofa', email: '245858745+jacquesmofa@users.noreply.github.com' }; // every commit, whoever edits (the editor's name is in the message)
+/** Only first names appear in the public repository (list of editors, history of changes). */
+const first = (name: string) => name.trim().split(/\s+/)[0] || 'Editor';
 const idOf = (email: string) => sha256(`wori-editor:${email.trim().toLowerCase()}`);
 /** `who` is an email or an id (the session cookie holds the id). */
 const idMatch = async (e: Editor, who: string) => (e.id || (e.email ? await idOf(e.email) : '')) === (who.includes('@') ? await idOf(who) : who);
@@ -157,9 +159,9 @@ async function admin(req: Request, env: Env, url: URL): Promise<Response> {
         const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
         const id = await idOf(email);
         const others: Editor[] = [];
-        for (const e of list) if (!(await idMatch(e, email))) others.push(e.email ? { name: e.name, id: await idOf(e.email), hash: e.hash, created: e.created, active: e.active } : e);
-        others.push({ name, id, hash: await sha256(token), created: new Date().toISOString().slice(0, 10), active: true });
-        await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: others }, null, 1) + '\n' }], `Website editor: sign-in link for ${name}`, AUTHOR, head);
+        for (const e of list) if (!(await idMatch(e, email))) others.push(e.email ? { name: first(e.name), id: await idOf(e.email), hash: e.hash, created: e.created, active: e.active } : e);
+        others.push({ name: first(name), id, hash: await sha256(token), created: new Date().toISOString().slice(0, 10), active: true });
+        await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: others }, null, 1) + '\n' }], `Website editor: sign-in link for ${first(name)}`, AUTHOR, head);
         editorsCache = null;
         const link = `${url.origin}/edit/login?t=${token}`;
         note = `<div class="ok"><b>Sign-in link for ${esc(name)}</b> (send it privately, it works like a key; a new link replaces the old one):<br><a href="${esc(link)}">${esc(link)}</a></div>`;
@@ -232,7 +234,7 @@ async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { p
     }
     for (const u of uploads) files.push({ path: u.path, sha: u.sha });
     if (!files.length) return { commit: head, skipped, url: '' };
-    const msg = `Website editor: ${body.message?.trim() ? body.message.trim().slice(0, 120) : summarize(ops)} (by ${s.n})`;
+    const msg = `Website editor: ${body.message?.trim() ? body.message.trim().slice(0, 120) : summarize(ops)} (by ${first(s.n)})`;
     try {
       const c = await commitFiles(env, files, msg, AUTHOR, head);
       return { commit: c.sha, url: c.html_url, skipped };
