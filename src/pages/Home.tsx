@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LANGS, useLang, useSwitchLang, type Lang } from '../lib/i18n';
 import { yearText, site, programs, albums, awards, people, reports, funders, partners, num, GROUPS, egyptImage, sudanImage, news } from '../lib/content';
 import Photo from '../components/Photo';
+import { edit } from '../editor/flag';
 import Icon from '../components/Icon';
 import Slideshow, { useSlides } from '../components/Slideshow';
 import { ActBand, SwipeRow, GROUP_SOLID, CountUp } from '../components/Bits';
@@ -64,6 +65,7 @@ export default function Home() {
       <section className="on-dark relative isolate overflow-hidden bg-mist text-white" onMouseEnter={() => sh.setPaused(true)} onMouseLeave={() => sh.setPaused(false)} aria-roledescription="carousel" aria-label={t('home.galleryTitle')}>
         <Slideshow slides={slides} index={sh.i} onSwipe={sh.go} className="-z-10" />
         <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
+        {edit.active && <button type="button" data-editor-ui onClick={() => edit.onOpen?.('slides')} className="absolute end-4 top-4 z-10 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-lg ring-1 ring-line hover:bg-lagoon-soft">🖼 Banner photos</button>}
         <div aria-hidden className="pointer-events-none absolute -start-40 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-lagoon/25 blur-[110px]" />
         <div className="wrap flex min-h-[calc(100svh-7.5rem)] flex-col justify-end pb-24 pt-16 md:justify-center md:pb-36 lg:min-h-[44rem]">
           <p className="glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-white/90"><Icon name="pin" className="h-4 w-4 text-lime" />{t('home.kicker')}</p>
@@ -71,7 +73,7 @@ export default function Home() {
             <span key={w} className="word-in hero-word text-brand inline-block pb-1">{word.welcome}</span>
           </p>
           <h1 className="mt-3 max-w-3xl text-[2.4rem] drop-shadow-[0_2px_24px_rgb(0_0_0/.3)] sm:text-6xl lg:text-[4.5rem]">{t('home.title')}</h1>
-          <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{t('home.lead')}</p>
+          <p className="hero-lead mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{t('home.lead')}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to={to('/services')} className="btn btn-lagoon">{t('home.ctaPrograms')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
             <a href={site.booking} target="_blank" rel="noopener" className="btn btn-glass"><Icon name="calendar" className="h-4 w-4" />{t('ui.book')}</a>

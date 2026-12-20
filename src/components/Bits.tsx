@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { pageFor, titleOf, descOf, site } from '../lib/content';
 import Photo from './Photo';
+import { edit } from '../editor/flag';
 import Icon from './Icon';
 import { Hills } from './Chrome';
 
@@ -83,6 +84,9 @@ export function PageHero({ kicker, title, lead, image, crumbs, children }: { kic
     <section className="on-dark aurora text-white">
       {image && <Photo src={image} alt="" priority sizes="(orientation: portrait) 150vh, 100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
       {image && <div className="hero-shade absolute inset-0 -z-10" />}
+      {edit.active && image && (
+        <button type="button" data-editor-ui onClick={(e) => edit.onPhoto?.(image, e.currentTarget)} className="keep-dark absolute end-4 top-4 z-10 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-lg ring-1 ring-line hover:bg-lagoon-soft">⟳ Change header photo</button>
+      )}
       {!image && <div aria-hidden className="contours-light absolute inset-0 -z-10" />}
       <div className="wrap relative pb-4 pt-10 lg:pt-16">
         {crumbs && (
@@ -93,7 +97,7 @@ export function PageHero({ kicker, title, lead, image, crumbs, children }: { kic
         )}
         {kicker && <p className="kicker">{kicker}</p>}
         <h1 className="mt-4 max-w-4xl text-4xl drop-shadow-[0_2px_24px_rgb(0_0_0/.25)] sm:text-5xl lg:text-[4.1rem]">{title}</h1>
-        {lead && <p className="mt-5 max-w-2xl text-lg text-white/85">{lead}</p>}
+        {lead && <p className={`mt-5 max-w-2xl text-lg text-white/85 ${image ? 'hero-lead' : ''}`}>{lead}</p>}
         {children}
       </div>
       <Hills tone="paper" className="relative mt-8" />

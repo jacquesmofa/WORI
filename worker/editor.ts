@@ -16,7 +16,7 @@
  *   REPO           variable (default jacquesmofa/WORI), BRANCH (default main)
  * Editors are listed in editor/editors.json in the repository (only a fingerprint of each link is stored).
  */
-import { applyOp, mirrorForLanguage, remapMemory, formatLike, summarize, type Op } from '../src/editor/ops';
+import { applyOp, formatLike, summarize, type Op } from '../src/editor/ops';
 
 interface Env {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
@@ -26,7 +26,12 @@ interface Env {
   REPO?: string;
   BRANCH?: string;
 }
-type Editor = { name: string; email: string; hash: string; created: string; active: boolean };
+// The repository is public: an editor is stored by name and a fingerprint of their email (`id`), never the email itself.
+type Editor = { name: string; id?: string; email?: string; hash: string; created: string; active: boolean };
+const AUTHOR = { name: 'Jacques Mofa', email: '245858745+jacquesmofa@users.noreply.github.com' }; // every commit, whoever edits (the editor's name is in the message)
+const idOf = (email: string) => sha256(`wori-editor:${email.trim().toLowerCase()}`);
+/** `who` is an email or an id (the session cookie holds the id). */
+const idMatch = async (e: Editor, who: string) => (e.id || (e.email ? await idOf(e.email) : '')) === (who.includes('@') ? await idOf(who) : who);
 type Session = { n: string; e: string; adm?: boolean; x: number };
 
 const ALLOWED = /^(src\/content\/(site|languages)\.json|src\/content\/i18n\/[\w-]+\.json)$/;
@@ -75,11 +80,12 @@ function gh(env: Env) {
 }
 
 /** One commit with many files (text or base64), on top of the latest branch head. */
-async function commitFiles(env: Env, files: { path: string; text?: string; base64?: string }[], message: string, author: { name: string; email: string }, head: string) {
+async function commitFiles(env: Env, files: { path: string; text?: string; base64?: string; sha?: string }[], message: string, author: { name: string; email: string }, head: string) {
   const g = gh(env);
   const commit = await g.j<{ tree: { sha: string } }>(`/git/commits/${head}`);
   const tree = [];
   for (const f of files) {
+    if (f.sha) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: f.sha }); continue; }
     const blob = await g.j<{ sha: string }>('/git/blobs', { method: 'POST', body: JSON.stringify(f.base64 !== undefined ? { content: f.base64, encoding: 'base64' } : { content: utf8ToB64(f.text!), encoding: 'base64' }) });
     tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
   }
@@ -111,7 +117,8 @@ async function session(req: Request, env: Env): Promise<Session | null> {
   const s = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))) as Session;
   if (s.x < Date.now()) return null;
   if (!s.adm) {
-    const ok = (await editors(env)).some((e) => e.active && e.email === s.e);
+    let ok = false;
+    for (const e of await editors(env)) if (e.active && await idMatch(e, s.e)) { ok = true; break; }
     if (!ok) return null; // link revoked
   }
   return s;
@@ -148,52 +155,61 @@ async function admin(req: Request, env: Env, url: URL): Promise<Response> {
       const email = String(f.get('email') || '').trim().toLowerCase().slice(0, 120);
       if (name && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
         const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
-        const others = list.filter((e) => e.email !== email);
-        others.push({ name, email, hash: await sha256(token), created: new Date().toISOString().slice(0, 10), active: true });
-        await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: others }, null, 1) + '\n' }], `Website editor: sign-in link for ${name}`, { name: 'WORI editor', email: 'editor@wadikajaorganization.org' }, head);
+        const id = await idOf(email);
+        const others: Editor[] = [];
+        for (const e of list) if (!(await idMatch(e, email))) others.push(e.email ? { name: e.name, id: await idOf(e.email), hash: e.hash, created: e.created, active: e.active } : e);
+        others.push({ name, id, hash: await sha256(token), created: new Date().toISOString().slice(0, 10), active: true });
+        await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: others }, null, 1) + '\n' }], `Website editor: sign-in link for ${name}`, AUTHOR, head);
         editorsCache = null;
         const link = `${url.origin}/edit/login?t=${token}`;
         note = `<div class="ok"><b>Sign-in link for ${esc(name)}</b> (send it privately, it works like a key; a new link replaces the old one):<br><a href="${esc(link)}">${esc(link)}</a></div>`;
       } else note = '<p class="m">Please give a name and a valid email.</p>';
     }
     if (action === 'revoke') {
-      const email = String(f.get('email'));
-      const next = list.map((e) => (e.email === email ? { ...e, active: false } : e));
-      await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: next }, null, 1) + '\n' }], `Website editor: link removed for ${email}`, { name: 'WORI editor', email: 'editor@wadikajaorganization.org' }, head);
+      const id = String(f.get('id'));
+      const gone = list.find((e) => (e.id || e.email) === id);
+      const next: Editor[] = [];
+      for (const e of list) { const clean = e.email ? { name: e.name, id: await idOf(e.email), hash: e.hash, created: e.created, active: e.active } : e; next.push((e.id || e.email) === id ? { ...clean, active: false } : clean); }
+      await commitFiles(env, [{ path: 'editor/editors.json', text: JSON.stringify({ editors: next }, null, 1) + '\n' }], `Website editor: link removed for ${gone?.name ?? 'an editor'}`, AUTHOR, head);
       editorsCache = null;
-      note = `<p class="ok">${esc(email)} can no longer edit.</p>`;
+      note = `<p class="ok">${esc(gone?.name ?? 'This editor')} can no longer edit.</p>`;
     }
   }
   const list = await editors(env, true);
-  const rows = list.filter((e) => e.active).map((e) => `<tr><td>${esc(e.name)}</td><td>${esc(e.email)}</td><td class="m">${e.created}</td><td><form method="post" onsubmit="return confirm('Remove access?')"><input type="hidden" name="action" value="revoke"><input type="hidden" name="email" value="${esc(e.email)}"><button style="padding:6px 12px;background:#b3261e">Remove</button></form></td></tr>`).join('');
+  const rows = list.filter((e) => e.active).map((e) => `<tr><td>${esc(e.name)}</td><td class="m">since ${e.created}</td><td><form method="post" onsubmit="return confirm('Remove access?')"><input type="hidden" name="action" value="revoke"><input type="hidden" name="id" value="${esc(e.id || e.email || '')}"><button style="padding:6px 12px;background:#b3261e">Remove</button></form></td></tr>`).join('');
   return page('Admin', `<h1>Editors</h1>${note}<table>${rows || '<tr><td class="m">No editors yet.</td></tr>'}</table>
 <h2 style="font-size:18px;margin-top:28px">Add an editor</h2><form method="post"><input type="hidden" name="action" value="invite"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><button>Create sign-in link</button></form>
 <p class="m" style="margin-top:24px"><a href="/">Open the editor</a> · <a href="/edit/logout">Sign out</a></p>`);
 }
 
 // ---------- publish ----------
-async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { path: string; data: string }[]; message?: string }) {
+// Cloudflare's free plan gives each request very little computing time, so heavy work is split:
+//  - each photo or PDF is sent on its own (/api/editor/upload) and stored on GitHub straight away (a "blob");
+//  - when English lists change shape (an item added, moved or removed), only English is changed here and the
+//    change is noted in editor/pending-ops.json: the website robot (GitHub Actions) mirrors it into the 21 other
+//    languages and the translation memory a minute later (scripts/apply-pending-ops.mjs).
+const PENDING = 'editor/pending-ops.json';
+const bad = (msg: string, status = 400) => Object.assign(new Error(msg), { status });
+
+async function uploadBlob(env: Env, body: { path: string; data: string }) {
+  if (!UPLOAD.test(body.path ?? '')) throw bad(`Bad file name: ${body.path}`);
+  if (typeof body.data !== 'string' || body.data.length > (body.path.endsWith('.pdf') ? 42_000_000 : 8_000_000)) throw bad('This file is too large', 413);
+  const blob = await gh(env).j<{ sha: string }>('/git/blobs', { method: 'POST', body: JSON.stringify({ content: body.data, encoding: 'base64' }) });
+  return { sha: blob.sha };
+}
+
+async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { path: string; sha: string }[]; message?: string }) {
   const ops = body.ops ?? [];
   const uploads = body.uploads ?? [];
-  if (!Array.isArray(ops) || ops.length > 2000) throw Object.assign(new Error('Too many changes at once'), { status: 400 });
-  for (const o of ops) if (!ALLOWED.test(o.file)) throw Object.assign(new Error(`Not editable: ${o.file}`), { status: 400 });
-  for (const u of uploads) {
-    if (!UPLOAD.test(u.path)) throw Object.assign(new Error(`Bad photo name: ${u.path}`), { status: 400 });
-    if (u.data.length > (u.path.endsWith('.pdf') ? 42_000_000 : 8_000_000)) throw Object.assign(new Error('A file is too large'), { status: 413 });
-  }
+  if (!Array.isArray(ops) || ops.length > 2000) throw bad('Too many changes at once');
+  for (const o of ops) if (!ALLOWED.test(o.file)) throw bad(`Not editable: ${o.file}`);
+  for (const u of uploads) if (!UPLOAD.test(u.path) || !/^[0-9a-f]{40}$/.test(u.sha)) throw bad(`Bad file: ${u.path}`);
   const g = gh(env);
   const enFile = 'src/content/i18n/en.json';
   const structural = ops.filter((o) => o.file === enFile && o.op !== 'set');
   for (let attempt = 0; attempt < 4; attempt++) {
     const head = (await g.j<{ object: { sha: string } }>(`/git/ref/heads/${g.branch}`)).object.sha;
-    // files to load: those edited + (if English lists changed shape) every language file and the robot's memory
     const paths = new Set(ops.map((o) => o.file));
-    let langs: string[] = [];
-    if (structural.length) {
-      const l = JSON.parse((await g.raw('src/content/languages.json', head)) || '{"languages":[]}').languages as { code: string }[];
-      langs = l.map((x) => x.code).filter((c) => c !== 'en');
-      langs.forEach((c) => paths.add(`src/content/i18n/${c}.json`));
-    }
     const texts: Record<string, string> = {};
     const data: Record<string, Record<string, unknown>> = {};
     for (const p of paths) {
@@ -201,27 +217,24 @@ async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { p
       texts[p] = t ?? '{}';
       data[p] = JSON.parse(texts[p]);
     }
-    let memText: string | null = null, memory: Record<string, Record<string, unknown>> | null = null;
-    if (structural.length) { memText = await g.raw('translations/memory.json', head); memory = memText ? JSON.parse(memText) : null; }
     let skipped = 0;
-    for (const o of ops) {
-      if (!applyOp(data[o.file], o)) skipped++;
-      if (o.file === enFile && o.op !== 'set') {
-        for (const c of langs) { const m = mirrorForLanguage(o, `src/content/i18n/${c}.json`); if (m) applyOp(data[m.file], m); }
-        if (memory) remapMemory(memory, o);
-      }
-    }
-    const files: { path: string; text?: string; base64?: string }[] = [];
+    for (const o of ops) if (!applyOp(data[o.file], o)) skipped++;
+    const files: { path: string; text?: string; sha?: string }[] = [];
     for (const p of paths) {
       const out = formatLike(texts[p], data[p]);
       if (out !== texts[p]) files.push({ path: p, text: out });
     }
-    if (memory && memText) files.push({ path: 'translations/memory.json', text: JSON.stringify(memory) + '\n' });
-    for (const u of uploads) files.push({ path: u.path, base64: u.data });
+    if (structural.length) {
+      const prev = await g.raw(PENDING, head);
+      const pending = prev ? (JSON.parse(prev) as { ops: Op[] }) : { ops: [] };
+      pending.ops.push(...structural);
+      files.push({ path: PENDING, text: JSON.stringify(pending) + '\n' });
+    }
+    for (const u of uploads) files.push({ path: u.path, sha: u.sha });
     if (!files.length) return { commit: head, skipped, url: '' };
     const msg = `Website editor: ${body.message?.trim() ? body.message.trim().slice(0, 120) : summarize(ops)} (by ${s.n})`;
     try {
-      const c = await commitFiles(env, files, msg, { name: s.n, email: s.adm ? 'editor@wadikajaorganization.org' : s.e }, head);
+      const c = await commitFiles(env, files, msg, AUTHOR, head);
       return { commit: c.sha, url: c.html_url, skipped };
     } catch (e) {
       if ((e as { status?: number }).status === 422 && attempt < 3) continue; // someone else saved meanwhile: redo on the newest version
@@ -248,7 +261,7 @@ export default {
         const h = await sha256(t);
         const e = (await editors(env, true)).find((x) => x.active && same(x.hash, h));
         if (!e || !env.ADMIN_KEY) return page('Sign in', `<h1>This link does not work</h1><p class="m">It may have been replaced or removed. Ask the administrator for a new one.</p>`);
-        return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': await makeCookie(env, { n: e.name, e: e.email, x: Date.now() + 30 * 86400_000 }) } });
+        return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': await makeCookie(env, { n: e.name, e: e.id || await idOf(e.email || ''), x: Date.now() + 30 * 86400_000 }) } });
       }
       if (p === '/edit/logout') return new Response(null, { status: 303, headers: { location: '/edit', 'set-cookie': 'wori_ed=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' } });
       if (p === '/edit/admin') return admin(req, env, url);
@@ -258,7 +271,7 @@ export default {
         const s = await session(req, env);
         if (!s) return json({ error: 'Please sign in again with your link.' }, 401);
         if (req.method !== 'GET' && (req.headers.get('x-wori-editor') !== '1' || !(req.headers.get('content-type') || '').includes('application/json'))) return json({ error: 'Bad request' }, 400);
-        if (p === '/api/editor/me') return json({ name: s.n, email: s.e, admin: !!s.adm });
+        if (p === '/api/editor/me') return json({ name: s.n, admin: !!s.adm });
         if (p === '/api/editor/files') {
           const list = (url.searchParams.get('paths') || '').split(',').filter((x) => ALLOWED.test(x)).slice(0, 10);
           const g = gh(env);
@@ -266,6 +279,7 @@ export default {
           for (const f of list) { const t = await g.raw(f); if (t !== null) out[f] = t; }
           return json(out);
         }
+        if (p === '/api/editor/upload' && req.method === 'POST') return json(await uploadBlob(env, await req.json()));
         if (p === '/api/editor/publish' && req.method === 'POST') return json(await publishOps(env, s, await req.json()));
         return json({ error: 'Not found' }, 404);
       }

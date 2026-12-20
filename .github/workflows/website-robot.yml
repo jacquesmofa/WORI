@@ -13,6 +13,7 @@ on:
       - 'src/content/languages.json'
       - 'public/media/uploads/**'
       - 'public/media/reports/**'
+      - 'editor/pending-ops.json'
   schedule:
     - cron: '23 9 * * *' # every day: finishes anything the free service could not do yet (daily limit)
   workflow_dispatch:
@@ -53,6 +54,10 @@ jobs:
           SAMPLE_CODES: ${{ inputs.codes }}
         run: node scripts/translate-sync.mjs --sample
 
+      - name: Copy list changes from the visual editor into every language
+        if: ${{ !inputs.sample }}
+        run: node --experimental-strip-types scripts/apply-pending-ops.mjs
+
       - name: Translate changed English text into every language
         if: ${{ !inputs.sample }}
         env:
@@ -83,7 +88,7 @@ jobs:
         run: |
           git config user.name "Jacques Mofa"
           git config user.email "245858745+jacquesmofa@users.noreply.github.com"
-          git add -A src/content public/media/uploads public/media/reports translations .pages.yml
+          git add -A src/content public/media/uploads public/media/reports translations editor/pending-ops.json .pages.yml
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
           git commit -m "Translations and photos updated"
           git pull --rebase origin main

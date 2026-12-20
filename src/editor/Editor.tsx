@@ -10,7 +10,7 @@ import { edit, keysIn } from './flag';
 import { store, apply, applyMany, undo, publish, refresh, addUpload, pathsOf, keyToPath, read, fileObj, SITE, langFile } from './store';
 import { getAt, type Op, type Path } from './ops';
 import { useLang, LANGS, localize, langOf } from '../lib/i18n';
-import { albums, programs, customPages, sections, pageKey, site, reports, type Report, type SectionType } from '../lib/content';
+import { albums, programs, customPages, sections, pageKey, site, reports, awards, funders, partners, type Report, type SectionType } from '../lib/content';
 
 const useStore = () => useSyncExternalStore((l) => { store.listeners.add(l); return () => store.listeners.delete(l); }, () => store.entries.length + store.uploads.length * 1000);
 
@@ -83,7 +83,7 @@ export default function Editor() {
   const [mode, setMode] = useState<'edit' | 'browse'>('edit');
   const [sel, setSel] = useState<{ key: string; file: string; rect: DOMRect } | null>(null);
   const [photo, setPhoto] = useState<{ src: string; rect: DOMRect } | null>(null);
-  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu' | 'report'>(null);
+  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu' | 'report' | 'slides' | 'award' | 'funder' | 'partner'>(null);
   const [sectionPage, setSectionPage] = useState('');
   const [busy, setBusy] = useState('');
   const [toast, setToast] = useState('');
@@ -122,7 +122,12 @@ export default function Editor() {
       document.querySelectorAll('[data-ed-hover]').forEach((x) => x.removeAttribute('data-ed-hover'));
       const t = e.target as HTMLElement;
       if (t.closest('[data-editor-ui]')) return;
-      if (t.tagName === 'IMG' && t.dataset.src) { setPhoto({ src: t.dataset.src, rect: t.getBoundingClientRect() }); return; }
+      if (t.tagName === 'IMG') {
+        // photos and logos of the site (any picture under /media/, whether or not it uses the Photo component)
+        const raw = t.dataset.src || new URL((t as HTMLImageElement).currentSrc || (t as HTMLImageElement).src, location.href).pathname;
+        const src = raw.replace(/-sm\.webp$/, '.webp');
+        if (src.startsWith('/media/') && !src.startsWith('/media/brand/')) { setPhoto({ src: pathsOf(src).length ? src : raw, rect: t.getBoundingClientRect() }); return; }
+      }
       const k = keysIn(t.textContent ?? '');
       if (k.length && (t.textContent ?? '').length < 600) t.setAttribute('data-ed-hover', '');
     };
@@ -190,7 +195,9 @@ export default function Editor() {
         } catch (e) { alert((e as Error).message); }
       }
     };
-    return () => { edit.onAddSection = null; edit.onSection = null; edit.onReport = null; };
+    edit.onPhoto = (src, el) => setPhoto({ src, rect: el.getBoundingClientRect() });
+    edit.onOpen = (name) => { if (name === 'slides') setModal('slides'); };
+    return () => { edit.onAddSection = null; edit.onSection = null; edit.onReport = null; edit.onPhoto = null; edit.onOpen = null; };
   }, []);
 
   // page context: what can be added here
@@ -253,6 +260,10 @@ export default function Editor() {
             <Choice icon="❐" title="A new page" text="A new page with its own address, shown in the menu you choose." onClick={() => setModal('page')} />
             <Choice icon="◫" title="A new photo album" text="A new album in Events & gallery." onClick={() => setModal('album')} />
             <Choice icon="▥" title="A new annual report" text="Upload the PDF: it appears first in Annual reports, with its cover made automatically." onClick={() => setModal('report')} />
+            <Choice icon="🏅" title="A new award or certificate" text="With a photo of the certificate: it appears first in Awards & recognition." onClick={() => setModal('award')} />
+            <Choice icon="♥" title="A new funder or donor" text="Logo, name and website, on the Funders page and in the logo band." onClick={() => setModal('funder')} />
+            <Choice icon="🤝" title="A new partner or sponsor" text="Logo, name and website, on the Partners page and in the logo band." onClick={() => setModal('partner')} />
+            <Choice icon="🖼" title="Home page banner photos" text="Change, add, reorder or remove the big photos at the top of the home page." onClick={() => setModal('slides')} />
             {custom && <Choice icon="✕" title="Delete this page" text="Removes this page you created." onClick={() => { setModal(null); deletePage(); }} />}
           </div>
           <p className="text-xs text-muted">Tip: click any text on the page to change it, hover a photo to replace it. Use “Browse” to move around the site.</p>
@@ -262,6 +273,8 @@ export default function Editor() {
       {modal === 'page' && <NewPage onClose={() => setModal(null)} onDone={(slug) => { setModal(null); navigate(localize(`/p/${slug}`, lang)); setToast('Page created. Click its texts to write them, then “+ Add” → a section.'); }} setBusy={setBusy} />}
       {modal === 'album' && <NewAlbum onClose={() => setModal(null)} onDone={(id) => { setModal(null); navigate(localize(`/events/${id}`, lang)); }} setBusy={setBusy} />}
       {modal === 'report' && <NewReport onClose={() => setModal(null)} onDone={() => { setModal(null); navigate(localize('/about/annual-reports', lang)); setToast('Report added at the top of Annual reports. Publish when ready: its cover picture is made automatically.'); }} />}
+      {modal === 'slides' && <Slides onClose={() => setModal(null)} setBusy={setBusy} />}
+      {(modal === 'award' || modal === 'funder' || modal === 'partner') && <NewItem kind={modal} onClose={() => setModal(null)} setBusy={setBusy} onDone={(path, msg) => { setModal(null); navigate(localize(path, lang)); setToast(msg); }} />}
       {modal === 'publish' && <Publish onClose={() => setModal(null)} onDone={(m) => { setModal(null); setToast(m); }} />}
     </div>
   );
@@ -332,7 +345,8 @@ function PhotoTools({ src, rect, onDone, setBusy }: { src: string; rect: DOMRect
   const places = useMemo(() => pathsOf(src), [src]);
   if (rect.width < 60 || rect.height < 40) return null;
   // the photo is in a list of photos (album, program, gallery)? then it can move or be removed
-  const inList = places.find((p) => p[p.length - 2] === 'photos' && typeof p[p.length - 1] === 'number');
+  const onAlbumIndex = /\/events\/?$/.test(location.pathname); // album cards: the tools act on the album itself
+  const inList = onAlbumIndex ? undefined : places.find((p) => p[p.length - 2] === 'photos' && typeof p[p.length - 1] === 'number');
   const listPath = inList?.slice(0, -1);
   const idx = inList ? (inList[inList.length - 1] as number) : -1;
   const albumPath = inList && inList[0] === 'albums' ? inList.slice(0, 2) : null;
@@ -349,14 +363,127 @@ function PhotoTools({ src, rect, onDone, setBusy }: { src: string; rect: DOMRect
     applyMany(places.map((path) => ({ file: SITE, op: 'set', path, value: p })));
     onDone('Photo replaced everywhere it was used. Publish when ready.');
   };
+  // the photo is the picture of one item (award, funder, partner, album, banner photo)? then the item can move or be removed
+  const items = inList ? [] : places.filter((p) => typeof p[p.length - 2] === 'number' && ['image', 'logo', 'cover'].includes(p[p.length - 1] as string));
+  // the same picture can be used in several places: act on the list this page is about
+  const want = /\/events\/?$/.test(location.pathname) ? 'albums' : /\/about\/awards/.test(location.pathname) ? 'awards' : /\/about\/funders/.test(location.pathname) ? 'funders' : /\/about\/partners/.test(location.pathname) ? 'partners' : 'site';
+  const item = items.find((p) => p[0] === want) ?? items[0];
+  const itemList = item?.slice(0, -2);
+  const itemIdx = item ? (item[item.length - 2] as number) : -1;
+  const kind = !itemList ? '' : itemList[0] === 'awards' ? 'award' : itemList[0] === 'funders' ? 'funder' : itemList[0] === 'partners' ? 'partner' : itemList[0] === 'albums' ? 'album' : itemList[1] === 'slides' ? 'banner photo' : '';
+  const itemLen = itemList ? ((getAt(fileObj(SITE), itemList) as unknown[])?.length ?? 0) : 0;
+  const removeItem = () => {
+    if (!itemList || !kind || !confirm(`Remove this ${kind} from the website?`)) return;
+    const it = (getAt(fileObj(SITE), itemList) as { id?: string }[])[itemIdx];
+    const en = langFile('en');
+    const text: Op[] = !it?.id ? [] : kind === 'award' ? [{ file: en, op: 'delete', path: ['awards', 'items', it.id] }] : kind === 'funder' ? [{ file: en, op: 'delete', path: ['funders', it.id] }] : kind === 'album' ? [{ file: en, op: 'delete', path: ['events', 'albums', it.id] }] : kind === 'banner photo' ? [{ file: en, op: 'delete', path: ['home', 'slides', it.id] }] : [];
+    applyMany([{ file: SITE, op: 'remove', path: itemList, index: itemIdx }, ...text]);
+    onDone(`The ${kind} was removed. Publish when ready (Undo brings it back).`);
+  };
   return (
-    <div data-editor-ui className="fixed z-[140] flex max-w-[90vw] flex-wrap gap-1.5" style={{ top, left }} onMouseLeave={() => {}}>
+    <div data-editor-ui className="fixed z-[140] flex max-w-[90vw] flex-wrap gap-1.5" style={{ top, left }}>
       <button type="button" className={b} onClick={replace}>⟳ Change photo</button>
-      {listPath && <button type="button" className={b} disabled={idx === 0} onClick={() => { apply({ file: SITE, op: 'move', path: listPath, from: idx, to: idx - 1 }); onDone(); }}>←</button>}
-      {listPath && <button type="button" className={b} disabled={idx >= len - 1} onClick={() => { apply({ file: SITE, op: 'move', path: listPath, from: idx, to: idx + 1 }); onDone(); }}>→</button>}
-      {albumPath && <button type="button" className={b} onClick={() => { apply({ file: SITE, op: 'set', path: [...albumPath, 'cover'], value: src }); onDone('Album cover changed.'); }}>★ Cover</button>}
-      {listPath && <button type="button" className={`${b} text-[#9f2219]`} disabled={len < 2} onClick={() => { apply({ file: SITE, op: 'remove', path: listPath, index: idx }); onDone('Photo removed.'); }}>✕</button>}
+      {listPath && <button type="button" className={b} title="Show this photo earlier in the list" disabled={idx === 0} onClick={() => { apply({ file: SITE, op: 'move', path: listPath, from: idx, to: idx - 1 }); onDone(); }}>← Earlier</button>}
+      {listPath && <button type="button" className={b} title="Show this photo later in the list" disabled={idx >= len - 1} onClick={() => { apply({ file: SITE, op: 'move', path: listPath, from: idx, to: idx + 1 }); onDone(); }}>Later →</button>}
+      {albumPath && <button type="button" className={b} title="Use this photo as the album's cover picture" onClick={() => { apply({ file: SITE, op: 'set', path: [...albumPath, 'cover'], value: src }); onDone('Album cover changed.'); }}>★ Make cover</button>}
+      {listPath && <button type="button" className={`${b} text-[#9f2219]`} disabled={len < 2} onClick={() => { apply({ file: SITE, op: 'remove', path: listPath, index: idx }); onDone('Photo removed. Publish when ready (Undo brings it back).'); }}>✕ Remove photo</button>}
+      {kind && <button type="button" className={b} title={`Show this ${kind} earlier`} disabled={itemIdx === 0} onClick={() => { apply({ file: SITE, op: 'move', path: itemList!, from: itemIdx, to: itemIdx - 1 }); onDone(); }}>← Earlier</button>}
+      {kind && <button type="button" className={b} title={`Show this ${kind} later`} disabled={itemIdx >= itemLen - 1} onClick={() => { apply({ file: SITE, op: 'move', path: itemList!, from: itemIdx, to: itemIdx + 1 }); onDone(); }}>Later →</button>}
+      {kind && <button type="button" className={`${b} text-[#9f2219]`} disabled={itemLen < 2} onClick={removeItem}>✕ Remove {kind}</button>}
     </div>
+  );
+}
+
+// ---------- home page banner photos ----------
+function Slides({ onClose, setBusy }: { onClose: () => void; setBusy: (s: string) => void }) {
+  useStore();
+  const list = site.slides as { id: string; image: string; album?: string }[];
+  const en = fileObj(langFile('en')) as { home: { slides: Record<string, string> } };
+  const P = ['site', 'slides'];
+  const change = async (i: number) => {
+    const [f] = await pickFiles(false); if (!f) return;
+    setBusy('Preparing photo…'); const img = await addPhoto(f, 'banner'); setBusy('');
+    apply({ file: SITE, op: 'set', path: [...P, i, 'image'], value: img });
+  };
+  const add = async () => {
+    const [f] = await pickFiles(false); if (!f) return;
+    setBusy('Preparing photo…'); const img = await addPhoto(f, 'banner'); setBusy('');
+    const id = uid('b');
+    applyMany([{ file: SITE, op: 'insert', path: P, index: 0, value: { id, image: img } }, { file: langFile('en'), op: 'set', path: ['home', 'slides', id], value: 'A short caption for this photo' }]);
+  };
+  const b = `${btn} bg-mist ring-1 ring-line hover:bg-lagoon-soft`;
+  return (
+    <Modal title="Home page banner photos" onClose={onClose}>
+      <p className="text-sm text-muted">They change every few seconds at the top of the home page, in this order. Wide photos of real WORI moments work best. The caption appears under the buttons and is translated automatically.</p>
+      <button type="button" onClick={add} className={`${btn} w-full bg-ink py-3 text-white`}>+ Add a banner photo</button>
+      <ul className="space-y-3">
+        {list.map((sl, i) => (
+          <li key={sl.id} className="rounded-2xl bg-white p-3 ring-1 ring-line">
+            <div className="flex gap-3">
+              <img src={edit.previews[sl.image] ?? sl.image} alt="" className="h-20 w-32 shrink-0 rounded-xl object-cover" />
+              <textarea rows={3} className="w-full rounded-xl bg-mist p-2 text-sm ring-1 ring-line" value={en.home.slides[sl.id] ?? ''} onChange={(e) => apply({ file: langFile('en'), op: 'set', path: ['home', 'slides', sl.id], value: e.target.value })} />
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <button type="button" className={b} onClick={() => change(i)}>⟳ Change photo</button>
+              <button type="button" className={b} disabled={i === 0} onClick={() => apply({ file: SITE, op: 'move', path: P, from: i, to: i - 1 })}>↑ Earlier</button>
+              <button type="button" className={b} disabled={i === list.length - 1} onClick={() => apply({ file: SITE, op: 'move', path: P, from: i, to: i + 1 })}>↓ Later</button>
+              <button type="button" className={`${b} text-[#9f2219]`} disabled={list.length < 2} onClick={() => applyMany([{ file: SITE, op: 'remove', path: P, index: i }, { file: langFile('en'), op: 'delete', path: ['home', 'slides', sl.id] }])}>✕ Remove</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button type="button" onClick={onClose} className={`${btn} w-full bg-mist py-3 ring-1 ring-line`}>Done</button>
+    </Modal>
+  );
+}
+
+// ---------- a new award, funder or partner ----------
+function NewItem({ kind, onClose, onDone, setBusy }: { kind: 'award' | 'funder' | 'partner'; onClose: () => void; onDone: (path: string, msg: string) => void; setBusy: (s: string) => void }) {
+  const [name, setName] = useState('');
+  const [by, setBy] = useState('');
+  const [text, setText] = useState('');
+  const [url, setUrl] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+  const [err, setErr] = useState('');
+  const ok = name.trim() && file;
+  const create = async () => {
+    if (!ok) return;
+    const link = url.trim() && !/^https?:\/\//.test(url.trim()) ? `https://${url.trim()}` : url.trim();
+    try {
+      setBusy('Preparing picture…');
+      const img = await addPhoto(file!, slugify(name));
+      setBusy('');
+      let id = slugify(name).slice(0, 24);
+      const taken = (list: { id?: string }[]) => list.some((x) => x.id === id);
+      const en = langFile('en');
+      if (kind === 'award') {
+        for (let i = 2; taken(awards); i++) id = `${slugify(name).slice(0, 22)}-${i}`;
+        applyMany([{ file: SITE, op: 'insert', path: ['awards'], index: 0, value: { id, image: img } }, { file: en, op: 'set', path: ['awards', 'items', id], value: { t: name.trim(), o: by.trim(), d: text.trim() } }]);
+        onDone('/about/awards', 'Award added at the top of Awards & recognition. Publish when ready.');
+      } else if (kind === 'funder') {
+        for (let i = 2; taken(funders); i++) id = `${slugify(name).slice(0, 22)}-${i}`;
+        applyMany([{ file: SITE, op: 'insert', path: ['funders'], index: 9999, value: { id, name: name.trim(), url: link, logo: img } }, { file: en, op: 'set', path: ['funders', id], value: text.trim() || 'Funder' }]);
+        onDone('/about/funders', 'Funder added. Publish when ready.');
+      } else {
+        applyMany([{ file: SITE, op: 'insert', path: ['partners'], index: 9999, value: { name: name.trim(), url: link, logo: img } }]);
+        onDone('/about/partners', 'Partner added. Publish when ready.');
+      }
+    } catch (e) { setBusy(''); setErr((e as Error).message); }
+  };
+  const input = 'mt-1 block w-full rounded-xl bg-mist p-3 font-normal ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-lagoon-deep';
+  const T = { award: 'New award or certificate', funder: 'New funder or donor', partner: 'New partner or sponsor' }[kind];
+  return (
+    <Modal title={T} onClose={onClose}>
+      <Field label={kind === 'award' ? 'Name of the award' : 'Name of the organization'}><input className={input} value={name} onChange={(e) => setName(e.target.value)} autoFocus /></Field>
+      {kind === 'award' && <Field label="Given by · year" hint="e.g. City of Toronto · 2027"><input className={input} value={by} onChange={(e) => setBy(e.target.value)} /></Field>}
+      {kind !== 'partner' && <Field label={kind === 'award' ? 'A few words about it' : 'What they support (one short line)'} hint="Optional. Translated automatically."><textarea className={input} rows={3} value={text} onChange={(e) => setText(e.target.value)} /></Field>}
+      {kind !== 'award' && <Field label="Website" hint="Optional."><input className={input} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></Field>}
+      <Field label={kind === 'award' ? 'Photo of the certificate or award' : 'Logo'} hint="A phone photo is fine: it is made smaller automatically.">
+        <input type="file" accept="image/*" className="mt-1 block text-sm font-normal" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      </Field>
+      {err && <p className="rounded-xl bg-[#fdecea] p-3 text-sm text-[#9f2219]">{err}</p>}
+      <button type="button" disabled={!ok} onClick={create} className={`${btn} w-full bg-ink py-3 text-white`}>Add</button>
+    </Modal>
   );
 }
 
@@ -534,12 +661,13 @@ function Publish({ onClose, onDone }: { onClose: () => void; onDone: (msg: strin
   const [note, setNote] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
   const [err, setErr] = useState('');
+  const [prog, setProg] = useState('');
   const n = store.entries.length;
   const photos = store.uploads.filter((u) => !u.path.endsWith('-sm.webp')).length;
   const go = async () => {
     setState('sending');
     try {
-      await publish(note.trim());
+      await publish(note.trim(), (d, t) => setProg(t ? `Sending files ${Math.min(d + 1, t)} of ${t}…` : ''));
       onDone('Published! The website updates in about 3 minutes. Other languages follow automatically.');
     } catch (e) { setErr((e as Error).message); setState('error'); }
   };
@@ -551,7 +679,7 @@ function Publish({ onClose, onDone }: { onClose: () => void; onDone: (msg: strin
       </ul>
       <Field label="Note (optional)" hint="A few words about what you changed, for the history."><input className="mt-1 block w-full rounded-xl bg-mist p-3 font-normal ring-1 ring-line" value={note} onChange={(e) => setNote(e.target.value)} /></Field>
       {state === 'error' && <p className="rounded-xl bg-[#fdecea] p-3 text-sm text-[#9f2219]">Could not publish: {err}. Your changes are still here; try again in a moment.</p>}
-      <button type="button" disabled={state === 'sending'} onClick={go} className={`${btn} w-full bg-[image:var(--grad-hills)] py-3 text-ink`}>{state === 'sending' ? 'Publishing…' : 'Publish now'}</button>
+      <button type="button" disabled={state === 'sending'} onClick={go} className={`${btn} w-full bg-[image:var(--grad-hills)] py-3 text-ink`}>{state === 'sending' ? (prog || 'Publishing…') : 'Publish now'}</button>
     </Modal>
   );
 }

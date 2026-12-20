@@ -112,9 +112,17 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
 }
 export const getMe = () => api<Me>('/api/editor/me');
 export const getFiles = (paths: string[]) => api<Record<string, string>>(`/api/editor/files?paths=${encodeURIComponent(paths.join(','))}`);
-export async function publish(message: string) {
+/** Photos and PDFs go up one by one (each is stored on GitHub at once), then all the changes in one save. */
+export async function publish(message: string, progress?: (done: number, total: number) => void) {
   const ops = state.entries.map((e) => e.op);
-  const res = await api<{ commit: string; url: string }>('/api/editor/publish', { method: 'POST', body: JSON.stringify({ ops, uploads: state.uploads, message }) });
+  const sent: { path: string; sha: string }[] = [];
+  for (const [i, u] of state.uploads.entries()) {
+    progress?.(i, state.uploads.length);
+    const { sha } = await api<{ sha: string }>('/api/editor/upload', { method: 'POST', body: JSON.stringify(u) });
+    sent.push({ path: u.path, sha });
+  }
+  progress?.(state.uploads.length, state.uploads.length);
+  const res = await api<{ commit: string; url: string }>('/api/editor/publish', { method: 'POST', body: JSON.stringify({ ops, uploads: sent, message }) });
   state.entries = [];
   state.uploads = [];
   changed();

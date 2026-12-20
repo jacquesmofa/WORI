@@ -53,7 +53,10 @@ Editors change the real site in place at a private address (Cloudflare Worker `w
 - Sign-in: personal links made at `/edit/admin`; only a sha-256 fingerprint is stored in `editor/editors.json`. Session = signed cookie, 30 days; removing an editor stops their access within a minute.
 - How it works: every text from the language files carries an invisible key tag in edit mode (`src/editor/flag.ts`), so a click finds its key. Edits are operations (`src/editor/ops.ts`) applied live in the browser and, on Publish, re-applied by the worker on the LATEST files in one commit (no overwriting someone else's save). English list changes (add/move/remove an item) are mirrored to every language file and to the robot's memory so translations stay on the right items.
 - Content added with the editor: `site.json` → `sections.<page>` (types text, split, gallery, list, cta) and `pages` (custom pages at `/p/<slug>`); their texts in `en.json` under `sections.<id>` and `pages.<id>`. The robot translates them like everything else.
-- Photos are shrunk in the browser (webp, 1600 px + 560 px small) and saved in `public/media/uploads/`.
+- Photos are shrunk in the browser (webp, 1600 px + 560 px small) and saved in `public/media/uploads/`. Each file is sent on its own (`/api/editor/upload` makes a GitHub blob), then Publish makes one commit: this keeps every request light enough for Cloudflare's free plan.
+- English list changes (add/move/remove an item) are noted in `editor/pending-ops.json`; the robot's first step (`scripts/apply-pending-ops.mjs`) mirrors them into the 21 other languages and the translation memory.
+- Editor features: click text; photo tools (change, earlier/later, make cover, remove); item tools on awards, funders, partners, albums, banner photos (earlier/later, remove); header photo button on photo headers; Home banner photos window; + Add: section, photos, page, album, annual report (with key numbers), award/certificate, funder/donor, partner/sponsor.
+- Privacy: `editor/editors.json` stores names and a fingerprint of each email only; every commit is authored as Jacques Mofa (noreply), the editor's name is in the message.
 - Test: `node /tmp/ed.mjs`-style playwright run against `dist-editor` with a mocked `/api/editor/*`.
 
 ## Deploy

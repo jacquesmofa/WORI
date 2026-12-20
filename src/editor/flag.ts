@@ -17,6 +17,8 @@ export const edit = {
   onSection: null as null | ((page: string, index: number, action: 'up' | 'down' | 'remove' | 'photos' | 'link') => void),
   onAddSection: null as null | ((page: string) => void),
   onReport: null as null | ((id: string, action: 'pdf' | 'remove') => void),
+  /** Opens an editor window by name (e.g. 'slides' for the home banner photos). */
+  onOpen: null as null | ((name: string) => void),
 };
 
 let version = 0;
