@@ -22463,7 +22463,7 @@ content:
             type: "string"
           - name: "sbcci"
             label: "Sbcci"
-            type: "text"
+            type: "string"
           - name: "sbcciText"
             label: "Sbcci text"
             type: "text"
