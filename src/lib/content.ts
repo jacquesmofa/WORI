@@ -5,6 +5,11 @@ const data = deepBase(raw);
 
 export const { site, programs, albums, people, awards, funders, partners, reports, news } = data;
 
+/** Annual reports: add one (PDF + title) and it appears first automatically; the cover and page count are made by the website robot. */
+export type Report = { id: string; year: number; pdf: string; cover?: string; pages?: number };
+export const reportList = (): Report[] => [...((reports as { list: Report[] }).list ?? [])].sort((a, b) => b.year - a.year);
+export const newestReport = (): Report | undefined => reportList()[0];
+
 /** Sections added with the visual editor, per page (key = pageKey(path)), and pages created with it. */
 export type SectionType = 'text' | 'split' | 'gallery' | 'list' | 'cta';
 export type Section = { id: string; type: SectionType; image?: string; photos?: string[]; href?: string; flip?: boolean };
@@ -36,7 +41,7 @@ export const PAGES: PageDef[] = [
   { path: '/about/executive-director', title: 'ed.title', desc: 'ed.p1', image: people.ed.photo },
   { path: '/about/board', title: 'board.title', desc: 'board.lead' },
   { path: '/about/team', title: 'team.title', desc: 'team.lead' },
-  { path: '/about/annual-reports', title: 'reports.title', desc: 'reports.lead', image: reports.y2025.cover },
+  { path: '/about/annual-reports', title: 'reports.title', desc: 'reports.lead', image: newestReport()?.cover },
   { path: '/about/awards', title: 'awards.title', desc: 'awards.lead', image: awards[2].image },
   { path: '/about/funders', title: 'funders.title', desc: 'funders.lead' },
   { path: '/about/partners', title: 'partners.title', desc: 'partners.lead' },

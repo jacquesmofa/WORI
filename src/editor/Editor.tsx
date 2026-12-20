@@ -10,7 +10,7 @@ import { edit, keysIn } from './flag';
 import { store, apply, applyMany, undo, publish, refresh, addUpload, pathsOf, keyToPath, read, fileObj, SITE, langFile } from './store';
 import { getAt, type Op, type Path } from './ops';
 import { useLang, LANGS, localize, langOf } from '../lib/i18n';
-import { albums, programs, customPages, sections, pageKey, site, type SectionType } from '../lib/content';
+import { albums, programs, customPages, sections, pageKey, site, reports, type Report, type SectionType } from '../lib/content';
 
 const useStore = () => useSyncExternalStore((l) => { store.listeners.add(l); return () => store.listeners.delete(l); }, () => store.entries.length + store.uploads.length * 1000);
 
@@ -38,13 +38,23 @@ async function addPhoto(file: File, hint: string): Promise<string> {
   addUpload(`/media/uploads/${name}-sm.webp`, small.b64);
   return path;
 }
-function pickFiles(multiple: boolean): Promise<File[]> {
+function pickFiles(multiple: boolean, accept = 'image/*'): Promise<File[]> {
   return new Promise((ok) => {
     const i = document.createElement('input');
-    i.type = 'file'; i.accept = 'image/*'; i.multiple = multiple;
+    i.type = 'file'; i.accept = accept; i.multiple = multiple;
     i.onchange = () => ok(Array.from(i.files ?? []));
     i.click();
   });
+}
+
+/** Store a report PDF as it is and return its site address. */
+const PDF_MAX = 30 * 1024 * 1024;
+async function addPdf(file: File, year: number): Promise<string> {
+  if (file.size > PDF_MAX) throw new Error('This PDF is larger than 30 MB. Please export a smaller version (for example "Reduce file size" or "Smallest size" when saving).');
+  const b64: string = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file); });
+  const path = `/media/reports/wori-annual-report-${year}-${Date.now().toString(36)}.pdf`;
+  addUpload(path, b64, URL.createObjectURL(file));
+  return path;
 }
 
 // ---------- shared bits ----------
@@ -73,7 +83,7 @@ export default function Editor() {
   const [mode, setMode] = useState<'edit' | 'browse'>('edit');
   const [sel, setSel] = useState<{ key: string; file: string; rect: DOMRect } | null>(null);
   const [photo, setPhoto] = useState<{ src: string; rect: DOMRect } | null>(null);
-  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu'>(null);
+  const [modal, setModal] = useState<null | 'publish' | 'page' | 'album' | 'section' | 'menu' | 'report'>(null);
   const [sectionPage, setSectionPage] = useState('');
   const [busy, setBusy] = useState('');
   const [toast, setToast] = useState('');
@@ -162,7 +172,25 @@ export default function Editor() {
         if (v) apply({ file: SITE, op: 'set', path: ['sections', page, index, 'href'], value: v.trim() });
       }
     };
-    return () => { edit.onAddSection = null; edit.onSection = null; };
+    edit.onReport = async (id, action) => {
+      const list = (reports as { list: Report[] }).list;
+      const index = list.findIndex((r) => r.id === id);
+      if (index < 0) return;
+      if (action === 'remove') {
+        if (!confirm('Remove this report from the website?')) return;
+        applyMany([{ file: SITE, op: 'remove', path: ['reports', 'list'], index }, { file: langFile('en'), op: 'delete', path: ['reports', id] }, { file: langFile('en'), op: 'delete', path: ['reports', `${id}Text`] }]);
+      }
+      if (action === 'pdf') {
+        const [f] = await pickFiles(false, 'application/pdf');
+        if (!f) return;
+        try {
+          const pdf = await addPdf(f, list[index].year);
+          applyMany([{ file: SITE, op: 'set', path: ['reports', 'list', index, 'pdf'], value: pdf }, { file: SITE, op: 'delete', path: ['reports', 'list', index, 'cover'] }, { file: SITE, op: 'delete', path: ['reports', 'list', index, 'pages'] }]);
+          setToast('PDF replaced. The cover picture is made again automatically after you publish.');
+        } catch (e) { alert((e as Error).message); }
+      }
+    };
+    return () => { edit.onAddSection = null; edit.onSection = null; edit.onReport = null; };
   }, []);
 
   // page context: what can be added here
@@ -224,6 +252,7 @@ export default function Editor() {
             {photoList && <Choice icon="▦" title="Photos to this page" text={albumIdx >= 0 ? 'Add photos to this album.' : 'Add photos to this program page.'} onClick={() => { setModal(null); addPhotosHere(); }} />}
             <Choice icon="❐" title="A new page" text="A new page with its own address, shown in the menu you choose." onClick={() => setModal('page')} />
             <Choice icon="◫" title="A new photo album" text="A new album in Events & gallery." onClick={() => setModal('album')} />
+            <Choice icon="▥" title="A new annual report" text="Upload the PDF: it appears first in Annual reports, with its cover made automatically." onClick={() => setModal('report')} />
             {custom && <Choice icon="✕" title="Delete this page" text="Removes this page you created." onClick={() => { setModal(null); deletePage(); }} />}
           </div>
           <p className="text-xs text-muted">Tip: click any text on the page to change it, hover a photo to replace it. Use “Browse” to move around the site.</p>
@@ -232,6 +261,7 @@ export default function Editor() {
       {modal === 'section' && <AddSection page={sectionPage} onClose={() => setModal(null)} setBusy={setBusy} />}
       {modal === 'page' && <NewPage onClose={() => setModal(null)} onDone={(slug) => { setModal(null); navigate(localize(`/p/${slug}`, lang)); setToast('Page created. Click its texts to write them, then “+ Add” → a section.'); }} setBusy={setBusy} />}
       {modal === 'album' && <NewAlbum onClose={() => setModal(null)} onDone={(id) => { setModal(null); navigate(localize(`/events/${id}`, lang)); }} setBusy={setBusy} />}
+      {modal === 'report' && <NewReport onClose={() => setModal(null)} onDone={() => { setModal(null); navigate(localize('/about/annual-reports', lang)); setToast('Report added at the top of Annual reports. Publish when ready: its cover picture is made automatically.'); }} />}
       {modal === 'publish' && <Publish onClose={() => setModal(null)} onDone={(m) => { setModal(null); setToast(m); }} />}
     </div>
   );
@@ -442,6 +472,46 @@ function NewAlbum({ onClose, onDone, setBusy }: { onClose: () => void; onDone: (
         <input type="file" accept="image/*" multiple className="mt-1 block text-sm font-normal" onChange={(e) => setFiles(Array.from(e.target.files ?? []))} />
       </Field>
       <button type="button" disabled={!t.trim() || !files.length} onClick={create} className={`${btn} w-full bg-ink py-3 text-white`}>Create the album</button>
+    </Modal>
+  );
+}
+
+// ---------- a new annual report ----------
+function NewReport({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const list = (reports as { list: Report[] }).list;
+  const next = Math.max(new Date().getFullYear() - 1, ...list.map((r) => r.year + 1));
+  const [year, setYear] = useState(String(next));
+  const [title, setTitle] = useState('');
+  const [text, setText] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+  const [err, setErr] = useState('');
+  const y = Number(year);
+  const ok = y > 2000 && y < 2100 && !!file;
+  const create = async () => {
+    if (!ok) return;
+    try {
+      const pdf = await addPdf(file!, y);
+      let id = `y${y}`;
+      for (let i = 2; list.some((r) => r.id === id); i++) id = `y${y}-${i}`;
+      applyMany([
+        { file: SITE, op: 'insert', path: ['reports', 'list'], index: 0, value: { id, year: y, pdf } },
+        { file: langFile('en'), op: 'set', path: ['reports', id], value: title.trim() || `${y} Annual Report` },
+        { file: langFile('en'), op: 'set', path: ['reports', `${id}Text`], value: text.trim() || `Our programs, partners and results for ${y}.` },
+      ]);
+      onDone();
+    } catch (e) { setErr((e as Error).message); }
+  };
+  const input = 'mt-1 block w-full rounded-xl bg-mist p-3 font-normal ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-lagoon-deep';
+  return (
+    <Modal title="New annual report" onClose={onClose}>
+      <Field label="Year the report covers"><input className={input} inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))} /></Field>
+      <Field label="Title" hint={`Leave empty for “${y || next} Annual Report”.`}><input className={input} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
+      <Field label="One or two sentences about it" hint="Optional."><textarea className={input} rows={3} value={text} onChange={(e) => setText(e.target.value)} /></Field>
+      <Field label="The report (PDF)" hint="Up to 30 MB. The newest year is always shown first; the home page and menus already lead to the list of all reports.">
+        <input type="file" accept="application/pdf" className="mt-1 block text-sm font-normal" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      </Field>
+      {err && <p className="rounded-xl bg-[#fdecea] p-3 text-sm text-[#9f2219]">{err}</p>}
+      <button type="button" disabled={!ok} onClick={create} className={`${btn} w-full bg-ink py-3 text-white`}>Add the report</button>
     </Modal>
   );
 }

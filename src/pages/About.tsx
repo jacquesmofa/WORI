@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
-import { site, people, reports, awards, funders, partners, money, num } from '../lib/content';
+import { reportList, site, people, reports, awards, funders, partners, money, num } from '../lib/content';
 import Photo from '../components/Photo';
 import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
 import { PageHero, ActBand, Initials } from '../components/Bits';
+import { edit, useEditVersion } from '../editor/flag';
 
 const crumbAbout = (t: (k: string) => string, to: (p: string) => string, p: string, k: string) => [{ to: to('/about'), label: t('nav.about') }, ...(p === '/about' ? [] : [{ to: to(p), label: t(k) }])];
 
@@ -184,11 +185,8 @@ export function Team() {
 export function Reports() {
   const { t, to, info } = useLang();
   const s = reports.stats2025;
-  const docs = [
-    { k: 'y2025', d: reports.y2025, pages: reports.y2025.pages },
-    { k: 'y2024', d: reports.y2024, pages: reports.y2024.pages },
-    { k: 'y2020', d: reports.y2020 },
-  ];
+  const docs = reportList();
+  useEditVersion();
   return (
     <>
       <PageHero kicker={t('nav.about')} title={t('reports.title')} lead={t('reports.lead')} crumbs={crumbAbout(t, to, '/about/annual-reports', 'nav.reports')} />
@@ -196,15 +194,21 @@ export function Reports() {
       <section className="wrap py-16 lg:py-20">
         <ul className="grid gap-5 md:grid-cols-3">
           {docs.map((r, i) => (
-            <li key={r.k} data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
-              <a href={r.d.pdf} target="_blank" rel="noopener" className="lift group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
-                <div className="overflow-hidden bg-foam p-6"><img src={r.d.cover} alt="" loading="lazy" className="mx-auto aspect-[17/22] w-3/4 rounded-md object-cover shadow-xl transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-105" /></div>
+            <li key={r.id} data-reveal style={{ ['--d' as string]: `${i * 90}ms` }} className="relative">
+              <a href={r.pdf} target="_blank" rel="noopener" className="lift group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
+                <div className="overflow-hidden bg-foam p-6">
+                  {r.cover
+                    ? <img src={r.cover} alt="" loading="lazy" className="mx-auto aspect-[17/22] w-3/4 rounded-md object-cover shadow-xl transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-105" />
+                    : <div aria-hidden className="mx-auto grid aspect-[17/22] w-3/4 place-items-center rounded-md bg-[image:var(--grad-brand)] text-5xl font-bold text-ink shadow-xl" style={{ fontFamily: 'var(--font-display)' }} dir="ltr">{r.year}</div>}
+                </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-2xl">{t(`reports.${r.k}`)}</h2>
-                  <p className="mt-2 flex-1 text-muted">{t(`reports.${r.k}Text`)}</p>
+                  {i === 0 && <span className="mb-2 self-start rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold text-leaf-deep">{t('reports.latest')}</span>}
+                  <h2 className="text-2xl">{t(`reports.${r.id}`)}</h2>
+                  <p className="mt-2 flex-1 text-muted">{t(`reports.${r.id}Text`)}</p>
                   <span className="mt-5 inline-flex items-center gap-2 font-bold text-lagoon-deep"><Icon name="download" className="h-5 w-5" />{t('ui.openPdf')}{r.pages ? ` · ${r.pages} ${t('reports.pages')}` : ''}</span>
                 </div>
               </a>
+              {edit.active && <ReportTools id={r.id} />}
             </li>
           ))}
         </ul>
@@ -350,5 +354,16 @@ export function Partners() {
       </section>
       <ActBand />
     </>
+  );
+}
+
+/** Editor only: replace the PDF of a report, or remove the report. */
+function ReportTools({ id }: { id: string }) {
+  const b = 'rounded-full bg-white/95 px-3 py-1.5 text-sm font-bold text-ink shadow ring-1 ring-line hover:bg-lagoon-soft';
+  return (
+    <div data-editor-ui className="absolute end-3 top-3 flex gap-1.5">
+      <button type="button" className={b} onClick={() => edit.onReport?.(id, 'pdf')}>Replace PDF</button>
+      <button type="button" className={`${b} text-[#9f2219]`} onClick={() => edit.onReport?.(id, 'remove')}>Remove</button>
+    </div>
   );
 }

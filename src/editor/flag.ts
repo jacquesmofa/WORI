@@ -16,6 +16,7 @@ export const edit = {
   /** Section tools: move up/down, remove, add (page key, index). */
   onSection: null as null | ((page: string, index: number, action: 'up' | 'down' | 'remove' | 'photos' | 'link') => void),
   onAddSection: null as null | ((page: string) => void),
+  onReport: null as null | ((id: string, action: 'pdf' | 'remove') => void),
 };
 
 let version = 0;

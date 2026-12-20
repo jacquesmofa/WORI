@@ -1117,20 +1117,28 @@
  "egypt": "/media/photos/o-2026-02-stop-torturing-img.webp",
  "sudan": "/media/photos/o-2023-05-no-war-sudan.webp",
  "reports": {
-  "y2025": {
-   "pdf": "/media/reports/wori-annual-report-2025.pdf",
-   "cover": "/media/reports/cover-2025.webp",
-   "pages": 30
-  },
-  "y2024": {
-   "pdf": "/media/reports/wori-annual-report-2024.pdf",
-   "cover": "/media/reports/cover-2024.webp",
-   "pages": 26
-  },
-  "y2020": {
-   "pdf": "/media/reports/wori-report-2020-2022.pdf",
-   "cover": "/media/reports/report-cover.webp"
-  },
+  "list": [
+   {
+    "id": "y2025",
+    "year": 2025,
+    "pdf": "/media/reports/wori-annual-report-2025.pdf",
+    "cover": "/media/reports/cover-2025.webp",
+    "pages": 30
+   },
+   {
+    "id": "y2024",
+    "year": 2024,
+    "pdf": "/media/reports/wori-annual-report-2024.pdf",
+    "cover": "/media/reports/cover-2024.webp",
+    "pages": 26
+   },
+   {
+    "id": "y2020",
+    "year": 2022,
+    "pdf": "/media/reports/wori-report-2020-2022.pdf",
+    "cover": "/media/reports/report-cover.webp"
+   }
+  ],
   "stats2025": {
    "served": 2857,
    "since2020": 4000,

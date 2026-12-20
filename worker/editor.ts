@@ -30,7 +30,7 @@ type Editor = { name: string; email: string; hash: string; created: string; acti
 type Session = { n: string; e: string; adm?: boolean; x: number };
 
 const ALLOWED = /^(src\/content\/(site|languages)\.json|src\/content\/i18n\/[\w-]+\.json)$/;
-const UPLOAD = /^public\/media\/uploads\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/;
+const UPLOAD = /^public\/media\/(uploads\/[a-z0-9-]+\.(webp|jpg|jpeg|png)|reports\/[a-z0-9-]+\.pdf)$/;
 const enc = new TextEncoder();
 
 // ---------- small helpers ----------
@@ -179,7 +179,7 @@ async function publishOps(env: Env, s: Session, body: { ops: Op[]; uploads?: { p
   for (const o of ops) if (!ALLOWED.test(o.file)) throw Object.assign(new Error(`Not editable: ${o.file}`), { status: 400 });
   for (const u of uploads) {
     if (!UPLOAD.test(u.path)) throw Object.assign(new Error(`Bad photo name: ${u.path}`), { status: 400 });
-    if (u.data.length > 8_000_000) throw Object.assign(new Error('A photo is too large'), { status: 413 });
+    if (u.data.length > (u.path.endsWith('.pdf') ? 42_000_000 : 8_000_000)) throw Object.assign(new Error('A file is too large'), { status: 413 });
   }
   const g = gh(env);
   const enFile = 'src/content/i18n/en.json';
