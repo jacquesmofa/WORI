@@ -1,3 +1,11 @@
 {
- "editors": []
+ "editors": [
+  {
+   "name": "Jacques Mofa",
+   "email": "jacquesmofa@gmail.com",
+   "hash": "h10sGy8vUvxyQE4aJDIG_WetsmSLsExUdnq1k-V8ZLA",
+   "created": "2026-12-20",
+   "active": true
+  }
+ ]
 }
