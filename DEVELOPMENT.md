@@ -60,6 +60,14 @@ Editors change the real site in place at a private address (Cloudflare Worker `w
 - Privacy: `editor/editors.json` stores names and a fingerprint of each email only; every commit is authored as Jacques Mofa (noreply), the editor's name is in the message.
 - Test: `node /tmp/ed.mjs`-style playwright run against `dist-editor` with a mocked `/api/editor/*`.
 
+## Domain, email and go-live plan (checked 22 Dec 2026)
+- DNS today (Google Public DNS): nameservers `ns25/ns26.yourdevelopmentserver.net` = the cPanel hosting server, so the records are edited in **cPanel → Domains → Zone Editor**. Network Solutions is only the registrar (Jacques has "Technical User" access).
+- A `wadikajaorganization.org` → 184.107.91.1 (old WordPress), `www` CNAME → wadikajaorganization.org, `mail` → same server.
+- **Email is Microsoft 365**, independent of the website: MX `0 wadikajaorganization-org.mail.protection.outlook.com`, `autodiscover` CNAME → autodiscover.outlook.com, SPF TXT `v=spf1 ip4:184.107.91.1 include:spf.protection.outlook.com -all`. Never touch these. cPanel shows 0 email accounts.
+- Go-live (after WORI approves): back up first (cPanel full backup + UpdraftPlus, downloaded off the server); lower TTL of the A/www records to 300 the day before; add `public/CNAME`; in Zone Editor change only the A record to 185.199.108.153 (+ .109, .110, .111) and `www` CNAME → jacquesmofa.github.io; then Pages → Enforce HTTPS.
+- Rollback: put A back to 184.107.91.1, remove the three extra A records, `www` back to wadikajaorganization.org. The WordPress files and database stay untouched on the server, so this restores the old site exactly.
+- Risk: the nameservers live on the hosting server. If that hosting is ever cancelled, DNS (and so email) stops. Before cancelling it, move DNS to Cloudflare (free) or Network Solutions with every record copied.
+
 ## Deploy
 - **GitHub Pages** (`.github/workflows/github-pages.yml`), on every push to `main` and after each robot run. Chosen over Netlify: Netlify's free plan is 300 credits a month (15 per publish, plus bandwidth) and pauses the site when they run out; GitHub Pages has no such cap for a public repo.
   - Now: test copy at https://jacquesmofa.github.io/WORI/ (built with `BASE_PATH=/WORI/`, hidden from Google). `src/lib/base.ts` prefixes every local address.
