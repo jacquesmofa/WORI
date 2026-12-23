@@ -1,12 +1,11 @@
-name: Link check
+name: Connection test
 on: { push: { branches: [link-check] } }
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          while read -r u; do [ -z "$u" ] && continue
-            r=$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -w "%{http_code} %{url_effective}" "$u" || true)
-            echo "RESULT $r <= $u"
-          done < urls.txt
+          for p in 22 2083 21; do
+            if timeout 10 bash -c "echo > /dev/tcp/wadikajaorganization.org/$p" 2>/dev/null; then echo "PORT $p OPEN"; else echo "PORT $p CLOSED"; fi
+          done
+          timeout 10 bash -c 'exec 3<>/dev/tcp/wadikajaorganization.org/22; head -c 60 <&3' | tr -dc '[:print:]'; echo
