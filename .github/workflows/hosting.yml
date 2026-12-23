@@ -1,0 +1,82 @@
+name: Publish to WORI's hosting
+
+# Builds the site and puts the finished files on the branch "hosting".
+# WORI's server collects that branch every 2 minutes (cPanel cron, ~/wori-deploy/pull.sh) and copies it into
+# public_html/preview (target "preview") or public_html (target "live"). The target is set in hosting.json.
+# No password or key to the server is stored on GitHub.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Website robot (translations + photo compression)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hosting
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build
+        id: build
+        run: |
+          TARGET=$(node -p "require('./hosting.json').target")
+          case "$TARGET" in
+            preview)
+              export BASE_PATH=/preview/ SITE_URL=https://wadikajaorganization.org/preview
+              npm run build
+              # Test copy: hidden from search engines, and the server rules work inside /preview/
+              find dist -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
+              sed -i -e 's#^ErrorDocument 404 /404.html#ErrorDocument 404 /preview/404.html#' \
+                     -e 's#^  RewriteBase /$#  RewriteBase /preview/#' \
+                     -e 's# /\$1# /preview/$1#g' dist/.htaccess
+              PREFIX=preview/ ;;
+            live)
+              export BASE_PATH=/ SITE_URL=https://wadikajaorganization.org
+              npm run build
+              PREFIX= ;;
+            *) echo "hosting.json target must be preview or live"; exit 1 ;;
+          esac
+          test -f dist/index.html && test -f dist/.htaccess
+          rm -f dist/_redirects
+          echo "${GITHUB_SHA}" > dist/build.txt
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+          echo "url=https://wadikajaorganization.org/${PREFIX}" >> "$GITHUB_OUTPUT"
+      - name: Put the build on the "hosting" branch
+        run: |
+          mkdir /tmp/out && cp -a dist /tmp/out/site && echo "${{ steps.build.outputs.target }}" > /tmp/out/target.txt
+          cd /tmp/out && git init -q -b hosting
+          git -c user.name="Jacques Mofa" -c user.email="245858745+jacquesmofa@users.noreply.github.com" add -A
+          git -c user.name="Jacques Mofa" -c user.email="245858745+jacquesmofa@users.noreply.github.com" commit -qm "Website build ${GITHUB_SHA::8} (${{ steps.build.outputs.target }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" hosting
+      - name: Wait until WORI's server shows this build
+        run: |
+          URL="${{ steps.build.outputs.url }}build.txt"
+          for i in $(seq 1 40); do
+            GOT=$(curl -fsS --max-time 15 "$URL?t=$i" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$GOT" = "${GITHUB_SHA}" ]; then echo "Live on WORI's server: ${{ steps.build.outputs.url }}"; exit 0; fi
+            sleep 15
+          done
+          echo "The server has not picked up this build after 10 minutes (see ~/wori-deploy/deploy.log in cPanel File Manager)."; exit 1
+      - name: Check the main pages
+        run: |
+          BASEURL="${{ steps.build.outputs.url }}"
+          for p in "" about services contact donate events fr ar fr/about; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${BASEURL}${p}")
+            echo "$code ${BASEURL}${p}"; [ "$code" = 200 ] || FAIL=1
+          done
+          [ -z "${FAIL:-}" ]
