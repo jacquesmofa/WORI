@@ -64,9 +64,13 @@ Editors change the real site in place at a private address (Cloudflare Worker `w
 - DNS today (Google Public DNS): nameservers `ns25/ns26.yourdevelopmentserver.net` = the cPanel hosting server, so the records are edited in **cPanel → Domains → Zone Editor**. Network Solutions is only the registrar (Jacques has "Technical User" access).
 - A `wadikajaorganization.org` → 184.107.91.1 (old WordPress), `www` CNAME → wadikajaorganization.org, `mail` → same server.
 - **Email is Microsoft 365**, independent of the website: MX `0 wadikajaorganization-org.mail.protection.outlook.com`, `autodiscover` CNAME → autodiscover.outlook.com, SPF TXT `v=spf1 ip4:184.107.91.1 include:spf.protection.outlook.com -all`. Never touch these. cPanel shows 0 email accounts.
-- Go-live (after WORI approves): back up first (cPanel full backup + UpdraftPlus, downloaded off the server); lower TTL of the A/www records to 300 the day before; add `public/CNAME`; in Zone Editor change only the A record to 185.199.108.153 (+ .109, .110, .111) and `www` CNAME → jacquesmofa.github.io; then Pages → Enforce HTTPS.
-- Rollback: put A back to 184.107.91.1, remove the three extra A records, `www` back to wadikajaorganization.org. The WordPress files and database stay untouched on the server, so this restores the old site exactly.
-- Risk: the nameservers live on the hosting server. If that hosting is ever cancelled, DNS (and so email) stops. Before cancelling it, move DNS to Cloudflare (free) or Network Solutions with every record copied.
+- **Go-live stays on WORI's own hosting (owner rule: never move a client off their host or touch their domain/DNS).** Same pattern as the HostGator sites: GitHub Actions uploads the built site to this cPanel account on every push (editor and robot included). No DNS change; email untouched.
+  1. Back up first: cPanel full backup + UpdraftPlus, downloaded off the server.
+  2. FTP refused connections in Nov: read the real settings in cPanel → Files → FTP Accounts (server, port, a dedicated account for `public_html`), or use SSH (cPanel has SSH Access) if FTP stays blocked. Jacques puts the password in GitHub secrets himself.
+  3. Deploy first to `public_html/preview/` (wadikajaorganization.org/preview, noindex) while WordPress stays live; check it on the real server.
+  4. Go-live: move the WordPress files out of `public_html` into `/home/wadikajaorganiza/wordpress-archive/` (outside the web folder), then switch the workflow to `public_html/`.
+- Rollback: delete the new files and move `wordpress-archive/` back into `public_html` (minutes). Full backups cover the worst case.
+- GitHub Pages stays only as the preview link.
 
 ## Deploy
 - **GitHub Pages** (`.github/workflows/github-pages.yml`), on every push to `main` and after each robot run. Chosen over Netlify: Netlify's free plan is 300 credits a month (15 per publish, plus bandwidth) and pauses the site when they run out; GitHub Pages has no such cap for a public repo.
